@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>이룸 법률사무소 | 주식 청산·투자 손실 개인회생 전담</title>
-  <meta name="description" content="주식은 청산됐지만 빚은 청산되지 않았습니다. 복잡한 설명보다 이룸을 믿고 맡겨주십시오. 부산회생법원 바로 앞 전담팀, 20년 이상 베테랑 실무자가 끝까지 결과로 보답하겠습니다." />
+  <meta name="description" content="주식은 청산됐지만 빚은 남았습니다. 지친 마음까지 다독이며, 20년 이상 베테랑 실무자가 끝까지 결과로 보답하는 부산 연제구 이룸 법률사무소입니다." />
   <meta property="og:title" content="이룸 법률사무소 | 주식 청산·투자 손실 개인회생 전담" />
-  <meta property="og:description" content="지친 마음까지 다독이며, 끝까지 결과로 보답하겠습니다. 부산회생법원 바로 앞 전담팀." />
+  <meta property="og:description" content="복잡한 설명보다 이룸을 믿고 맡겨주십시오. 끝까지 결과로 보답하겠습니다." />
   <meta property="og:type" content="website" />
 
   <!-- Pretendard Font -->
@@ -14,30 +14,24 @@
 
   <style>
     :root {
-      --bg-navy: #141C2B;
-      --bg-navy-deep: #0E1420;
-      --bg-navy-card: #1C2639;
-      --bg-navy-border: rgba(255, 255, 255, 0.09);
-
-      --bg-ivory: #FAF8F5;
-      --bg-ivory-soft: #F3EFEA;
-      --bg-white: #FFFFFF;
-
-      --gold: #B8924A;
-      --gold-rich: #C5A059;
-      --gold-light: #D8BA7A;
-      --gold-tint: rgba(184, 146, 74, 0.16);
-
-      --text-white: #F8FAFC;
-      --text-silver: #CBD5E1;
-      --text-muted-dark: #94A3B8;
-      --text-ink: #1E293B;
-      --text-body: #475569;
-
+      --bg-navy: #121926;
+      --bg-navy-card: #1A2333;
+      --bg-navy-border: rgba(255, 255, 255, 0.08);
+      --bg-warm: #FAF8F5;
+      --bg-warm-card: #FFFFFF;
+      --bg-warm-border: #EAE4DA;
+      --gold: #C29B53;
+      --gold-light: #E4C788;
+      --gold-soft: rgba(194, 155, 83, 0.14);
+      --text-light: #F8FAFC;
+      --text-muted-dark: #A3B1C6;
+      --text-dark: #1E2532;
+      --text-body: #424B5A;
+      --text-sub: #6E7787;
       --radius-lg: 18px;
-      --radius-md: 13px;
-      --radius-sm: 9px;
-      --shadow-soft: 0 18px 36px -14px rgba(20, 28, 43, 0.07);
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 16px 36px -14px rgba(18, 25, 38, 0.07);
     }
 
     * {
@@ -53,16 +47,16 @@
     }
 
     body {
-      background-color: var(--bg-ivory);
-      color: var(--text-ink);
-      line-height: 1.75;
+      background-color: var(--bg-navy);
+      color: var(--text-light);
+      line-height: 1.78;
       word-break: keep-all;
       overflow-wrap: break-word;
       overflow-x: hidden;
       padding-bottom: 78px;
     }
 
-    /* Top Reading Progress Bar */
+    /* 상단 스크롤 진행 게이지 */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -81,12 +75,12 @@
       padding: 0 22px;
     }
 
-    /* Sticky Top Header */
+    /* 상단 고정 헤더 */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(20, 28, 43, 0.94);
+      background: rgba(18, 25, 38, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--bg-navy-border);
@@ -108,8 +102,8 @@
     }
 
     .brand-mark {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border: 1.5px solid var(--gold);
       border-radius: 8px;
       display: flex;
@@ -118,13 +112,12 @@
       color: var(--gold-light);
       font-weight: 800;
       font-size: 13px;
-      flex-shrink: 0;
     }
 
     .brand-name {
       font-size: 15px;
       font-weight: 700;
-      color: var(--text-white);
+      color: var(--text-light);
       letter-spacing: -0.02em;
     }
 
@@ -137,44 +130,16 @@
     .topbar-btn {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--bg-navy);
+      color: #121926;
       background: var(--gold-light);
       padding: 8px 14px;
-      border-radius: 7px;
+      border-radius: 8px;
       text-decoration: none;
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     section {
-      padding: 72px 0;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: #96722E;
-      margin-bottom: 12px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 14px;
-      height: 1.5px;
-      background: #96722E;
-    }
-
-    .section-dark .eyebrow {
-      color: var(--gold-light);
-    }
-
-    .section-dark .eyebrow::before {
-      background: var(--gold-light);
+      padding: 68px 0;
     }
 
     .section-title {
@@ -182,7 +147,7 @@
       font-weight: 800;
       line-height: 1.38;
       letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .section-desc {
@@ -191,34 +156,34 @@
       letter-spacing: -0.015em;
     }
 
-    /* 1. Hero Section */
+    /* 1. 히어로 섹션 */
     .hero {
-      padding: 64px 0 74px;
+      padding: 58px 0 68px;
       background:
-        radial-gradient(circle at 85% 15%, rgba(184, 146, 74, 0.16) 0%, transparent 48%),
-        radial-gradient(circle at 15% 85%, rgba(37, 56, 92, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 85% 15%, rgba(194, 155, 83, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(45, 68, 112, 0.24) 0%, transparent 52%),
         var(--bg-navy);
-      color: var(--text-white);
+      border-bottom: 1px solid var(--bg-navy-border);
     }
 
     .hero-badge {
       display: inline-block;
       padding: 6px 13px;
       border-radius: 999px;
-      background: var(--gold-tint);
-      border: 1px solid rgba(216, 186, 122, 0.34);
+      background: var(--gold-soft);
+      border: 1px solid rgba(228, 199, 136, 0.35);
       color: var(--gold-light);
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .hero-title {
-      font-size: clamp(29px, 7.5vw, 38px);
+      font-size: clamp(28px, 7.5vw, 37px);
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.32;
       letter-spacing: -0.035em;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-title .highlight {
@@ -227,30 +192,39 @@
 
     .hero-lead {
       font-size: 15.8px;
-      color: var(--text-silver);
-      line-height: 1.78;
-      margin-bottom: 26px;
+      color: #D1DAE6;
+      line-height: 1.8;
+      margin-bottom: 24px;
     }
 
-    .comfort-quote {
+    .comfort-card {
       background: rgba(255, 255, 255, 0.045);
-      border-left: 3px solid var(--gold-light);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      padding: 18px 20px;
-      margin-bottom: 30px;
-      font-size: 14.8px;
-      color: #F1F5F9;
-      line-height: 1.76;
+      border: 1px solid rgba(228, 199, 136, 0.22);
+      border-radius: var(--radius-md);
+      padding: 18px 18px;
+      margin-bottom: 28px;
+    }
+
+    .comfort-card p {
+      font-size: 14.5px;
+      color: #E8EEF5;
+      line-height: 1.78;
+    }
+
+    .comfort-card strong {
+      color: var(--gold-light);
+      font-weight: 700;
     }
 
     .btn-primary {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       width: 100%;
       padding: 18px 22px;
-      background: linear-gradient(135deg, #D8BA7A 0%, #B8924A 100%);
-      color: #141C2B;
+      background: linear-gradient(135deg, #DFC080 0%, #BD954C 100%);
+      color: #121926;
       font-size: 16.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -258,7 +232,7 @@
       border-radius: var(--radius-md);
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 12px 26px -8px rgba(184, 146, 74, 0.42);
+      box-shadow: 0 12px 28px -8px rgba(194, 155, 83, 0.42);
       transition: transform 0.16s ease;
     }
 
@@ -270,63 +244,318 @@
       text-align: center;
       font-size: 12.5px;
       color: var(--text-muted-dark);
-      margin-top: 12px;
+      margin-top: 11px;
     }
 
-    /* 2. 냉정한 현실 직시 (Warm Ivory) */
-    .section-ivory {
-      background: var(--bg-ivory);
-      color: var(--text-ink);
+    /* 2. 따뜻한 아이보리 섹션 */
+    .section-warm {
+      background: var(--bg-warm);
+      color: var(--text-dark);
     }
 
-    .section-ivory .section-desc {
+    .section-warm-white {
+      background: #FFFFFF;
+      color: var(--text-dark);
+    }
+
+    .section-warm .section-desc,
+    .section-warm-white .section-desc {
       color: var(--text-body);
     }
 
-    .story-cards {
-      margin-top: 28px;
+    .story-stack {
+      margin-top: 26px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .ivory-card {
-      background: var(--bg-white);
-      border: 1px solid #EAE4DC;
+    .warm-card {
+      background: var(--bg-warm-card);
+      border: 1px solid var(--bg-warm-border);
       border-radius: var(--radius-md);
-      padding: 22px 20px;
+      padding: 21px 19px;
       box-shadow: var(--shadow-soft);
     }
 
-    .issue-tag {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #96722E;
-      background: #F6F0E4;
-      padding: 3px 9px;
-      border-radius: 5px;
-      margin-bottom: 9px;
-    }
-
-    .ivory-card h3 {
+    .warm-card h3 {
       font-size: 17px;
       font-weight: 700;
-      color: var(--text-ink);
+      color: var(--text-dark);
       margin-bottom: 8px;
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
-    .ivory-card p {
+    .warm-card p {
       font-size: 14.6px;
       color: var(--text-body);
-      line-height: 1.75;
+      line-height: 1.76;
     }
 
-    /* 3. 실제 사례 및 실제 개시문 보기 (Dark Navy, Fixed-Height CSS Grid) */
-    .section-dark {
+    .gentle-note {
+      margin-top: 22px;
+      background: #F3EFE8;
+      border-radius: var(--radius-md);
+      padding: 19px 18px;
+      border-left: 3.5px solid #B8924A;
+    }
+
+    .gentle-note p {
+      font-size: 14.5px;
+      color: var(--text-dark);
+      line-height: 1.76;
+    }
+
+    /* 3. 차등 탕감률 적용 모의 계산기 */
+    .calc-card {
+      margin-top: 24px;
+      background: var(--bg-warm-card);
+      border: 1.5px solid #DFD5C5;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .calc-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .calc-label-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .calc-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-body);
+      white-space: nowrap;
+    }
+
+    .calc-rate-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #8A6522;
+      background: #F4EAD5;
+      border: 1px solid #DFC797;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .calc-current-debt {
+      font-size: clamp(22px, 6vw, 27px);
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .debt-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E5DEC9;
+      outline: none;
+      margin: 8px 0 14px;
+      cursor: pointer;
+    }
+
+    .debt-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
       background: var(--bg-navy);
-      color: var(--text-white);
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+    }
+
+    .debt-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-navy);
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+
+    .preset-btn {
+      padding: 9px 4px;
+      border-radius: 8px;
+      border: 1px solid #DFD5C5;
+      background: #FAF8F5;
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn.active {
+      background: var(--bg-navy);
+      border-color: var(--bg-navy);
+      color: var(--gold-light);
+    }
+
+    .calc-bars {
+      background: #FAF8F5;
+      border: 1px solid #EAE4DA;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .calc-bar-group {
+      margin-bottom: 14px;
+    }
+
+    .calc-bar-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .calc-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--text-body);
+      gap: 8px;
+    }
+
+    .calc-bar-meta strong {
+      font-weight: 800;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .calc-track {
+      height: 13px;
+      background: #EAE4DA;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .calc-fill-old {
+      width: 100%;
+      height: 100%;
+      background: #D96B6B;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .calc-fill-new {
+      width: 12%;
+      height: 100%;
+      background: linear-gradient(90deg, #B8924A, #DFC080);
+      border-radius: 999px;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 2단 모바일 결과 박스 */
+    .calc-result-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .calc-tier-top {
+      background: #F4EFE6;
+      border: 1px solid #E2D7C3;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .calc-tier-top span {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-body);
+      white-space: nowrap;
+    }
+
+    .calc-tier-top strong {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .calc-tier-main {
+      background: var(--bg-navy);
+      color: var(--text-light);
+      border: 1.5px solid rgba(228, 199, 136, 0.45);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .calc-tier-main .tier-label-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .calc-tier-main .tier-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .calc-tier-main .tier-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #F8FAFC;
+      white-space: nowrap;
+    }
+
+    .calc-tier-main strong {
+      font-size: clamp(23px, 6.4vw, 29px);
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .calc-disclaimer {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    /* 4. 실제 사례 & 실제 개시문 섹션 */
+    .section-navy {
+      background: var(--bg-navy);
+      color: var(--text-light);
+      border-top: 1px solid var(--bg-navy-border);
+      border-bottom: 1px solid var(--bg-navy-border);
     }
 
     .case-tabs {
@@ -334,40 +563,40 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 24px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .case-tab {
-      padding: 13px 10px;
+      padding: 12px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-muted-dark);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
 
     .case-tab.active {
-      background: var(--gold-tint);
-      border-color: var(--gold-light);
+      background: var(--gold-soft);
+      border-color: var(--gold);
       color: var(--gold-light);
     }
 
-    /* CSS Grid Overlap so outer container height NEVER shifts */
-    .case-stage {
+    /* CSS Grid 겹침 고정 높이 컨테이너 */
+    .case-panels-stack {
       display: grid;
       grid-template-columns: 1fr;
       background: var(--bg-navy-card);
-      border: 1px solid rgba(216, 186, 122, 0.35);
+      border: 1px solid rgba(228, 199, 136, 0.35);
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
 
     .case-panel {
       grid-area: 1 / 1;
-      padding: 24px 20px;
+      padding: 20px 18px;
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
@@ -383,56 +612,54 @@
       pointer-events: auto;
     }
 
-    .stat-pair {
+    .stat-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .stat-box {
-      background: var(--bg-navy);
+      background: #101622;
       border: 1px solid var(--bg-navy-border);
-      border-radius: var(--radius-md);
-      padding: 15px 12px;
+      border-radius: var(--radius-sm);
+      padding: 13px 12px;
     }
 
     .stat-box span {
       display: block;
       font-size: 12px;
       color: var(--text-muted-dark);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .stat-box strong {
-      display: block;
-      font-size: clamp(15px, 4.2vw, 17px);
+      font-size: 16.5px;
       font-weight: 800;
-      line-height: 1.35;
-      white-space: nowrap;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
-    .stat-box strong.old {
-      color: #FCA5A5;
+    .stat-box strong.before {
+      color: #F28B82;
       text-decoration: line-through;
       text-decoration-thickness: 1.5px;
     }
 
-    .stat-box strong.gold {
+    .stat-box strong.after {
       color: var(--gold-light);
     }
 
-    .bar-card {
-      background: var(--bg-navy);
+    .bar-box {
+      background: #101622;
       border: 1px solid var(--bg-navy-border);
-      border-radius: var(--radius-md);
-      padding: 16px 14px;
-      margin-bottom: 16px;
+      border-radius: var(--radius-sm);
+      padding: 14px 13px;
+      margin-bottom: 12px;
     }
 
     .bar-row {
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .bar-row:last-child {
@@ -442,19 +669,13 @@
     .bar-label {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      color: #E2E8F0;
-      margin-bottom: 7px;
-    }
-
-    .bar-label span:last-child {
-      white-space: nowrap;
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: #DCE4EE;
     }
 
     .bar-track {
-      height: 11px;
+      height: 9px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
@@ -463,76 +684,77 @@
     .bar-fill-red {
       width: 100%;
       height: 100%;
-      background: #E06C75;
+      background: #E06C6C;
       border-radius: 999px;
     }
 
-    .bar-fill-gold-sm {
+    .bar-fill-gold {
       width: 9.7%;
       height: 100%;
       background: linear-gradient(90deg, var(--gold), var(--gold-light));
       border-radius: 999px;
     }
 
-    .case-text {
-      font-size: 14.2px;
-      color: var(--text-silver);
-      line-height: 1.74;
-    }
-
-    .case-footnote {
-      font-size: 11.5px;
-      color: var(--text-muted-dark);
-      margin-top: 12px;
-      line-height: 1.55;
-    }
-
-    /* Client Review Cards inside Case Tab */
-    .case-reviews {
-      margin-top: 16px;
+    /* 실제 의뢰인 후기 3건 */
+    .review-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+      margin-bottom: 10px;
     }
 
-    .review-item {
+    .review-card {
       background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(216, 186, 122, 0.22);
-      border-radius: var(--radius-md);
-      padding: 14px 15px;
+      border: 1px solid rgba(228, 199, 136, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
     }
 
     .review-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
       gap: 8px;
-      margin-bottom: 6px;
     }
 
-    .review-author {
-      font-size: 12px;
+    .review-tag {
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--gold-light);
     }
 
     .review-badge {
       font-size: 10.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: #E2E8F0;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 7px;
-      border-radius: 4px;
+      background: rgba(194, 155, 83, 0.18);
+      border: 1px solid rgba(228, 199, 136, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
-    .review-quote {
+    .review-text {
       font-size: 13px;
       color: #E2E8F0;
       line-height: 1.62;
     }
 
-    /* 2x2 Court Document Gallery */
+    .panel-note {
+      font-size: 13.5px;
+      color: #D1DAE6;
+      line-height: 1.7;
+    }
+
+    .panel-sub {
+      font-size: 11.5px;
+      color: var(--text-muted-dark);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* 실제 법원 개시문 4종 2x2 그리드 */
     .doc-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -541,36 +763,33 @@
     }
 
     .doc-thumb-btn {
-      background: var(--bg-navy);
-      border: 1px solid rgba(216, 186, 122, 0.28);
+      background: #101622;
+      border: 1px solid rgba(228, 199, 136, 0.25);
       border-radius: var(--radius-sm);
       padding: 8px;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      transition: border-color 0.15s ease, transform 0.15s ease;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .doc-thumb-btn:hover {
       border-color: var(--gold-light);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
-    .doc-thumb-frame {
+    .doc-img-wrap {
       width: 100%;
       aspect-ratio: 3 / 4;
       background: #FFFFFF;
-      border-radius: 5px;
+      border-radius: 6px;
       overflow: hidden;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .doc-thumb-frame img {
+    .doc-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -578,11 +797,11 @@
       display: block;
     }
 
-    .doc-zoom-badge {
+    .doc-zoom-pill {
       position: absolute;
       right: 6px;
       bottom: 6px;
-      background: rgba(20, 28, 43, 0.86);
+      background: rgba(18, 25, 38, 0.85);
       color: var(--gold-light);
       font-size: 10.5px;
       font-weight: 700;
@@ -590,364 +809,172 @@
       border-radius: 4px;
     }
 
-    .doc-thumb-caption {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #E2E8F0;
-      line-height: 1.35;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* 4. 90% 탕감 · 5년(60개월) 채무 조정 계산기 (Pure White) */
-    .section-white {
-      background: var(--bg-white);
-      color: var(--text-ink);
-    }
-
-    .section-white .section-desc {
-      color: var(--text-body);
-    }
-
-    .calc-card {
-      margin-top: 26px;
-      background: var(--bg-navy);
-      color: var(--text-white);
-      border-radius: var(--radius-lg);
-      padding: 26px 20px;
-      border: 1.5px solid rgba(216, 186, 122, 0.4);
-      box-shadow: 0 22px 44px -16px rgba(20, 28, 43, 0.25);
-    }
-
-    .calc-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .calc-label {
-      font-size: 14px;
-      color: var(--text-silver);
-      font-weight: 600;
-    }
-
-    .calc-current-debt {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--gold-light);
-      white-space: nowrap;
-      letter-spacing: -0.02em;
-    }
-
-    .debt-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      outline: none;
-      margin: 8px 0 18px;
-      cursor: pointer;
-    }
-
-    .debt-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #D8BA7A, #B8924A);
-      border: 3px solid #141C2B;
-      box-shadow: 0 0 0 2px var(--gold-light);
-      cursor: pointer;
-    }
-
-    .debt-slider::-moz-range-thumb {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #D8BA7A, #B8924A);
-      border: 3px solid #141C2B;
-      box-shadow: 0 0 0 2px var(--gold-light);
-      cursor: pointer;
-    }
-
-    .preset-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 22px;
-    }
-
-    .preset-btn {
-      padding: 9px 4px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-silver);
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .preset-btn.active,
-    .preset-btn:hover {
-      background: var(--gold-tint);
-      border-color: var(--gold-light);
-      color: var(--gold-light);
-    }
-
-    .calc-bar-box {
-      background: var(--bg-navy-card);
-      border: 1px solid var(--bg-navy-border);
-      border-radius: var(--radius-md);
-      padding: 18px 16px;
-      margin-bottom: 16px;
-    }
-
-    .bar-fill-gold {
-      width: 10%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    /* Bold Vertical 2-Tier Mobile Result Layout */
-    .calc-tier-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .calc-tier-box {
-      background: var(--bg-navy-card);
-      border: 1px solid var(--bg-navy-border);
-      border-radius: var(--radius-md);
-      padding: 18px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .calc-tier-box.tier-hero {
-      border: 1.5px solid var(--gold-light);
-      background: linear-gradient(155deg, #233049 0%, #172033 100%);
-      padding: 22px 18px;
-      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.38);
-    }
-
-    .tier-left {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .tier-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-silver);
-      margin-bottom: 3px;
-    }
-
-    .tier-hero .tier-badge {
-      background: var(--gold-tint);
-      color: var(--gold-light);
-      border: 1px solid rgba(216, 186, 122, 0.35);
-    }
-
-    .tier-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-white);
-    }
-
-    .tier-sub {
+    .doc-caption {
       font-size: 12px;
+      font-weight: 700;
+      color: #F1F5F9;
+      line-height: 1.35;
+    }
+
+    .doc-sub {
+      font-size: 11px;
       color: var(--text-muted-dark);
+      line-height: 1.35;
     }
 
-    .tier-amount {
-      font-size: clamp(20px, 5.4vw, 24px);
-      font-weight: 800;
-      color: var(--text-white);
-      white-space: nowrap;
-      letter-spacing: -0.025em;
-    }
-
-    .tier-hero .tier-amount {
-      font-size: clamp(24px, 6.6vw, 30px);
-      color: var(--gold-light);
-    }
-
-    .calc-disclaimer {
-      font-size: 11.5px;
-      color: var(--text-muted-dark);
-      line-height: 1.6;
-    }
-
-    /* 5. Why Eloom 3 Reasons & Sincere Promise */
-    .reason-stack {
-      margin-top: 28px;
+    /* 5. 이룸을 선택해야 하는 3가지 이유 */
+    .reason-list {
+      margin-top: 26px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
     .reason-card {
-      background: var(--bg-ivory);
-      border: 1px solid #EAE4DC;
-      border-radius: var(--radius-lg);
-      padding: 24px 20px;
+      background: #FAF8F5;
+      border: 1px solid var(--bg-warm-border);
+      border-radius: var(--radius-md);
+      padding: 22px 19px;
     }
 
-    .reason-card.highlight-card {
+    .reason-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .reason-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: var(--bg-navy);
-      color: var(--text-white);
-      border: 1.5px solid var(--gold);
-    }
-
-    .reason-pill {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #EAE4DC;
-      color: var(--text-ink);
-      margin-bottom: 11px;
-    }
-
-    .reason-card.highlight-card .reason-pill {
-      background: var(--gold-tint);
       color: var(--gold-light);
-      border: 1px solid rgba(216, 186, 122, 0.35);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .reason-card h3 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      line-height: 1.42;
-      margin-bottom: 10px;
-      color: var(--text-ink);
-    }
-
-    .reason-card.highlight-card h3 {
-      color: var(--gold-light);
+      color: var(--text-dark);
+      line-height: 1.38;
     }
 
     .reason-card p {
-      font-size: 14.8px;
-      line-height: 1.75;
+      font-size: 14.6px;
       color: var(--text-body);
+      line-height: 1.76;
     }
 
-    .reason-card.highlight-card p {
-      color: var(--text-silver);
-    }
-
-    /* Attorney Profile & Heartfelt Commitment Card */
-    .attorney-promise-card {
-      margin-top: 28px;
-      background: linear-gradient(155deg, #1E293E 0%, #111827 100%);
-      border: 1.5px solid var(--gold);
+    /* 좌측 정렬 통일 약속 카드 + 대표변호사 프로필 */
+    .promise-box {
+      margin-top: 26px;
+      background: linear-gradient(155deg, #182234 0%, #101622 100%);
+      border: 1.5px solid rgba(228, 199, 136, 0.45);
       border-radius: var(--radius-lg);
       padding: 26px 20px;
-      color: var(--text-white);
-      box-shadow: 0 20px 40px -16px rgba(20, 28, 43, 0.35);
+      color: var(--text-light);
+      text-align: left;
     }
 
-    .attorney-profile-row {
+    .promise-profile {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 14px;
       padding-bottom: 18px;
       margin-bottom: 18px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .attorney-avatar {
-      width: 68px;
-      height: 68px;
+    .lawyer-avatar {
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      border: 2px solid var(--gold-light);
-      background: #0E1420;
       overflow: hidden;
+      border: 2px solid var(--gold);
+      background: #0B1120;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .attorney-avatar img {
+    .lawyer-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: center 14%;
       display: block;
     }
 
-    .attorney-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .attorney-role {
+    .lawyer-meta .role {
       font-size: 11.5px;
       font-weight: 700;
       color: var(--gold-light);
+      margin-bottom: 2px;
     }
 
-    .attorney-name {
-      font-size: 18px;
+    .lawyer-meta .name {
+      font-size: 17px;
       font-weight: 800;
-      color: var(--text-white);
+      color: #FFFFFF;
       letter-spacing: -0.02em;
     }
 
-    .attorney-cred {
+    .lawyer-meta .career {
       font-size: 12.5px;
-      color: var(--text-silver);
-      line-height: 1.45;
+      color: var(--text-muted-dark);
+      margin-top: 2px;
     }
 
-    .promise-quote {
-      font-size: clamp(17.5px, 4.8vw, 20px);
+    .promise-body {
+      text-align: left;
+    }
+
+    .promise-body h3 {
+      font-size: clamp(20px, 5.4vw, 23px);
       font-weight: 800;
-      line-height: 1.55;
-      color: var(--text-white);
-      margin-bottom: 10px;
+      line-height: 1.52;
+      color: #F8FAFC;
+      margin-bottom: 14px;
+      letter-spacing: -0.025em;
     }
 
-    .promise-quote span {
-      color: var(--gold-light);
+    /* 스크롤 진입 시 좌측에서 우측으로 채워지는 골드 하이라이터 효과 */
+    .result-punch {
+      position: relative;
+      display: inline-block;
+      color: #121926;
+      font-weight: 900;
+      padding: 2px 8px;
+      margin-top: 4px;
+      border-radius: 5px;
+      z-index: 1;
+      background: linear-gradient(90deg, #E8CA86 0%, #C79E50 100%);
+      background-size: 0% 100%;
+      background-repeat: no-repeat;
+      box-shadow: 0 0 0 rgba(228, 199, 136, 0);
+      transition: background-size 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease, color 0.4s ease;
     }
 
-    .promise-sub {
-      font-size: 13.8px;
-      color: var(--text-silver);
-      line-height: 1.7;
+    .promise-box.in-view .result-punch {
+      background-size: 100% 100%;
+      box-shadow: 0 6px 22px -4px rgba(228, 199, 136, 0.55);
     }
 
-    /* 6. Self-Check (Warm Ivory) */
-    .check-panel {
-      margin-top: 24px;
-      background: var(--bg-white);
-      border: 1px solid #E3DCD2;
+    .promise-body p {
+      font-size: 14.6px;
+      color: #DCE4EE;
+      line-height: 1.78;
+    }
+
+    /* 6. 자가진단 체크리스트 */
+    .check-box {
+      margin-top: 22px;
+      background: #FFFFFF;
+      border: 1px solid var(--bg-warm-border);
       border-radius: var(--radius-lg);
       padding: 20px 16px;
       box-shadow: var(--shadow-soft);
@@ -956,10 +983,10 @@
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 14px 12px;
+      gap: 11px;
+      padding: 13px 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid #EAE4DC;
+      border: 1px solid #ECE6DC;
       margin-bottom: 10px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -980,10 +1007,10 @@
       flex-shrink: 0;
       width: 20px;
       height: 20px;
-      margin-top: 3px;
-      border: 1.5px solid #94A3B8;
+      margin-top: 2px;
+      border: 1.5px solid #9AA3B2;
       border-radius: 5px;
-      background: #FFFFFF;
+      background: #fff;
       display: grid;
       place-content: center;
       cursor: pointer;
@@ -1002,73 +1029,111 @@
     }
 
     .check-item span {
-      font-size: 14.5px;
-      color: var(--text-ink);
-      line-height: 1.6;
+      font-size: 14.4px;
+      color: var(--text-dark);
+      line-height: 1.58;
       font-weight: 500;
     }
 
-    .check-feedback {
+    .check-result {
       margin-top: 16px;
-      padding: 18px;
+      padding: 16px;
       border-radius: var(--radius-md);
       background: var(--bg-navy);
-      color: var(--text-white);
+      color: var(--text-light);
       display: none;
     }
 
-    .check-feedback.show {
+    .check-result.show {
       display: block;
     }
 
-    .check-feedback h4 {
-      font-size: 15px;
+    .check-result h4 {
+      font-size: 14.5px;
       color: var(--gold-light);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .check-feedback p {
+    .check-result p {
       font-size: 13.8px;
-      color: var(--text-silver);
-      line-height: 1.7;
+      color: #DCE4EE;
+      line-height: 1.68;
     }
 
-    /* 7. Private Consultation Form */
+    /* 7. 비공개 상담 신청 폼 */
     .consult-section {
       background:
-        radial-gradient(circle at 50% 0%, rgba(184, 146, 74, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(194, 155, 83, 0.14) 0%, transparent 55%),
         var(--bg-navy);
-      color: var(--text-white);
-      padding: 72px 0 64px;
+      padding: 68px 0 60px;
     }
 
     .form-card {
-      margin-top: 22px;
+      margin-top: 24px;
       background: var(--bg-navy-card);
-      border: 1px solid rgba(216, 186, 122, 0.38);
+      border: 1px solid rgba(228, 199, 136, 0.35);
       border-radius: var(--radius-lg);
-      padding: 26px 20px;
+      padding: 24px 18px;
+    }
+
+    .kakao-highlight-box {
+      background: rgba(254, 229, 0, 0.08);
+      border: 1px solid rgba(254, 229, 0, 0.38);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      margin-bottom: 16px;
+    }
+
+    .kakao-check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .kakao-check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #FEE500;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .kakao-check-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFE866;
+      line-height: 1.45;
+    }
+
+    .kakao-check-sub {
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-top: 4px;
+      padding-left: 30px;
+      line-height: 1.5;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     .form-group label {
       display: block;
-      font-size: 13.5px;
+      font-size: 13.2px;
       font-weight: 600;
-      color: #F1F5F9;
-      margin-bottom: 7px;
+      color: #E8EEF5;
+      margin-bottom: 6px;
     }
 
     .form-control {
       width: 100%;
-      padding: 14px;
-      background: var(--bg-navy);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 14px 14px;
+      background: #101622;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-sm);
-      color: var(--text-white);
+      color: var(--text-light);
       font-family: inherit;
       font-size: 15px;
     }
@@ -1080,7 +1145,7 @@
 
     select.form-control {
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23CBD5E1' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 6.646a.5.5 0 0 1 .708 0L8 9.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23A3B1C6' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 6.646a.5.5 0 0 1 .708 0L8 9.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
       padding-right: 36px;
@@ -1090,44 +1155,37 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      margin: 16px 0 22px;
+      margin: 16px 0 20px;
       font-size: 13px;
-      color: var(--text-silver);
+      color: var(--text-muted-dark);
       cursor: pointer;
     }
 
     .privacy-row input {
       width: 17px;
       height: 17px;
-      accent-color: var(--gold-light);
+      accent-color: var(--gold);
     }
 
-    .error-banner {
-      display: none;
-      margin-bottom: 14px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: rgba(220, 38, 38, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #FCA5A5;
+    .form-error-msg {
+      color: #F28B82;
       font-size: 13px;
+      margin-top: 10px;
+      text-align: center;
+      display: none;
     }
 
-    .error-banner.show {
-      display: block;
-    }
-
-    /* Sticky Bottom Action Bar */
+    /* 하단 고정 CTA 바 */
     .sticky-bottom {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 120;
-      background: rgba(20, 28, 43, 0.95);
+      background: rgba(18, 25, 38, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(216, 186, 122, 0.28);
+      border-top: 1px solid rgba(228, 199, 136, 0.28);
       padding: 10px 16px;
     }
 
@@ -1142,8 +1200,8 @@
       flex: 1;
       padding: 13px 14px;
       border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #D8BA7A 0%, #B8924A 100%);
-      color: #141C2B;
+      background: linear-gradient(135deg, #DFC080 0%, #BD954C 100%);
+      color: #121926;
       font-weight: 800;
       font-size: 14.5px;
       text-align: center;
@@ -1154,113 +1212,35 @@
       padding: 13px 14px;
       border-radius: var(--radius-sm);
       background: rgba(255, 255, 255, 0.08);
-      color: var(--text-white);
+      color: var(--text-light);
       font-weight: 600;
       font-size: 13px;
       text-decoration: none;
       display: flex;
       align-items: center;
-      white-space: nowrap;
     }
 
     footer {
-      background: var(--bg-navy-deep);
+      background: #0B1019;
       border-top: 1px solid var(--bg-navy-border);
       padding: 32px 0 42px;
-      color: var(--text-muted-dark);
+      color: #7D899C;
       font-size: 12.5px;
       line-height: 1.75;
     }
 
     footer strong {
-      color: #E2E8F0;
+      color: #B4C0D0;
       display: block;
       margin-bottom: 6px;
       font-size: 13.5px;
     }
 
-    /* Document Lightbox Modal */
-    .lightbox-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 15, 25, 0.92);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 1050;
-    }
-
-    .lightbox-backdrop.open {
-      display: flex;
-    }
-
-    .lightbox-header {
-      width: 100%;
-      max-width: 520px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .lightbox-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gold-light);
-    }
-
-    .lightbox-close-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .lightbox-body {
-      width: 100%;
-      max-width: 520px;
-      max-height: 76vh;
-      background: #FFFFFF;
-      border-radius: var(--radius-md);
-      overflow: auto;
-      padding: 8px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .lightbox-body img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 6px;
-    }
-
-    .lightbox-hint {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--text-muted-dark);
-      text-align: center;
-    }
-
-    /* Confirmation Modal */
+    /* 상담 접수 완료 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(14, 20, 32, 0.85);
+      background: rgba(11, 16, 25, 0.85);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1274,25 +1254,25 @@
 
     .modal-box {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: var(--bg-navy-card);
-      border: 1px solid var(--gold-light);
+      border: 1px solid var(--gold);
       border-radius: var(--radius-lg);
-      padding: 28px 22px;
+      padding: 26px 20px;
       text-align: center;
-      color: var(--text-white);
     }
 
     .modal-box h4 {
       font-size: 18px;
+      color: var(--text-light);
       margin-bottom: 10px;
     }
 
     .modal-box p {
       font-size: 14px;
-      color: var(--text-silver);
-      line-height: 1.7;
-      margin-bottom: 22px;
+      color: #DCE4EE;
+      line-height: 1.68;
+      margin-bottom: 20px;
     }
 
     .modal-close {
@@ -1301,132 +1281,264 @@
       border: none;
       border-radius: var(--radius-sm);
       background: var(--gold-light);
-      color: var(--bg-navy);
+      color: #121926;
       font-weight: 800;
       font-size: 14.5px;
       cursor: pointer;
+    }
+
+    /* 실제 개시문 확대 라이트박스 모달 */
+    .doc-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 20, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      z-index: 1100;
+      padding: 16px;
+    }
+
+    .doc-lightbox.open {
+      display: flex;
+    }
+
+    .doc-lightbox-top {
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .doc-lightbox-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .doc-lightbox-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .doc-lightbox-body {
+      flex: 1;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      overflow-y: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      border-radius: 10px;
+    }
+
+    .doc-lightbox-body img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #FFFFFF;
+      display: block;
     }
   </style>
 </head>
 <body>
 
-  <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- 1. Top Sticky Header -->
+  <!-- 상단 고정 바 -->
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
         <div class="brand-mark">이룸</div>
         <div>
           <div class="brand-name">이룸 법률사무소</div>
-          <div class="brand-sub">부산회생법원 바로 앞 · 투자·청산 채무 전담</div>
+          <div class="brand-sub">부산회생법원 바로 앞 · 개인회생 전담</div>
         </div>
       </a>
-      <a href="#consult" class="topbar-btn">상담 신청</a>
+      <a href="#consult" class="topbar-btn">비공개 상담</a>
     </div>
   </header>
 
   <div id="top"></div>
 
-  <!-- 2. Hero Section -->
+  <!-- 1. 히어로 섹션 -->
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">주식 청산 · 투자 손실 개인회생 집중 안내</div>
+      <div class="hero-badge">주식 청산 · 투자 손실 개인회생</div>
       <h1 class="hero-title">
         주식은 청산됐지만,<br />
         <span class="highlight">빚은 청산되지 않았습니다.</span>
       </h1>
       <p class="hero-lead">
-        계좌가 비워진 뒤에도 매달 돌아오는 원금과 이자 때문에 밤잠을 설치고 계실 겁니다. 투자에 실패했다고 해서 인생까지 끝난 것은 아닙니다. 이제 혼자 짊어지려 애쓰지 않으셔도 됩니다.
+        계좌가 비워진 뒤에도 매달 돌아오는 이자와 독촉은 멈추지 않습니다. 혼자 자책하며 버티기엔 이미 많이 지치셨을 겁니다.
       </p>
 
-      <div class="comfort-quote">
-        “내 판단이 틀렸다는 자책감에 가족에게도 말 못 한 채 혼자 버티고 계신가요? 이미 겪은 손실 위에 절차까지 꼬여 더 지치지 않도록, 이룸이 가장 현실적이고 안전한 출구를 함께 열겠습니다.”
+      <div class="comfort-card">
+        <p>
+          어려운 법률 용어나 복잡한 절차는 모르셔도 괜찮습니다. <strong>20년 이상 베테랑 실무자가 처음부터 끝까지 곁에서 챙기며</strong>, 무너진 일상을 다시 세울 현실적인 길을 함께 찾겠습니다.
+        </p>
       </div>
 
-      <a href="#consult" class="btn-primary">내 상황 비공개로 점검받기</a>
-      <p class="cta-sub">100% 비밀 보장 · 가족·직장 통보 없음 · 부산 연제구 이룸 법률사무소</p>
+      <a href="#consult" class="btn-primary">내 상황 조용히 점검받아 보기</a>
+      <p class="cta-sub">100% 비공개 진행 · 가족과 직장에는 절대 알려지지 않습니다</p>
     </div>
   </section>
 
-  <!-- 3. 냉정한 현실 직시 (3 Core Issues in Plain Language) -->
-  <section class="section-ivory">
+  <!-- 2. 현실 직시 섹션 -->
+  <section class="section-warm">
     <div class="container">
-      <div class="eyebrow">냉정한 현실 직시</div>
       <h2 class="section-title">
-        원금은 사라졌는데<br />
-        매달 이자와 독촉만 남으셨죠?
+        은행에서 빌려 투자하다 잃은 빚,<br />
+        왜 처음부터 잘 맡겨야 할까요?
       </h2>
       <p class="section-desc">
-        주식으로 빚이 남았다고 해서 개인회생이 불가능한 것은 아닙니다. 다만 생활비로 생긴 빚과는 법원이 확인하는 포인트가 다르기 때문에 <strong>처음부터 3가지를 정확히 정리해야 합니다.</strong>
+        결국 은행 빚이 남은 건 똑같아 보여도, 법원은 <strong>“그 돈이 어떻게 줄었고 지금 어디에 있는지”</strong>를 훨씬 꼼꼼히 따집니다.
       </p>
 
-      <div class="story-cards">
-        <div class="ivory-card">
-          <span class="issue-tag">핵심 01 · 자금 흐름 증명</span>
-          <h3>“날린 돈을 어딘가 숨긴 건 아닐까?” 하는 의심부터 풀어야 합니다</h3>
+      <div class="story-stack">
+        <div class="warm-card">
+          <h3>원금은 사라졌는데 이자만 갚는 날들</h3>
           <p>
-            계좌 잔고가 줄었다는 말만으로는 부족합니다. 돈이 실제로 투자로 사라졌는지, 다른 통장이나 재산으로 빠져나간 흔적은 없는지 깔끔하게 보여주어야 불필요한 오해를 피할 수 있습니다.
+            손에 남은 돈은 없는데 대출 원금과 이자는 그대로 남아, 월급을 받아도 빚 막기에 급급한 악순환이 이어집니다. 이 고리는 혼자 힘만으로는 끊기 어렵습니다.
           </p>
         </div>
 
-        <div class="ivory-card">
-          <span class="issue-tag">핵심 02 · 최근 집중 대출 정리</span>
-          <h3>폭락 직전 급하게 빌린 돈이 많을수록 첫 설명이 중요합니다</h3>
+        <div class="warm-card">
+          <h3>주식 빚은 첫 서류에서 방향이 갈립니다</h3>
           <p>
-            손실을 만회하려고 단기간에 여러 곳에서 대출을 받은 경우, 법원이 그 경위를 훨씬 꼼꼼히 따집니다. 첫 서류에서 전체 흐름을 논리적으로 엮어두어야 거절 위험을 낮출 수 있습니다.
+            증권사와 은행 거래 내역이 수백 건씩 얽혀 있다 보니, 첫 서류를 대충 내면 “다시 설명해 오세요”라는 요구가 반복되다 결국 거절당하기 쉽습니다.
           </p>
         </div>
+      </div>
 
-        <div class="ivory-card">
-          <span class="issue-tag">핵심 03 · 의뢰인의 시간과 마음 보호</span>
-          <h3>수백 장의 증권·은행 내역, 혼자 정리하다 지치지 않으셔야 합니다</h3>
-          <p>
-            이미 큰 손실로 지친 상태에서 수년 치 거래 내역을 혼자 정리하고 법원 질문에 답하기란 쉽지 않습니다. 복잡한 서류와 소명 작업은 베테랑 전문가에게 맡기고 일상을 지키셔야 합니다.
-          </p>
-        </div>
+      <div class="gentle-note">
+        <p>
+          <strong>혼자 통장 내역을 뒤지며 괴로워하지 마십시오.</strong> 복잡한 거래 흐름을 법원이 납득할 수 있게 정리하는 일은 20년 넘게 이 일만 해온 실무자의 몫입니다.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- 4. 실제 사례 및 실제 개시문 보기 (Fixed-Height CSS Grid Overlap) -->
-  <section class="section-dark">
+  <!-- 3. 차등 탕감률 적용 모의 계산기 -->
+  <section class="section-warm-white" style="border-top: 1px solid var(--bg-warm-border);">
     <div class="container">
-      <div class="eyebrow">실제 조정 사례 및 개시결정문</div>
+      <h2 class="section-title">
+        이룸의 평균 탕감률로 계산한<br />
+        내 채무 조정 간단히 알아보기
+      </h2>
+      <p class="section-desc">
+        현재 총 채무 금액을 선택해 보세요. 채무 규모에 따른 <strong>이룸 평균 탕감률(72%~92%)과 최대 5년(60개월) 분할 변제</strong>를 적용했을 때 매달 갚아야 할 금액이 얼마나 줄어드는지 실시간으로 확인할 수 있습니다.
+      </p>
+
+      <div class="calc-card">
+        <div class="calc-top-row">
+          <div class="calc-label-group">
+            <span class="calc-label">현재 총 채무액</span>
+            <span class="calc-rate-pill" id="ratePill">예상 88% 탕감</span>
+          </div>
+          <span class="calc-current-debt" id="debtDisplay">3억 원</span>
+        </div>
+
+        <input type="range" class="debt-slider" id="debtSlider" min="5000" max="50000" step="1000" value="30000" aria-label="총 채무액 선택" />
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-val="5000">5천만 원</button>
+          <button type="button" class="preset-btn" data-val="10000">1억 원</button>
+          <button type="button" class="preset-btn active" data-val="30000">3억 원</button>
+          <button type="button" class="preset-btn" data-val="50000">5억 원</button>
+        </div>
+
+        <div class="calc-bars">
+          <div class="calc-bar-group">
+            <div class="calc-bar-meta">
+              <span>기존 총 채무 (100%)</span>
+              <strong id="barOldText">3억 원</strong>
+            </div>
+            <div class="calc-track">
+              <div class="calc-fill-old" id="barOldFill"></div>
+            </div>
+          </div>
+
+          <div class="calc-bar-group">
+            <div class="calc-bar-meta">
+              <span id="barNewLabel">88% 탕감 후 총 변제액 (12%)</span>
+              <strong id="barNewText" style="color: #9A7532;">3,600만 원</strong>
+            </div>
+            <div class="calc-track">
+              <div class="calc-fill-new" id="barNewFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result-stack">
+          <div class="calc-tier-top">
+            <span id="totalRepayLabel">조정 후 총 변제액 (88% 탕감)</span>
+            <strong id="totalRepayText">3,600만 원</strong>
+          </div>
+
+          <div class="calc-tier-main">
+            <div class="tier-label-wrap">
+              <span class="tier-badge">최대 5년(60개월) 분할 기준</span>
+              <span class="tier-title">예상 월 변제액</span>
+            </div>
+            <strong id="monthlyRepayText">월 60만 원</strong>
+          </div>
+        </div>
+
+        <p class="calc-disclaimer">
+          ※ 채무 규모가 클수록 탕감률이 높아지는 실제 실무 경향(5천만 원 72% ~ 5억 원 92%)을 반영한 모의 계산이며, 실제 월 변제금은 개인의 월 소득·부양가족·보유 재산에 따라 달라집니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 실제 사례 + 익명 후기 3건 & 실제 법원 개시문 4종 -->
+  <section class="section-navy">
+    <div class="container">
       <h2 class="section-title">
         채무 약 3억 3천만 원,<br />
         월 변제금은 이렇게 낮아졌습니다
       </h2>
-      <p class="section-desc" style="color: var(--text-silver);">
+      <p class="section-desc" style="color: #D1DAE6;">
         개인회생은 내 월급에서 최소한의 생활비만 빼고 정해진 기간 동안 갚은 뒤, 나머지 빚을 모두 정리받는 제도입니다.
       </p>
 
       <div class="case-tabs">
-        <button type="button" class="case-tab active" data-tab="caseA">채무 약 3.36억 실제 사례</button>
-        <button type="button" class="case-tab" data-tab="caseB">실제 개시문 보기</button>
+        <button type="button" class="case-tab active" data-tab="tabCase">채무 약 3.36억 실제 사례</button>
+        <button type="button" class="case-tab" data-tab="tabDocs">실제 개시문 보기</button>
       </div>
 
-      <!-- Fixed-height Overlapping Container (Zero layout shift) -->
-      <div class="case-stage">
-        <!-- Tab 1: 채무 약 3.36억 실제 사례 -->
-        <div class="case-panel active" id="caseA">
+      <div class="case-panels-stack">
+        <!-- 탭 1: 실제 사례 + 익명 후기 3건 -->
+        <div class="case-panel active" id="tabCase">
           <div>
-            <div class="stat-pair">
+            <div class="stat-grid">
               <div class="stat-box">
-                <span>기존 총 채무액(사례 기준)</span>
-                <strong class="old">약 3억 3,651만 원</strong>
+                <span>조정 전 총 채무</span>
+                <strong class="before">약 3억 3,651만 원</strong>
               </div>
               <div class="stat-box">
-                <span>조정 후 월 변제금(45개월)</span>
-                <strong class="gold">월 724,673원</strong>
+                <span>조정 후 월 변제금</span>
+                <strong class="after">월 724,673원</strong>
               </div>
             </div>
 
-            <div class="bar-card">
+            <div class="bar-box">
               <div class="bar-row">
                 <div class="bar-label">
-                  <span>감당하기 힘들었던 기존 원금</span>
+                  <span>원래 갚아야 했던 전체 빚</span>
                   <span>약 3억 3,651만 원</span>
                 </div>
                 <div class="bar-track">
@@ -1435,302 +1547,243 @@
               </div>
               <div class="bar-row">
                 <div class="bar-label">
-                  <span>실제 갚는 총액(원금의 약 9.7%)</span>
-                  <span style="color: var(--gold-light); font-weight: 700;">약 3,261만 원(월 72만 원대)</span>
+                  <span>실제 갚는 총액 (원금의 약 9.7%)</span>
+                  <span style="color: var(--gold-light); font-weight: 700;">약 3,261만 원 (45개월)</span>
                 </div>
                 <div class="bar-track">
-                  <div class="bar-fill-gold-sm"></div>
+                  <div class="bar-fill-gold"></div>
                 </div>
               </div>
             </div>
 
-            <p class="case-text">
-              여러 금융권 채무가 얽힌 사건이라도 소득과 생활 여건을 정확히 반영해 변제계획안을 세우면, 감당 가능한 월 변제금으로 다시 시작할 수 있습니다.
-            </p>
-
-            <!-- Client Case Reviews to balance height & build conviction -->
-            <div class="case-reviews">
-              <div class="review-item">
+            <div class="review-stack">
+              <div class="review-card">
                 <div class="review-header">
-                  <span class="review-author">30대 직장인 김OO 님 · 주식 청산 후 채무 3.3억</span>
+                  <span class="review-tag">실제 진행 사례 · 김○○님 (30대 직장인)</span>
                   <span class="review-badge">개시결정 완료</span>
                 </div>
-                <p class="review-quote">
-                  “남들 다 벌 때 나만 잃었다는 자책감에 밤잠을 설쳤는데, 20년 넘은 실무자분이 복잡한 계좌 내역을 처음부터 하나씩 정리해 주셔서 월 72만 원대로 숨통이 트였습니다.”
+                <p class="review-text">
+                  “남들 다 벌 때 나만 잃었다는 자책감에 밤잠을 설쳤습니다. 20년 넘은 실무자분이 복잡한 증권사·은행 내역을 처음부터 정리해 주셔서 월 72만 원대로 숨통이 트였습니다.”
                 </p>
               </div>
 
-              <div class="review-item">
+              <div class="review-card">
                 <div class="review-header">
-                  <span class="review-author">40대 가장 박OO 님 · 반대매매 다중 채무</span>
-                  <span class="review-badge">밀착 케어 사례</span>
+                  <span class="review-tag">실제 진행 사례 · 박○○님 (40대 가장)</span>
+                  <span class="review-badge">변제계획 인가</span>
                 </div>
-                <p class="review-quote">
-                  “다른 곳에선 주식 빚이라 어렵다고 겁부터 줬는데, 이룸에서는 첫 상담부터 차분하게 방향을 잡아주셨고 법원 앞 사무실에서 출석 당일 아침까지 챙겨주셔서 무사히 통과했습니다.”
+                <p class="review-text">
+                  “다른 곳에선 주식 빚이라 어렵다고 겁부터 줬는데, 이룸에서는 차분히 방향을 잡아주셨습니다. 법원 앞 사무실에서 출석 당일 아침까지 챙겨주셔서 무사히 통과했습니다.”
+                </p>
+              </div>
+
+              <div class="review-card">
+                <div class="review-header">
+                  <span class="review-tag">실제 진행 사례 · 이○○님 (30대 회사원)</span>
+                  <span class="review-badge">월 11만 원대 조정</span>
+                </div>
+                <p class="review-text">
+                  “반대매매 이후 카드론과 마이너스통장 이자만 매달 수백만 원씩 나가 막막했습니다. 혼자 끙끙대다 카톡으로 먼저 문의했는데, 정말 제 편에서 끝까지 챙겨주셔서 다시 살아갈 용기를 얻었습니다.”
                 </p>
               </div>
             </div>
           </div>
-          <p class="case-footnote">
-            ※ 실제 변제예정액표 사례와 의뢰인 후기를 바탕으로 재구성한 안내이며, 개인의 소득·재산·부양가족에 따라 실제 금액은 달라집니다.
-          </p>
+
+          <div>
+            <p class="panel-sub">※ 실제 진행 사례(변제예정액표) 및 의뢰인 후기를 바탕으로 구성했으며, 개개인의 소득과 재산에 따라 결과는 달라질 수 있습니다.</p>
+          </div>
         </div>
 
-        <!-- Tab 2: 실제 개시문 보기 (4 Real Court Documents 2x2 Gallery) -->
-        <div class="case-panel" id="caseB">
+        <!-- 탭 2: 실제 법원 개시문 4종 -->
+        <div class="case-panel" id="tabDocs">
           <div>
             <div class="doc-grid">
               <button type="button" class="doc-thumb-btn" data-src="4_2.png" data-title="부산회생법원 개인회생 개시결정문">
-                <div class="doc-thumb-frame">
-                  <img src="4_2.png" alt="부산회생법원 개인회생 개시결정문" onerror="this.onerror=null; this.src=window.__docFallback1;" />
-                  <span class="doc-zoom-badge">확대</span>
+                <div class="doc-img-wrap">
+                  <img src="4_2.png" alt="부산회생법원 개인회생 개시결정문" onerror="this.src='https://placehold.co/300x400/1A2333/E4C788?text=개시결정문'" />
+                  <span class="doc-zoom-pill">크게 보기</span>
                 </div>
-                <span class="doc-thumb-caption">부산회생법원 개시결정문</span>
+                <div>
+                  <div class="doc-caption">부산회생법원 개시결정문</div>
+                  <div class="doc-sub">개인회생절차 개시 결정</div>
+                </div>
               </button>
 
-              <button type="button" class="doc-thumb-btn" data-src="5_2.png" data-title="변제예정액표 1페이지 (총 채무 약 3.36억)">
-                <div class="doc-thumb-frame">
-                  <img src="5_2.png" alt="변제예정액표 1페이지" onerror="this.onerror=null; this.src=window.__docFallback2;" />
-                  <span class="doc-zoom-badge">확대</span>
+              <button type="button" class="doc-thumb-btn" data-src="5_2.png" data-title="개인회생채권 변제예정액표 (1/2)">
+                <div class="doc-img-wrap">
+                  <img src="5_2.png" alt="개인회생채권 변제예정액표 1페이지" onerror="this.src='https://placehold.co/300x400/1A2333/E4C788?text=변제예정액표+1'" />
+                  <span class="doc-zoom-pill">크게 보기</span>
                 </div>
-                <span class="doc-thumb-caption">변제예정액표 (1페이지)</span>
+                <div>
+                  <div class="doc-caption">변제예정액표 (1/2)</div>
+                  <div class="doc-sub">총 채무 3.36억 · 45회 산정</div>
+                </div>
               </button>
 
-              <button type="button" class="doc-thumb-btn" data-src="6_2.png" data-title="변제예정액표 2페이지 (월 724,673원 · 변제율 9.7%)">
-                <div class="doc-thumb-frame">
-                  <img src="6_2.png" alt="변제예정액표 2페이지" onerror="this.onerror=null; this.src=window.__docFallback3;" />
-                  <span class="doc-zoom-badge">확대</span>
+              <button type="button" class="doc-thumb-btn" data-src="6_2.png" data-title="개인회생채권 변제예정액표 (2/2)">
+                <div class="doc-img-wrap">
+                  <img src="6_2.png" alt="개인회생채권 변제예정액표 2페이지" onerror="this.src='https://placehold.co/300x400/1A2333/E4C788?text=변제예정액표+2'" />
+                  <span class="doc-zoom-pill">크게 보기</span>
                 </div>
-                <span class="doc-thumb-caption">월 724,673원 산정내역</span>
+                <div>
+                  <div class="doc-caption">변제예정액표 (2/2)</div>
+                  <div class="doc-sub">월 724,673원 · 변제율 9.7%</div>
+                </div>
               </button>
 
-              <button type="button" class="doc-thumb-btn" data-src="8_2.png" data-title="변제예정액표 60회 사례 (월 119,282원)">
-                <div class="doc-thumb-frame">
-                  <img src="8_2.png" alt="변제예정액표 60회 사례" onerror="this.onerror=null; this.src=window.__docFallback4;" />
-                  <span class="doc-zoom-badge">확대</span>
+              <button type="button" class="doc-thumb-btn" data-src="8_2.png" data-title="개인회생채권 변제예정액표 (60회 사례)">
+                <div class="doc-img-wrap">
+                  <img src="8_2.png" alt="개인회생채권 변제예정액표 60회 사례" onerror="this.src='https://placehold.co/300x400/1A2333/E4C788?text=변제예정액표+60회'" />
+                  <span class="doc-zoom-pill">크게 보기</span>
                 </div>
-                <span class="doc-thumb-caption">60회 분할 변제 사례</span>
+                <div>
+                  <div class="doc-caption">변제예정액표 (60회 사례)</div>
+                  <div class="doc-sub">월 119,282원 · 변제율 10.5%</div>
+                </div>
               </button>
             </div>
           </div>
-          <p class="case-footnote">
-            ※ 각 문서를 누르시면 원본 크기로 자세히 확인하실 수 있습니다. (개인정보는 비식별 처리되었습니다.)
-          </p>
+
+          <div>
+            <p class="panel-note">
+              각 문서를 누르시면 실제 부산회생법원 개시결정문과 변제예정액표 원본을 크게 확인하실 수 있습니다.
+            </p>
+            <p class="panel-sub">※ 의뢰인 개인정보 보호를 위해 성명 및 사건번호 일부는 비식별 처리되었습니다.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. 90% 탕감 · 5년(60개월) 채무 조정 계산기 -->
-  <section class="section-white">
+  <!-- 5. 이룸을 선택해야 하는 3가지 이유 + 대표변호사 약속 -->
+  <section class="section-warm-white">
     <div class="container">
-      <div class="eyebrow">이룸 평균 탕감률 기준</div>
       <h2 class="section-title">
-        이룸 평균 탕감률로 계산한<br />
-        내 채무 조정 간단히 알아보기
+        이룸을 선택해야 하는<br />
+        분명한 3가지 이유
       </h2>
       <p class="section-desc">
-        현재 보유하신 총 채무액을 선택해 보세요. 이룸의 평균 탕감률(90%)과 5년(60개월) 분할 변제 기준을 적용했을 때 월 부담이 얼마나 낮아지는지 한눈에 확인하실 수 있습니다.
+        겉만 번지르르한 말보다, 실제 사건을 통과시키는 실력과 현장 대응력이 중요합니다.
       </p>
 
-      <div class="calc-card">
-        <div class="calc-top-row">
-          <span class="calc-label">현재 총 채무액 선택</span>
-          <span class="calc-current-debt" id="debtDisplay">3억 원</span>
-        </div>
-
-        <input
-          type="range"
-          id="debtSlider"
-          class="debt-slider"
-          min="5000"
-          max="50000"
-          step="1000"
-          value="30000"
-          aria-label="총 채무액 선택 슬라이더"
-        />
-
-        <div class="preset-row">
-          <button type="button" class="preset-btn" data-val="5000">5천만 원</button>
-          <button type="button" class="preset-btn" data-val="10000">1억 원</button>
-          <button type="button" class="preset-btn" data-val="20000">2억 원</button>
-          <button type="button" class="preset-btn active" data-val="30000">3억 원</button>
-          <button type="button" class="preset-btn" data-val="50000">5억 원</button>
-        </div>
-
-        <!-- Visual Horizontal Comparison Bar (100% Red vs 10% Gold) -->
-        <div class="calc-bar-box">
-          <div class="bar-row">
-            <div class="bar-label">
-              <span>기존 총 채무액 (100%)</span>
-              <span id="barBeforeText">3억 원</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill-red"></div>
-            </div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label">
-              <span>조정 후 총 변제액 (90% 탕감 · 10% 변제)</span>
-              <span id="barAfterText" style="color: var(--gold-light); font-weight: 700;">3,000만 원</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill-gold" id="barAfterFill"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bold Vertical 2-Tier Mobile Result Layout -->
-        <div class="calc-tier-stack">
-          <div class="calc-tier-box">
-            <div class="tier-left">
-              <span class="tier-badge">평균 90% 탕감 적용</span>
-              <div class="tier-title">조정 후 총 변제액</div>
-              <div class="tier-sub" id="forgivenSubText">예상 탕감액 2억 7,000만 원</div>
-            </div>
-            <div class="tier-amount" id="totalRepayAmount">3,000만 원</div>
-          </div>
-
-          <div class="calc-tier-box tier-hero">
-            <div class="tier-left">
-              <span class="tier-badge">5년(60개월) 분할 변제</span>
-              <div class="tier-title">60개월 분할 시 예상 월 변제액</div>
-              <div class="tier-sub">이자 전액 면제 · 원금 일부 분할 납부</div>
-            </div>
-            <div class="tier-amount" id="monthlyPayment">월 50만 원</div>
-          </div>
-        </div>
-
-        <p class="calc-disclaimer">
-          ※ 이룸 법률사무소 평균 탕감률(90%) 및 최대 5년(60개월) 분할 변제 기준 예시입니다. 실제 변제 기간(36~60개월)과 월 변제금액은 신청인의 월 소득, 부양가족, 보유 재산에 따라 달라집니다.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Why Eloom 3 Reasons + Attorney Profile & Sincere Promise -->
-  <section class="section-ivory" style="border-top: 1px solid #EAE4DC;">
-    <div class="container">
-      <div class="eyebrow">이룸을 선택해야 하는 3가지 이유</div>
-      <h2 class="section-title">
-        흔들리는 마음까지 지켜드리는<br />
-        이룸만의 3가지 약속
-      </h2>
-      <p class="section-desc">
-        어려운 법률 용어로 겁주지 않습니다. 의뢰인이 가장 불안해하는 지점을 정확히 짚어 해결합니다.
-      </p>
-
-      <div class="reason-stack">
-        <!-- Reason 1 -->
+      <div class="reason-list">
         <div class="reason-card">
-          <span class="reason-pill">첫째 · 주식·투자 손실 특화 설계</span>
-          <h3>주식 빚은 첫 서류 흐름 정리가 승부처입니다</h3>
+          <div class="reason-top">
+            <div class="reason-num">1</div>
+            <h3>주식·투자 채무에 강한 첫 설계</h3>
+          </div>
           <p>
-            일반 생활고 빚처럼 대충 접수하면 거절당하기 쉽습니다. 이룸은 돈이 들어오고 청산된 흐름을 처음부터 한눈에 보이게 엮어내어, 쓸데없는 서류 반려와 시간 낭비를 막아드립니다.
+            어디서 얼마를 빌려 어떻게 손실이 났는지 처음 서류부터 한눈에 보이게 정리합니다. 법원의 의심과 거절 위험을 미리 걷어내야 통과 확률이 높아집니다.
           </p>
         </div>
 
-        <!-- Reason 2 -->
-        <div class="reason-card highlight-card">
-          <span class="reason-pill">둘째 · 부산회생법원 바로 앞 현장 케어</span>
-          <h3>부산회생법원 바로 앞이라 ‘출석 당일’이 든든합니다</h3>
-          <p>
-            개인회생을 진행하면 법원에 직접 나가야 하는 날이 꼭 옵니다. 멀리 떨어진 사무실을 쓰면 혼자 긴장한 채 법정에 들어가야 하지만, 이룸은 <strong>부산회생법원 바로 앞(부산 연제구)</strong>에 자리하고 있습니다. 출석 당일 아침 사무실에 들러 예상 질문과 대답 요령을 1:1로 짚고 들어가실 수 있습니다.
-          </p>
-        </div>
-
-        <!-- Reason 3 -->
         <div class="reason-card">
-          <span class="reason-pill">셋째 · 20년 이상 베테랑 실무자 밀착 케어</span>
-          <h3>20년 이상 베테랑 실무자가 자료 정리부터 최종 결정까지 함께합니다</h3>
+          <div class="reason-top">
+            <div class="reason-num">2</div>
+            <h3>부산회생법원 바로 앞, 당일 현장 케어</h3>
+          </div>
           <p>
-            서류만 받아놓고 추가 질문이 오면 의뢰인에게 떠넘기는 공장식 사무실과는 다릅니다. <strong>20년 이상 현장을 지킨 베테랑 실무자</strong>가 시작부터 최종 결정이 나오는 날까지 곁에서 세심하게 책임집니다.
+            개인회생은 법원에 최소 한 번 이상 직접 출석해야 합니다. 법원 코앞 사무실에서 출석 당일 아침까지 판사님 예상 질문과 대답 요령을 바로 코칭받고 들어가실 수 있습니다.
+          </p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-top">
+            <div class="reason-num">3</div>
+            <h3>20년 이상 베테랑 실무자의 끝까지 밀착 케어</h3>
+          </div>
+          <p>
+            접수만 해두고 의뢰인에게 서류를 떠넘기지 않습니다. 20년 넘게 도산 사건을 다뤄온 베테랑 실무자가 자료 준비부터 최종 허가까지 끝까지 곁에서 챙깁니다.
           </p>
         </div>
       </div>
 
-      <!-- Managing Attorney Profile & Heartfelt Closing Commitment -->
-      <div class="attorney-promise-card">
-        <div class="attorney-profile-row">
-          <div class="attorney-avatar">
-            <img
-              src="변호사이미지.jpg"
-              alt="대표변호사 장혜승"
-              onerror="this.onerror=null; this.src=window.__attorneyFallback;"
-            />
+      <!-- 좌측 정렬 약속 카드 + 골드 하이라이터 효과 -->
+      <div class="promise-box" id="promiseBox">
+        <div class="promise-profile">
+          <div class="lawyer-avatar">
+            <img src="변호사이미지.png" alt="대표변호사 장혜승" onerror="this.src='https://placehold.co/128x128/121926/E4C788?text=장혜승'" />
           </div>
-          <div class="attorney-meta">
-            <span class="attorney-role">이룸 법률사무소 책임 전담</span>
-            <div class="attorney-name">대표변호사 장혜승</div>
-            <div class="attorney-cred">개인회생·파산 전문 · 수천 건 이상 도산사건 전담</div>
+          <div class="lawyer-meta">
+            <div class="role">개인회생 · 파산 전담</div>
+            <div class="name">대표변호사 장혜승</div>
+            <div class="career">수천 건 이상 도산사건 전담 · 베테랑 실무팀 협업</div>
           </div>
         </div>
 
-        <div class="promise-quote">
-          “복잡한 설명보다 <span>이룸을 믿고 맡겨주십시오.</span><br />
-          지친 마음까지 다독이며,<br />
-          <span>끝까지 결과로 보답하겠습니다.</span>”
+        <div class="promise-body">
+          <h3>
+            복잡한 설명보다<br />
+            이룸을 믿고 맡겨주십시오.<br />
+            <span class="result-punch">끝까지 결과로 보답하겠습니다.</span>
+          </h3>
+          <p>
+            지금 필요한 건 어려운 법 조항이 아니라, 내 편이 되어 끝까지 책임져 줄 든든한 사람입니다. 지친 마음까지 다독이며, 다시 시작하실 수 있도록 최선을 다하겠습니다.
+          </p>
         </div>
-        <p class="promise-sub">
-          지금 필요한 건 완벽한 서류가 아니라, 내 편이 되어 끝까지 함께 걸어줄 든든한 조력자입니다.
-        </p>
       </div>
     </div>
   </section>
 
-  <!-- 7. Interactive Quick Self-Check -->
-  <section class="section-white" style="border-top: 1px solid #E2E8F0;">
+  <!-- 6. 자가진단 체크리스트 -->
+  <section class="section-warm" style="border-top: 1px solid var(--bg-warm-border);">
     <div class="container">
-      <div class="eyebrow">간편 마음·상황 점검</div>
       <h2 class="section-title">
-        지금 겪고 계신 상황에<br />
-        해당하는 항목을 눌러보세요
+        해당하는 항목이 있다면<br />
+        편안한 마음으로 확인해 보세요
       </h2>
       <p class="section-desc">
-        혼자 고민하지 않으셔도 됩니다. 체크해 보시면 지금 어떤 도움이 필요한지 바로 안내해 드립니다.
+        체크해 주신 내용을 바탕으로 지금 가장 먼저 챙겨야 할 부분을 안내해 드립니다.
       </p>
 
-      <div class="check-panel">
+      <div class="check-box">
         <label class="check-item">
           <input type="checkbox" class="diag-check" />
-          <span>주식 청산·손실 후 남은 빚이 크고, 매달 이자 내기조차 숨이 막힌다.</span>
+          <span>주식 청산·손실 이후 남은 빚이 커서 매달 이자 감당이 어렵다.</span>
         </label>
         <label class="check-item">
           <input type="checkbox" class="diag-check" />
-          <span>은행 대출, 카드론, 마이너스통장 등 여러 곳에서 빚이 생겼다.</span>
+          <span>은행 대출, 카드론, 마이너스통장 등 여러 곳의 빚이 섞여 있다.</span>
         </label>
         <label class="check-item">
           <input type="checkbox" class="diag-check" />
-          <span>증권사·은행 거래 내역이 너무 많아서 혼자 정리할 엄두가 안 난다.</span>
+          <span>거래 내역이 너무 많고 복잡해서 혼자 준비할 엄두가 나지 않는다.</span>
         </label>
         <label class="check-item">
           <input type="checkbox" class="diag-check" />
-          <span>거절당하거나 중간에 꼬이지 않도록 베테랑에게 끝까지 맡기고 싶다.</span>
+          <span>거절당하거나 기간이 길어질까 봐 처음부터 제대로 된 곳에 맡기고 싶다.</span>
         </label>
 
-        <div class="check-feedback" id="diagResult">
-          <h4 id="diagTitle">이룸이 함께 풀어드릴 수 있는 상황입니다</h4>
+        <div class="check-result" id="diagResult">
+          <h4 id="diagTitle">20년 이상 베테랑 실무자가 함께 정리해 드립니다</h4>
           <p id="diagDesc"></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. Private Consultation Form -->
+  <!-- 7. 비공개 상담 신청 폼 -->
   <section class="consult-section" id="consult">
     <div class="container">
-      <div class="eyebrow">비공개 1:1 상담 신청</div>
       <h2 class="section-title">
-        무거운 마음, 오늘 여기서<br />
-        조금 내려놓으셔도 좋습니다
+        혼자 앓던 시간은 오늘로 줄이고,<br />
+        조용히 해결의 첫걸음을 떼어 보세요
       </h2>
-      <p class="section-desc" style="color: var(--text-silver);">
-        무리하게 진행을 권하지 않습니다. 지금 내 상황에서 얼마나 줄일 수 있을지, 부담 없이 편하게 물어보세요.
+      <p class="section-desc" style="color: #D1DAE6;">
+        무리하게 진행을 권하지 않습니다. 지금 내 상황에서 얼마나 줄일 수 있는지부터 차분하게 안내해 드립니다.
       </p>
 
       <form class="form-card" id="leadForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="kakao-highlight-box">
+          <label class="kakao-check-label">
+            <input type="checkbox" id="kakaoQuietCheck" name="kakao_quiet_consult" value="카톡으로 조용히 먼저 상담받기" checked />
+            <span class="kakao-check-text">카톡으로 조용히 먼저 상담받기</span>
+          </label>
+          <div class="kakao-check-sub">전화 통화가 부담스러우시다면 카카오톡 메시지로 먼저 조용히 안내해 드립니다.</div>
+        </div>
+
         <div class="form-group">
-          <label for="userName">성함 (가명·이니셜도 괜찮습니다)</label>
+          <label for="userName">성함 (가명·이니셜 가능)</label>
           <input type="text" id="userName" name="name" class="form-control" placeholder="예: 김OO" required />
         </div>
 
@@ -1751,35 +1804,45 @@
         </div>
 
         <div class="form-group">
-          <label for="userMemo">간단한 상황 메모 (선택)</label>
-          <input type="text" id="userMemo" name="memo" class="form-control" placeholder="예: 주식 손실 후 빚 약 3억, 직장인 월 300만 원" />
+          <label for="consultTime">상담을 원하는 시간대</label>
+          <select id="consultTime" name="consult_time" class="form-control" required>
+            <option value="" disabled selected>원하는 시간대를 선택해 주세요</option>
+            <option value="오전 시간대 (09:00 ~ 12:00)">오전 시간대 (09:00 ~ 12:00)</option>
+            <option value="점심·오후 시간대 (12:00 ~ 18:00)">점심·오후 시간대 (12:00 ~ 18:00)</option>
+            <option value="퇴근 후·저녁 시간대 (18:00 이후)">퇴근 후·저녁 시간대 (18:00 이후)</option>
+            <option value="편한 시간 언제든 가능">편한 시간 언제든 가능</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="userMemo">간단한 상황 메모 및 상담 희망 시간대 (선택)</label>
+          <input type="text" id="userMemo" name="memo" class="form-control" placeholder="예: 주식 청산 후 빚 약 2억, 오후 4시경 카톡 먼저 부탁드립니다" />
         </div>
 
         <input type="hidden" name="selected_checks" id="selectedChecksInput" value="미선택" />
-        <input type="hidden" name="simulated_debt" id="simulatedDebtInput" value="3억 원 (총 3,000만 원 / 월 50만 원)" />
 
         <label class="privacy-row">
           <input type="checkbox" required />
           <span>개인정보 수집 및 비공개 상담 연락에 동의합니다.</span>
         </label>
 
-        <div class="error-banner" id="errorBanner"></div>
-
         <button type="submit" class="btn-primary">비공개 상담 신청하기</button>
-        <p class="cta-sub">모든 상담은 비밀이 철저히 보장되며, 가족이나 직장에 절대 알리지 않습니다.</p>
+        <p class="form-error-msg" id="formErrorMsg"></p>
+        <p class="cta-sub">모든 상담은 비밀이 보장되며, 가족이나 직장에 절대 연락하지 않습니다.</p>
       </form>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <strong>이룸 법률사무소 · 부산 연제구 법원남로15번길 9, 3층 (부산회생법원 바로 앞)</strong>
-      광고책임변호사 : 장혜승 변호사 · 20년 이상 베테랑 실무자 밀착 관리<br />
-      ※ 개인회생 인가 여부 및 월 변제금액은 신청인의 소득, 재산, 부양가족 및 채무 발생 경위에 따라 개별 심사됩니다.
+      <strong>이룸 법률사무소</strong>
+      위치 : 부산 연제구 법원남로15번길 9, 3층<br />
+      광고책임변호사 : 장혜승 변호사<br />
+      ※ 개인회생 인가 여부 및 월 변제금액은 신청인의 소득, 재산, 부양가족 및 채무 발생 경위 등에 따라 개별 심사됩니다.
     </div>
   </footer>
 
-  <!-- Sticky Bottom Action Bar -->
+  <!-- 하단 고정 바 -->
   <div class="sticky-bottom">
     <div class="sticky-bottom-inner">
       <a href="#consult" class="sticky-btn-main">비공개 상담 신청하기</a>
@@ -1787,61 +1850,30 @@
     </div>
   </div>
 
-  <!-- Document Lightbox Modal (Protected against mobile back-button navigation) -->
-  <div class="lightbox-backdrop" id="docLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="lightbox-header">
-      <div class="lightbox-title" id="lightboxTitle">법원 결정문 상세보기</div>
-      <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="닫기">✕</button>
-    </div>
-    <div class="lightbox-body">
-      <img id="lightboxImg" src="" alt="법원 결정문 확대 이미지" />
-    </div>
-    <div class="lightbox-hint">우측 상단 ✕ 버튼 또는 뒤로가기를 누르면 원래 화면으로 돌아갑니다</div>
-  </div>
-
-  <!-- Confirmation Modal -->
+  <!-- 상담 신청 완료 모달 -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal-box">
-      <h4>상담 신청이 안전하게 접수되었습니다</h4>
-      <p>
-        혼자 고민하시느라 고생 많으셨습니다. 이룸의 베테랑 전담팀이 내용을 확인한 뒤 비공개로 차분히 연락드리겠습니다.
+      <h4>상담 신청이 접수되었습니다</h4>
+      <p id="confirmModalDesc">
+        이룸 법률사무소에서 확인 후 선택한 방식과 시간대에 맞춰 순차적으로 안내해 드리겠습니다. 모든 내용은 철저히 비공개로 보호됩니다.
       </p>
       <button type="button" class="modal-close" id="closeModalBtn">확인</button>
     </div>
   </div>
 
+  <!-- 실제 개시문 확대 라이트박스 모달 (모바일 뒤로가기 안전 처리) -->
+  <div class="doc-lightbox" id="docLightbox" role="dialog" aria-modal="true" aria-labelledby="docLightboxTitle">
+    <div class="doc-lightbox-top">
+      <span class="doc-lightbox-title" id="docLightboxTitle">실제 개시문 상세 보기</span>
+      <button type="button" class="doc-lightbox-close" id="docLightboxClose">닫기 ✕</button>
+    </div>
+    <div class="doc-lightbox-body" id="docLightboxBody">
+      <img src="" alt="법원 결정문 확대 보기" id="docLightboxImg" />
+    </div>
+  </div>
+
   <script>
-    // Graceful SVG Fallbacks if local image files are not yet placed next to index.html
-    function makeDocSvg(title, line1, line2, highlight) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560">
-        <rect width="420" height="560" fill="#FFFFFF"/>
-        <rect x="20" y="20" width="380" height="520" fill="none" stroke="#CBD5E1" stroke-width="2"/>
-        <text x="210" y="75" font-family="sans-serif" font-size="19" font-weight="bold" fill="#0F172A" text-anchor="middle">${title}</text>
-        <line x1="45" y1="98" x2="375" y2="98" stroke="#94A3B8" stroke-width="1"/>
-        <text x="50" y="140" font-family="sans-serif" font-size="14" fill="#334155">${line1}</text>
-        <text x="50" y="170" font-family="sans-serif" font-size="14" fill="#334155">${line2}</text>
-        <rect x="45" y="200" width="330" height="44" rx="6" fill="#FEF3C7"/>
-        <text x="210" y="228" font-family="sans-serif" font-size="15" font-weight="bold" fill="#92400E" text-anchor="middle">${highlight}</text>
-        <rect x="45" y="270" width="330" height="190" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <text x="210" y="370" font-family="sans-serif" font-size="13" fill="#64748B" text-anchor="middle">부산회생법원 제출·결정 정본 사본</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    window.__docFallback1 = makeDocSvg('부 산 회 생 법 원  결 정', '사 건 : 2025개회 개인회생', '대리인 : 변호사 장혜승', '주문 : 채무자에 대하여 개인회생절차를 개시한다');
-    window.__docFallback2 = makeDocSvg('개인회생채권 변제예정액표', '가용소득 : 724,673원 / 변제횟수 : 45회', '총 실제 가용소득 : 32,610,285원', '총 채무액 : 336,512,367원');
-    window.__docFallback3 = makeDocSvg('변제예정액표 산정내역 요약', '변제율 : 원금의 9.7% 상당액', '청산가치 : 10,632,029원', '월 변제예정액 : 724,673원');
-    window.__docFallback4 = makeDocSvg('개인회생채권 변제예정액표', '변제횟수 : 60회 / 변제율 : 10.5%', '총 채무액 : 68,241,911원', '월 변제예정액 : 119,282원');
-
-    window.__attorneyFallback = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
-        <rect width="140" height="140" fill="#1C2639"/>
-        <circle cx="70" cy="52" r="24" fill="#D8BA7A"/>
-        <path d="M26 130 C26 98, 114 98, 114 130" fill="#D8BA7A"/>
-      </svg>`
-    );
-
-    // 1. Top Scroll Progress Bar
+    // 상단 스크롤 진행 게이지
     const scrollProgress = document.getElementById('scrollProgress');
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
@@ -1850,21 +1882,48 @@
       scrollProgress.style.width = pct + '%';
     }, { passive: true });
 
-    // 2. Real-time Debt Reduction Calculator (90% reduction rate over 5 years / 60 months)
-    const debtSlider = document.getElementById('debtSlider');
-    const presetBtns = document.querySelectorAll('.preset-btn');
-    const debtDisplay = document.getElementById('debtDisplay');
-    const barBeforeText = document.getElementById('barBeforeText');
-    const barAfterText = document.getElementById('barAfterText');
-    const barAfterFill = document.getElementById('barAfterFill');
-    const forgivenSubText = document.getElementById('forgivenSubText');
-    const totalRepayAmount = document.getElementById('totalRepayAmount');
-    const monthlyPayment = document.getElementById('monthlyPayment');
-    const simulatedDebtInput = document.getElementById('simulatedDebtInput');
+    // '끝까지 결과로 보답하겠습니다.' 스크롤 진입 골드 하이라이터 트리거
+    const promiseBox = document.getElementById('promiseBox');
+    if ('IntersectionObserver' in window && promiseBox) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            promiseBox.classList.add('in-view');
+          }
+        });
+      }, { threshold: 0.35 });
+      observer.observe(promiseBox);
+    } else if (promiseBox) {
+      promiseBox.classList.add('in-view');
+    }
 
-    function formatKoreanCurrency(manWon) {
-      const eok = Math.floor(manWon / 10000);
-      const rest = Math.round(manWon % 10000);
+    // 채무 규모별 차등 탕감률 모의 계산기 (5천만 원 72% ~ 5억 원 92%)
+    const debtSlider = document.getElementById('debtSlider');
+    const debtDisplay = document.getElementById('debtDisplay');
+    const ratePill = document.getElementById('ratePill');
+    const barOldText = document.getElementById('barOldText');
+    const barNewLabel = document.getElementById('barNewLabel');
+    const barNewText = document.getElementById('barNewText');
+    const barNewFill = document.getElementById('barNewFill');
+    const totalRepayLabel = document.getElementById('totalRepayLabel');
+    const totalRepayText = document.getElementById('totalRepayText');
+    const monthlyRepayText = document.getElementById('monthlyRepayText');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+
+    function getReductionRate(debtMan) {
+      if (debtMan <= 5000) return 72;
+      if (debtMan <= 10000) {
+        return Math.round(72 + ((debtMan - 5000) / 5000) * 6);
+      }
+      if (debtMan <= 30000) {
+        return Math.round(78 + ((debtMan - 10000) / 20000) * 10);
+      }
+      return Math.min(92, Math.round(88 + ((debtMan - 30000) / 20000) * 4));
+    }
+
+    function formatManwon(man) {
+      const eok = Math.floor(man / 10000);
+      const rest = Math.round(man % 10000);
       if (eok > 0 && rest > 0) {
         return `${eok}억 ${rest.toLocaleString()}만 원`;
       } else if (eok > 0) {
@@ -1873,30 +1932,28 @@
       return `${rest.toLocaleString()}만 원`;
     }
 
-    function updateCalculator(valManWon) {
-      const debt = Number(valManWon);
-      const repayRatio = 0.10; // 90% reduction -> 10% remaining
-      const months = 60;       // 5 years (60 months)
+    function updateCalculator(valMan) {
+      const debt = Number(valMan);
+      const reductionPct = getReductionRate(debt);
+      const remainPct = 100 - reductionPct;
+      const remainTotal = Math.round(debt * (remainPct / 100));
+      const monthly = Math.round(remainTotal / 60);
 
-      const totalRepayMan = Math.round(debt * repayRatio);
-      const forgivenMan = debt - totalRepayMan;
-      const monthlyMan = Math.round(totalRepayMan / months);
+      const debtStr = formatManwon(debt);
+      const remainStr = formatManwon(remainTotal);
+      const monthlyStr = monthly >= 1
+        ? `월 ${monthly.toLocaleString()}만 원`
+        : `월 ${Math.round((remainTotal * 10000) / 60).toLocaleString()}원`;
 
-      const formattedDebt = formatKoreanCurrency(debt);
-      const formattedRepay = formatKoreanCurrency(totalRepayMan);
-      const formattedForgiven = formatKoreanCurrency(forgivenMan);
-      const formattedMonthly = `월 ${monthlyMan.toLocaleString()}만 원`;
-
-      debtDisplay.textContent = formattedDebt;
-      barBeforeText.textContent = formattedDebt;
-      barAfterText.textContent = formattedRepay;
-      barAfterFill.style.width = '10%';
-
-      forgivenSubText.textContent = `예상 탕감액 ${formattedForgiven}`;
-      totalRepayAmount.textContent = formattedRepay;
-      monthlyPayment.textContent = formattedMonthly;
-
-      simulatedDebtInput.value = `${formattedDebt} (총 ${formattedRepay} / ${formattedMonthly})`;
+      debtDisplay.textContent = debtStr;
+      ratePill.textContent = `예상 ${reductionPct}% 탕감`;
+      barOldText.textContent = debtStr;
+      barNewLabel.textContent = `${reductionPct}% 탕감 후 총 변제액 (${remainPct}%)`;
+      barNewText.textContent = remainStr;
+      barNewFill.style.width = `${remainPct}%`;
+      totalRepayLabel.textContent = `조정 후 총 변제액 (${reductionPct}% 탕감)`;
+      totalRepayText.textContent = remainStr;
+      monthlyRepayText.textContent = monthlyStr;
 
       presetBtns.forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.val) === debt);
@@ -1909,16 +1966,14 @@
 
     presetBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        const val = Number(btn.dataset.val);
-        debtSlider.value = val;
-        updateCalculator(val);
+        debtSlider.value = btn.dataset.val;
+        updateCalculator(btn.dataset.val);
       });
     });
 
-    // Default 3억 원 -> 총 3,000만 원 -> 월 50만 원
     updateCalculator(30000);
 
-    // 3. Case Tabs (Fixed-Height CSS Grid Overlap)
+    // 고정 높이 사례/개시문 탭 전환
     const tabs = document.querySelectorAll('.case-tab');
     const panels = document.querySelectorAll('.case-panel');
     tabs.forEach(tab => {
@@ -1930,85 +1985,75 @@
       });
     });
 
-    // 4. Court Document Lightbox with Safe Mobile Back-Button Support
+    // 개시문 라이트박스 모달 (모바일 뒤로가기 안전 방어)
     const docLightbox = document.getElementById('docLightbox');
-    const lightboxTitle = document.getElementById('lightboxTitle');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+    const docLightboxTitle = document.getElementById('docLightboxTitle');
+    const docLightboxImg = document.getElementById('docLightboxImg');
+    const docLightboxClose = document.getElementById('docLightboxClose');
     const docThumbBtns = document.querySelectorAll('.doc-thumb-btn');
     let isLightboxOpen = false;
 
-    function openLightbox(src, title, fallbackSrc) {
-      lightboxTitle.textContent = title;
-      lightboxImg.onerror = function () {
-        this.onerror = null;
-        this.src = fallbackSrc;
-      };
-      lightboxImg.src = src;
+    function openDocLightbox(src, title) {
+      docLightboxTitle.textContent = title;
+      docLightboxImg.src = src;
       docLightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
-
       if (!isLightboxOpen) {
         isLightboxOpen = true;
         try {
-          history.pushState({ docLightbox: true }, '');
-        } catch (err) {
-          // Ignore if sandboxed history restricts pushState
-        }
+          history.pushState({ docModal: true }, '');
+        } catch (err) {}
       }
     }
 
-    function closeLightbox(fromPopState) {
-      if (!isLightboxOpen) return;
-      isLightboxOpen = false;
+    function hideDocLightboxUI() {
       docLightbox.classList.remove('open');
       document.body.style.overflow = '';
-
-      if (!fromPopState && history.state && history.state.docLightbox) {
-        try {
-          history.back();
-        } catch (err) {
-          // Safe fallback
-        }
-      }
+      isLightboxOpen = false;
     }
 
-    const fallbackMap = {
-      '4_2.png': window.__docFallback1,
-      '5_2.png': window.__docFallback2,
-      '6_2.png': window.__docFallback3,
-      '8_2.png': window.__docFallback4
-    };
+    function closeDocLightboxByButton() {
+      if (!isLightboxOpen) return;
+      hideDocLightboxUI();
+      try {
+        if (history.state && history.state.docModal) {
+          history.back();
+        }
+      } catch (err) {}
+    }
 
     docThumbBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const src = btn.dataset.src;
-        const title = btn.dataset.title;
-        openLightbox(src, title, fallbackMap[src] || window.__docFallback1);
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openDocLightbox(btn.dataset.src, btn.dataset.title);
       });
     });
 
-    lightboxCloseBtn.addEventListener('click', () => closeLightbox(false));
+    docLightboxClose.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeDocLightboxByButton();
+    });
 
     docLightbox.addEventListener('click', (e) => {
-      if (e.target === docLightbox) {
-        closeLightbox(false);
+      if (e.target === docLightbox || e.target === document.getElementById('docLightboxBody')) {
+        closeDocLightboxByButton();
       }
     });
 
     window.addEventListener('popstate', () => {
       if (isLightboxOpen) {
-        closeLightbox(true);
+        hideDocLightboxUI();
       }
     });
 
-    window.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isLightboxOpen) {
-        closeLightbox(false);
+        closeDocLightboxByButton();
       }
     });
 
-    // 5. Self-Check Checklist Logic
+    // 자가진단 체크리스트
     const checks = document.querySelectorAll('.diag-check');
     const diagResult = document.getElementById('diagResult');
     const diagTitle = document.getElementById('diagTitle');
@@ -2036,17 +2081,17 @@
 
       diagResult.classList.add('show');
       if (picked.length >= 3) {
-        diagTitle.textContent = `${picked.length}개 항목에 해당하시네요 · 이제 혼자 버티지 않으셔도 됩니다`;
-        diagDesc.textContent = '여러 금융권 채무와 복잡한 거래 내역이 얽혀 있어 혼자 해결하려 하면 너무 지치실 수 있습니다. 20년 이상 베테랑 실무자가 처음부터 깔끔하게 정리해 드리겠습니다.';
+        diagTitle.textContent = `${picked.length}개 항목 해당 · 혼자 고민하지 않으셔도 됩니다`;
+        diagDesc.textContent = '거래 내역이 복잡하고 여러 금융권 빚이 얽혀 있어도 괜찮습니다. 20년 이상 베테랑 실무자가 처음부터 차근차근 정리해 드리니 믿고 맡겨주세요.';
       } else {
-        diagTitle.textContent = `${picked.length}개 항목에 해당하시네요 · 부담 없이 점검부터 받아보세요`;
-        diagDesc.textContent = '지금 상황에서 월 변제금을 얼마나 낮출 수 있을지, 서류는 어떻게 준비해야 안전할지 차분하게 짚어드리겠습니다.';
+        diagTitle.textContent = `${picked.length}개 항목 해당 · 지금 상황을 먼저 점검해 보세요`;
+        diagDesc.textContent = '주식 손실 채무는 첫 단추를 어떻게 끼우느냐가 중요합니다. 부담 없이 상담을 남겨주시면 현실적인 해결 방향부터 안내해 드리겠습니다.';
       }
     }
 
     checks.forEach(cb => cb.addEventListener('change', updateCheck));
 
-    // 6. Phone Auto-Hyphen
+    // 연락처 자동 하이픈
     const phoneInput = document.getElementById('userPhone');
     phoneInput.addEventListener('input', (e) => {
       let digits = e.target.value.replace(/[^0-9]/g, '');
@@ -2058,15 +2103,31 @@
       e.target.value = digits;
     });
 
-    // 7. Form Submit Handler
+    // 상담 신청 폼 제출
     const leadForm = document.getElementById('leadForm');
     const modal = document.getElementById('confirmModal');
+    const confirmModalDesc = document.getElementById('confirmModalDesc');
     const closeModalBtn = document.getElementById('closeModalBtn');
-    const errorBanner = document.getElementById('errorBanner');
+    const kakaoQuietCheck = document.getElementById('kakaoQuietCheck');
+    const consultTimeSelect = document.getElementById('consultTime');
+    const formErrorMsg = document.getElementById('formErrorMsg');
+
+    function showSuccessModal() {
+      formErrorMsg.style.display = 'none';
+      const timeVal = consultTimeSelect.value || '선택하신 시간대';
+      const channelText = kakaoQuietCheck.checked
+        ? '카카오톡으로 조용히 먼저 연락드리겠습니다.'
+        : '순차적으로 연락드리겠습니다.';
+      confirmModalDesc.textContent = `${timeVal} 기준으로 ${channelText} 모든 내용은 철저히 비공개로 보호됩니다.`;
+      modal.classList.add('open');
+      leadForm.reset();
+      kakaoQuietCheck.checked = true;
+      updateCheck();
+    }
 
     leadForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      errorBanner.classList.remove('show');
+      formErrorMsg.style.display = 'none';
       const action = leadForm.getAttribute('action');
 
       if (action && !action.includes('YOUR_FORM_ID')) {
@@ -2077,23 +2138,17 @@
             headers: { 'Accept': 'application/json' }
           });
           if (res.ok) {
-            modal.classList.add('open');
-            leadForm.reset();
-            updateCheck();
-            updateCalculator(30000);
+            showSuccessModal();
           } else {
-            errorBanner.textContent = '전송 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.';
-            errorBanner.classList.add('show');
+            formErrorMsg.textContent = '전송 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.';
+            formErrorMsg.style.display = 'block';
           }
         } catch (err) {
-          errorBanner.textContent = '네트워크 연결을 확인해 주세요.';
-          errorBanner.classList.add('show');
+          formErrorMsg.textContent = '네트워크 연결을 확인해 주세요.';
+          formErrorMsg.style.display = 'block';
         }
       } else {
-        modal.classList.add('open');
-        leadForm.reset();
-        updateCheck();
-        updateCalculator(30000);
+        showSuccessModal();
       }
     });
 
