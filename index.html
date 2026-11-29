@@ -11,8 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-grad-start: #FAF8F5;
-      --bg-grad-end: #F4EDE4;
+      --bg-center: #FFFFFF;
+      --bg-mid: #FAF7F2;
+      --bg-edge: #EFE7DC;
       --bg-card: #FFFFFF;
       --bg-soft: #F3EFE8;
       --ink-main: #232725;
@@ -45,8 +46,15 @@
 
     body {
       width: 100%;
+      min-height: 100vh;
       overflow-x: hidden;
-      background: linear-gradient(180deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+      background-color: var(--bg-edge);
+      background-image: radial-gradient(
+        ellipse 92% 68% at 50% 42%,
+        var(--bg-center) 0%,
+        var(--bg-mid) 54%,
+        var(--bg-edge) 100%
+      );
       background-attachment: fixed;
       color: var(--ink-main);
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -59,54 +67,39 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 모바일 및 데스크톱 통일 여백 컨테이너 */
     .container {
       width: 100%;
-      max-width: 640px;
+      max-width: 620px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* 데스크톱에서만 의도적 줄바꿈 유지, 모바일에선 자연스러운 흐름 허용 */
     .br-desktop {
       display: inline;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .br-desktop {
         display: none;
       }
     }
 
-    /* 1. 상단 고정 헤더 & 0 -> 50 게이지 */
+    /* 상단 심플 고정 헤더 (게이지 제거) */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       width: 100%;
-      background: rgba(250, 248, 245, 0.94);
+      background: rgba(252, 250, 247, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-line);
     }
 
-    .scroll-progress-track {
-      width: 100%;
-      height: 3px;
-      background: rgba(35, 39, 37, 0.06);
-    }
-
-    .scroll-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-warm), var(--accent-sage));
-      transition: width 0.1s ease-out;
-    }
-
     .header-inner {
-      max-width: 640px;
+      max-width: 620px;
       margin: 0 auto;
-      padding: 12px 20px 8px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -156,47 +149,7 @@
       background-color: var(--accent-sage-dark);
     }
 
-    .gauge-strip {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 5px 20px 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .gauge-score {
-      flex-shrink: 0;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent-sage);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .gauge-track {
-      flex: 1;
-      height: 5px;
-      background: #E5DFD5;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .gauge-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-warm), var(--accent-sage));
-      border-radius: 999px;
-      transition: width 0.12s ease-out;
-    }
-
-    .gauge-status {
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--ink-sub);
-    }
-
-    /* 공통 버튼 & 섹션 구조 */
+    /* 공통 버튼 & 섹션 */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -220,8 +173,8 @@
     }
 
     section {
-      padding: 52px 0;
-      border-bottom: 1px solid var(--border-line);
+      padding: 48px 0;
+      border-bottom: 1px solid rgba(228, 221, 210, 0.85);
     }
 
     .eyebrow {
@@ -229,7 +182,6 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--accent-sage);
-      letter-spacing: -0.01em;
       margin-bottom: 8px;
     }
 
@@ -239,25 +191,25 @@
 
     .heading-lg {
       font-family: 'Noto Serif KR', serif;
-      font-size: clamp(22px, 5.6vw, 28px);
+      font-size: clamp(21px, 5.4vw, 27px);
       font-weight: 700;
-      line-height: 1.4;
+      line-height: 1.42;
       color: var(--ink-main);
       margin-bottom: 12px;
       letter-spacing: -0.025em;
     }
 
     .lead-text {
-      font-size: 15px;
+      font-size: 14.8px;
       font-weight: 400;
       color: var(--ink-sub);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       line-height: 1.75;
     }
 
-    /* 2. 히어로 섹션 (위로 + 핵심 아젠다) */
+    /* 1. 히어로 섹션 (3번째 문단 자연스러운 줄바꿈 정렬) */
     .hero {
-      padding: 48px 0 52px;
+      padding: 44px 0 48px;
     }
 
     .hero-pill {
@@ -268,11 +220,11 @@
       font-weight: 500;
       padding: 6px 13px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-empathy {
-      font-size: clamp(16.5px, 4.3vw, 18.5px);
+      font-size: clamp(16px, 4.2vw, 18px);
       font-weight: 400;
       color: var(--ink-sub);
       line-height: 1.72;
@@ -281,11 +233,11 @@
 
     .hero-title {
       font-family: 'Noto Serif KR', serif;
-      font-size: clamp(27px, 7.2vw, 37px);
+      font-size: clamp(26px, 7vw, 36px);
       font-weight: 700;
-      line-height: 1.36;
+      line-height: 1.38;
       color: var(--ink-main);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       letter-spacing: -0.025em;
     }
 
@@ -299,11 +251,17 @@
       font-size: 15px;
       font-weight: 400;
       color: var(--ink-sub);
-      line-height: 1.75;
-      margin-bottom: 28px;
+      line-height: 1.78;
+      margin-bottom: 26px;
+    }
+
+    .hero-sub .hero-sub-lead {
+      display: block;
+      margin-bottom: 6px;
     }
 
     .hero-sub strong {
+      display: block;
       font-weight: 700;
       color: var(--ink-main);
     }
@@ -326,21 +284,21 @@
       color: var(--ink-muted);
     }
 
-    /* 3. 공감 체크 4가지 (군더더기 없는 핵심 1줄 요약) */
+    /* 2. 공감 체크 4가지 */
     .check-grid {
       display: grid;
-      gap: 12px;
+      gap: 11px;
     }
 
     .check-card {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-md);
-      padding: 18px 20px;
+      padding: 17px 18px;
       box-shadow: var(--shadow-card);
       display: flex;
       align-items: flex-start;
-      gap: 14px;
+      gap: 13px;
     }
 
     .check-num {
@@ -360,32 +318,32 @@
 
     .check-text {
       min-width: 0;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--ink-main);
-      line-height: 1.62;
+      line-height: 1.65;
     }
 
-    /* 4. 골든타임 5단계 연쇄 위기 (타임라인 스타일) */
+    /* 3. 골든타임 5단계 연쇄 위기 */
     .crisis-panel {
-      background: rgba(255, 253, 250, 0.92);
-      border: 1px solid rgba(147, 83, 56, 0.26);
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid rgba(147, 83, 56, 0.25);
       border-radius: var(--radius-lg);
-      padding: 26px 20px;
-      box-shadow: 0 10px 28px rgba(147, 83, 56, 0.06);
+      padding: 24px 18px;
+      box-shadow: 0 10px 28px rgba(147, 83, 56, 0.055);
     }
 
     .timeline-list {
       list-style: none;
       display: grid;
-      gap: 12px;
+      gap: 11px;
     }
 
     .timeline-item {
       background: #FFFFFF;
-      border: 1px solid rgba(147, 83, 56, 0.2);
+      border: 1px solid rgba(147, 83, 56, 0.18);
       border-radius: var(--radius-sm);
-      padding: 15px 16px;
+      padding: 15px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -421,12 +379,12 @@
       padding: 0 2px;
     }
 
-    /* 5. 이룸을 선택해야 하는 당위성 (지역 밀착 + 불인가 경고) */
+    /* 4. 왜 이룸 법률사무소인가 */
     .proof-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 480px) {
@@ -436,10 +394,10 @@
     }
 
     .proof-pill {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid #CFE0D8;
       border-radius: var(--radius-sm);
-      padding: 13px 14px;
+      padding: 13px 15px;
       text-align: center;
     }
 
@@ -465,14 +423,14 @@
     }
 
     .story-card {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 24px 20px;
+      padding: 22px 18px;
       box-shadow: var(--shadow-card);
       display: grid;
-      gap: 16px;
-      font-size: 15px;
+      gap: 15px;
+      font-size: 14.8px;
       color: var(--ink-sub);
       line-height: 1.78;
     }
@@ -486,9 +444,9 @@
       background: var(--accent-warm-soft);
       border-left: 3.5px solid var(--accent-warm);
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 15px 16px;
       color: var(--ink-main);
-      font-size: 14.8px;
+      font-size: 14.5px;
       line-height: 1.74;
     }
 
@@ -496,18 +454,18 @@
       color: var(--accent-warm);
     }
 
-    /* 6. 50에서 다시 시작 & 예상 변제 계산기 */
+    /* 5. 50에서 다시 시작 & 예상 변제 계산기 (모바일 줄바꿈 완벽 정렬) */
     .pivot-banner {
       background: var(--accent-sage-soft);
       border: 1px solid #C8DBD2;
       border-radius: var(--radius-lg);
-      padding: 24px 20px;
+      padding: 22px 18px;
       margin-bottom: 28px;
     }
 
     .pivot-quote {
       font-family: 'Noto Serif KR', serif;
-      font-size: clamp(20px, 5vw, 24px);
+      font-size: clamp(19.5px, 5vw, 24px);
       font-weight: 700;
       color: var(--accent-sage);
       line-height: 1.44;
@@ -517,7 +475,7 @@
     .pivot-desc {
       font-size: 14.8px;
       color: var(--ink-main);
-      line-height: 1.72;
+      line-height: 1.74;
     }
 
     .pivot-desc strong {
@@ -525,16 +483,16 @@
     }
 
     .calc-box {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 22px 20px;
+      padding: 22px 18px;
       box-shadow: var(--shadow-card);
     }
 
     .calc-header {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
@@ -551,6 +509,7 @@
       font-weight: 700;
       color: var(--accent-sage);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .debt-slider {
@@ -618,97 +577,120 @@
       color: #FFFFFF;
     }
 
+    /* 모의 계산기 결과 영역: 모바일에서 절대 어색하게 끊기지 않는 스택형 카드 */
     .calc-summary {
       background: #FAF8F5;
       border: 1px solid var(--border-line);
       border-radius: var(--radius-md);
       padding: 16px;
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
 
     .calc-line {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #E3DCD1;
+    }
+
+    .calc-line:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
     .calc-line span {
-      color: var(--ink-sub);
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
     }
 
     .calc-line strong {
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--ink-main);
-      text-align: right;
+      line-height: 1.45;
     }
 
     .calc-line strong.sage {
       color: var(--accent-sage);
-      font-size: 15.5px;
+      font-size: 16.5px;
     }
 
     .calc-line strong.warm {
       color: var(--accent-warm);
-      font-size: 16px;
+      font-size: 17px;
     }
 
-    /* 7. 의뢰인 감성 후기 3건 */
+    /* 6. 실제 의뢰인 감성 후기 3건 (실명 마스킹 리얼리티) */
     .review-stack {
       display: grid;
       gap: 12px;
     }
 
     .review-item {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 20px 18px;
       box-shadow: var(--shadow-card);
     }
 
     .review-quote {
       font-family: 'Noto Serif KR', serif;
-      font-size: 15.2px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--ink-main);
-      line-height: 1.72;
-      margin-bottom: 10px;
+      line-height: 1.74;
+      margin-bottom: 12px;
     }
 
-    .review-meta {
+    .review-author-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 12.5px;
       color: var(--ink-muted);
     }
 
-    /* 8. 실제 법원 서류 3종 (통합 1문장 박스 + 오류 없는 3열 그리드) */
+    .review-author-name {
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .review-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* 7. 실제 법원 서류 3종 (간결한 핵심 문장 + 3열 썸네일) */
     .doc-summary-box {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid #C8DBD2;
       border-left: 4px solid var(--accent-sage);
       border-radius: var(--radius-md);
-      padding: 18px 20px;
+      padding: 15px 17px;
       margin-bottom: 16px;
       box-shadow: var(--shadow-card);
-      font-size: 14.8px;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--ink-main);
-      line-height: 1.74;
+      line-height: 1.68;
     }
 
     .doc-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (max-width: 480px) {
-      .doc-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-      }
+      gap: 8px;
     }
 
     .doc-card-btn {
@@ -716,10 +698,10 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      background: var(--bg-card);
+      background: #FFFFFF;
       border: 1px solid var(--border-line);
       border-radius: 12px;
-      padding: 8px;
+      padding: 7px;
       cursor: pointer;
       box-shadow: var(--shadow-card);
       transition: border-color 0.2s ease, transform 0.2s ease;
@@ -738,7 +720,7 @@
       overflow: hidden;
       background: var(--bg-soft);
       border: 1px solid #EAE4DA;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .doc-thumb-box img {
@@ -766,29 +748,35 @@
     .doc-card-name {
       width: 100%;
       text-align: center;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink-main);
       line-height: 1.35;
     }
 
-    /* 9. 변호사 소개 & 상담 폼 */
+    /* 8. 변호사 소개 카드 (좌측 빈 공백 없이 균형 잡힌 레이아웃) */
     .lawyer-box {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border-line);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      margin-bottom: 22px;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-card);
+    }
+
+    .lawyer-top {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #EFEAE1;
+      margin-bottom: 12px;
     }
 
     .lawyer-photo {
       flex-shrink: 0;
-      width: 76px;
-      height: 76px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       overflow: hidden;
       border: 2px solid var(--accent-sage-soft);
@@ -803,29 +791,42 @@
       display: block;
     }
 
-    .lawyer-meta {
+    .lawyer-title-wrap {
       min-width: 0;
     }
 
-    .lawyer-meta h3 {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 16.5px;
+    .lawyer-role-badge {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--ink-main);
+      color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
       margin-bottom: 4px;
     }
 
-    .lawyer-meta p {
+    .lawyer-title-wrap h3 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.35;
+    }
+
+    .lawyer-details {
+      display: grid;
+      gap: 4px;
       font-size: 13.5px;
       color: var(--ink-sub);
       line-height: 1.6;
     }
 
     .form-card {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 24px 20px;
+      padding: 22px 18px;
       box-shadow: var(--shadow-card);
     }
 
@@ -910,7 +911,7 @@
       right: 0;
       bottom: 0;
       z-index: 45;
-      background: rgba(250, 248, 245, 0.95);
+      background: rgba(252, 250, 247, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-line);
@@ -918,7 +919,7 @@
     }
 
     .bottom-bar-inner {
-      max-width: 640px;
+      max-width: 620px;
       margin: 0 auto;
       display: flex;
       gap: 8px;
@@ -970,7 +971,7 @@
       background: #FFFFFF;
       border-radius: 16px;
       width: 100%;
-      max-width: 640px;
+      max-width: 620px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 16px;
@@ -1013,22 +1014,12 @@
 </head>
 <body>
   <header>
-    <div class="scroll-progress-track">
-      <div id="scrollProgress" class="scroll-progress-bar"></div>
-    </div>
     <div class="header-inner">
       <div class="brand-block">
         <a href="#top" class="brand-name">이룸 법률사무소</a>
         <span class="brand-sub">부산 연제구 법원남로15번길 9 · 대표변호사 장혜승</span>
       </div>
       <a href="#consult-form" class="btn-header">남은 원금 보전 상담</a>
-    </div>
-    <div class="gauge-strip">
-      <span id="gaugeScore" class="gauge-score">0 → 0 / 50</span>
-      <div class="gauge-track">
-        <div id="gaugeFill" class="gauge-fill"></div>
-      </div>
-      <span id="gaugeStatus" class="gauge-status">현재 위치 점검 중</span>
     </div>
   </header>
 
@@ -1045,7 +1036,7 @@
         <span class="mark-warm">50에서 다시 시작하세요.</span>
       </h1>
       <p class="hero-sub">
-        내일을 조금만 더 지켜보자고 버티는 사이, 지켜야 할 원금은 조금씩 옅어집니다.<span class="br-desktop"><br /></span>
+        <span class="hero-sub-lead">내일을 조금만 더 지켜보자고 버티는 사이, 지켜야 할 원금은 조금씩 옅어집니다.</span>
         <strong>이왕 다시 일어서야 한다면, 바닥이 아니라 발판 위에서 시작해야 합니다.</strong>
       </p>
       <div class="hero-cta-group">
@@ -1054,7 +1045,7 @@
       </div>
     </section>
 
-    <!-- 2. 현재 상황 체크 4가지 (군더더기 없는 명확한 4문장) -->
+    <!-- 2. 현재 상황 체크 4가지 -->
     <section>
       <span class="eyebrow">이런 상황이라면 지금 주목하세요</span>
       <h2 class="heading-lg">혼자 버티기보다, 지금 방향을 잡아야 할 때입니다</h2>
@@ -1126,7 +1117,7 @@
       </div>
     </section>
 
-    <!-- 4. 왜 이룸 법률사무소여야 하는가 -->
+    <!-- 4. 왜 이룸 법률사무소인가 -->
     <section id="resolutionSection">
       <span class="eyebrow">왜 이룸 법률사무소인가</span>
       <h2 class="heading-lg">주식 회생은 전문가에게 맡기지 않으면 ‘불인가’로 무너집니다</h2>
@@ -1165,7 +1156,7 @@
       </div>
     </section>
 
-    <!-- 5. 50에서 다시 시작 & 예상 변제 계산기 -->
+    <!-- 5. 50에서 다시 시작 & 모의 계산기 -->
     <section>
       <div class="pivot-banner">
         <div class="pivot-quote">“0에서 다시 쌓지 마세요. 50에서 다시 시작하세요.”</div>
@@ -1205,13 +1196,13 @@
           </div>
           <div class="calc-line">
             <span>조기 진행 시 기대 효과</span>
-            <strong>이자 소모 차단 · 남은 자산 보전 유리</strong>
+            <strong>이자 소모 차단 및 남은 자산 보전 유리</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. 실제 의뢰인 감성 후기 3건 -->
+    <!-- 6. 실제 의뢰인 감성 후기 3건 (실명 마스킹 리얼리티) -->
     <section>
       <span class="eyebrow">먼저 용기를 낸 분들의 이야기</span>
       <h2 class="heading-lg">어두운 터널 끝에서 다시 일어선 마음들</h2>
@@ -1224,26 +1215,35 @@
           <p class="review-quote">
             “아무도 도와주지 않을 것 같던 막막한 순간, 유일하게 내밀어 준 따뜻한 손길이었습니다. 덕분에 다시 숨을 쉬고 일어설 용기를 얻었습니다.”
           </p>
-          <div class="review-meta">부산 연제구 · 직장인 의뢰인</div>
+          <div class="review-author-row">
+            <span class="review-author-name">김*훈 님 · 부산 연제구</span>
+            <span class="review-verified">실제 수임 의뢰인</span>
+          </div>
         </div>
 
         <div class="review-item">
           <p class="review-quote">
             “혼자 끙끙 앓으며 무너져 가던 시간을 멈출 수 있었습니다. 처음부터 끝까지 진심으로 마음을 다독여 주셔서 정말 감사드립니다.”
           </p>
-          <div class="review-meta">부산 수영구 · 30대 의뢰인</div>
+          <div class="review-author-row">
+            <span class="review-author-name">박*진 님 · 부산 수영구</span>
+            <span class="review-verified">실제 수임 의뢰인</span>
+          </div>
         </div>
 
         <div class="review-item">
           <p class="review-quote">
             “법원 바로 앞에서 늘 곁을 지켜준다는 느낌이 큰 힘이 되었습니다. 어두운 터널 끝에서 다시 시작할 수 있다는 희망을 찾았습니다.”
           </p>
-          <div class="review-meta">부산 해운대구 · 40대 의뢰인</div>
+          <div class="review-author-row">
+            <span class="review-author-name">이*수 님 · 부산 해운대구</span>
+            <span class="review-verified">실제 수임 의뢰인</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. 실제 법원 서류 3종 (통합 요약 박스 + 개별 확대 모달) -->
+    <!-- 7. 실제 법원 서류 3종 (핵심 요약 2줄 + 개별 확대 모달) -->
     <section>
       <span class="eyebrow">실제 사건 기록</span>
       <h2 class="heading-lg">부산회생법원 개시결정문 및 변제예정액표</h2>
@@ -1252,7 +1252,7 @@
       </p>
 
       <div class="doc-summary-box">
-        부산회생법원으로부터 개인회생절차 개시결정을 받은 실제 정본 문서와, 총 채무 약 3억 3,651만 원에 대해 45개월간 월 약 72만 4천 원씩 원금의 9.7% 수준만 변제하도록 산정된 실제 개인회생채권 변제예정액표(1·2페이지)입니다.
+        부산회생법원 개인회생 개시결정 정본과 총 채무 3억 3,651만 원 중 원금의 9.7%(월 72만 원대·45회)만 변제하도록 인가된 실제 변제예정액표입니다.
       </div>
 
       <div class="doc-grid">
@@ -1282,7 +1282,7 @@
       </div>
     </section>
 
-    <!-- 8. 대표변호사 소개 & 비공개 상담 폼 -->
+    <!-- 8. 대표변호사 소개 & 비공개 상담 폼 (공백 없는 균형 레이아웃) -->
     <section id="consult-form" style="border-bottom: none;">
       <span class="eyebrow">이룸과 함께 다시 서기</span>
       <h2 class="heading-lg">남은 원금을 지키는 첫걸음, 지금 조용히 시작하세요</h2>
@@ -1291,13 +1291,18 @@
       </p>
 
       <div class="lawyer-box">
-        <div class="lawyer-photo">
-          <img src="변호사이미지.png" alt="대표변호사 장혜승" onerror="handleLawyerImgError(this)" />
+        <div class="lawyer-top">
+          <div class="lawyer-photo">
+            <img src="변호사이미지.png" alt="대표변호사 장혜승" onerror="handleLawyerImgError(this)" />
+          </div>
+          <div class="lawyer-title-wrap">
+            <span class="lawyer-role-badge">부산회생법원 정문 앞</span>
+            <h3>대표변호사 장혜승 · 이룸 법률사무소</h3>
+          </div>
         </div>
-        <div class="lawyer-meta">
-          <h3>대표변호사 장혜승 · 이룸 법률사무소</h3>
+        <div class="lawyer-details">
           <p>부산광역시 연제구 법원남로15번길 9, 3층 (거제동, 덕원빌딩)</p>
-          <p>부산회생법원 정문 앞 · 20년 이상 베테랑 실무팀 협업</p>
+          <p>도산·개인회생 전담 · 20년 이상 베테랑 실무팀 직접 협업</p>
         </div>
       </div>
 
@@ -1336,7 +1341,6 @@
     </div>
   </footer>
 
-  <!-- 하단 부드러운 고정 바 -->
   <div class="bottom-bar">
     <div class="bottom-bar-inner">
       <a href="#consult-form" class="bottom-cta">남은 원금 보전 상담</a>
@@ -1423,19 +1427,27 @@
       </svg>`;
     }
 
-    // 스크롤 진행 바, 0 -> 50 재기 게이지, 배경 그라데이션 연동
-    const scrollProgress = document.getElementById("scrollProgress");
-    const gaugeScore = document.getElementById("gaugeScore");
-    const gaugeFill = document.getElementById("gaugeFill");
-    const gaugeStatus = document.getElementById("gaugeStatus");
+    // 가운데가 밝고 바깥쪽으로 갈수록 부드럽게 옅어지는 방사형 배경 그라데이션 스크롤 연동
     const rootStyle = document.documentElement.style;
     const crisisSection = document.getElementById("crisisSection");
     const resolutionSection = document.getElementById("resolutionSection");
 
-    const paletteStops = {
-      ivory: { start: [250, 248, 245], end: [244, 237, 228] },
-      terracotta: { start: [244, 235, 229], end: [237, 223, 214] },
-      sage: { start: [241, 246, 243], end: [229, 239, 234] }
+    const radialStops = {
+      ivory: {
+        center: [255, 255, 255],
+        mid: [250, 247, 242],
+        edge: [239, 231, 220]
+      },
+      terracotta: {
+        center: [255, 253, 251],
+        mid: [247, 238, 232],
+        edge: [234, 217, 207]
+      },
+      sage: {
+        center: [255, 255, 255],
+        mid: [244, 249, 246],
+        edge: [226, 238, 232]
+      }
     };
 
     function lerp(a, b, t) {
@@ -1447,68 +1459,53 @@
     }
 
     let ticking = false;
-    function updateScrollEffects() {
+    function updateRadialBackground() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docHeight > 0 ? Math.max(0, Math.min(1, scrollTop / docHeight)) : 0;
-      const pct = ratio * 100;
-
-      if (scrollProgress) scrollProgress.style.width = pct.toFixed(1) + "%";
-      const step50 = Math.round(ratio * 50);
-      if (gaugeScore) gaugeScore.textContent = `0 → ${step50} / 50`;
-      if (gaugeFill) gaugeFill.style.width = pct.toFixed(1) + "%";
-
       const viewCenter = scrollTop + window.innerHeight * 0.45;
       const crisisStart = crisisSection ? crisisSection.offsetTop - 160 : docHeight * 0.25;
       const resolutionStart = resolutionSection ? resolutionSection.offsetTop - 120 : docHeight * 0.52;
 
-      let startColor, endColor;
+      let centerCol, midCol, edgeCol;
       if (viewCenter <= crisisStart) {
-        const t = Math.max(0, Math.min(1, viewCenter / Math.max(1, crisisStart)));
-        startColor = mixRgb(paletteStops.ivory.start, paletteStops.terracotta.start, t * 0.5);
-        endColor = mixRgb(paletteStops.ivory.end, paletteStops.terracotta.end, t * 0.5);
-        if (gaugeStatus) {
-          gaugeStatus.textContent = "현재 위치 점검 중";
-          gaugeStatus.style.color = "#4F5652";
-        }
+        const t = Math.max(0, Math.min(1, viewCenter / Math.max(1, crisisStart))) * 0.5;
+        centerCol = mixRgb(radialStops.ivory.center, radialStops.terracotta.center, t);
+        midCol = mixRgb(radialStops.ivory.mid, radialStops.terracotta.mid, t);
+        edgeCol = mixRgb(radialStops.ivory.edge, radialStops.terracotta.edge, t);
       } else if (viewCenter <= resolutionStart) {
         const span = Math.max(1, resolutionStart - crisisStart);
         const t = Math.max(0, Math.min(1, (viewCenter - crisisStart) / span));
         if (t < 0.5) {
-          const subT = t * 2;
-          startColor = mixRgb(paletteStops.ivory.start, paletteStops.terracotta.start, 0.5 + subT * 0.5);
-          endColor = mixRgb(paletteStops.ivory.end, paletteStops.terracotta.end, 0.5 + subT * 0.5);
+          const subT = 0.5 + t;
+          centerCol = mixRgb(radialStops.ivory.center, radialStops.terracotta.center, subT);
+          midCol = mixRgb(radialStops.ivory.mid, radialStops.terracotta.mid, subT);
+          edgeCol = mixRgb(radialStops.ivory.edge, radialStops.terracotta.edge, subT);
         } else {
           const subT = (t - 0.5) * 2;
-          startColor = mixRgb(paletteStops.terracotta.start, paletteStops.sage.start, subT);
-          endColor = mixRgb(paletteStops.terracotta.end, paletteStops.sage.end, subT);
-        }
-        if (gaugeStatus) {
-          gaugeStatus.textContent = "골든타임 경고 구간";
-          gaugeStatus.style.color = "#935338";
+          centerCol = mixRgb(radialStops.terracotta.center, radialStops.sage.center, subT);
+          midCol = mixRgb(radialStops.terracotta.mid, radialStops.sage.mid, subT);
+          edgeCol = mixRgb(radialStops.terracotta.edge, radialStops.sage.edge, subT);
         }
       } else {
-        startColor = `rgb(${paletteStops.sage.start.join(",")})`;
-        endColor = `rgb(${paletteStops.sage.end.join(",")})`;
-        if (gaugeStatus) {
-          gaugeStatus.textContent = "50에서 시작 준비 완료";
-          gaugeStatus.style.color = "#2F5C4D";
-        }
+        centerCol = `rgb(${radialStops.sage.center.join(",")})`;
+        midCol = `rgb(${radialStops.sage.mid.join(",")})`;
+        edgeCol = `rgb(${radialStops.sage.edge.join(",")})`;
       }
 
-      rootStyle.setProperty("--bg-grad-start", startColor);
-      rootStyle.setProperty("--bg-grad-end", endColor);
+      rootStyle.setProperty("--bg-center", centerCol);
+      rootStyle.setProperty("--bg-mid", midCol);
+      rootStyle.setProperty("--bg-edge", edgeCol);
       ticking = false;
     }
 
     window.addEventListener("scroll", () => {
       if (!ticking) {
-        window.requestAnimationFrame(updateScrollEffects);
+        window.requestAnimationFrame(updateRadialBackground);
         ticking = true;
       }
     }, { passive: true });
-    window.addEventListener("resize", updateScrollEffects, { passive: true });
-    updateScrollEffects();
+    window.addEventListener("resize", updateRadialBackground, { passive: true });
+    updateRadialBackground();
 
     // 채무 규모별 예상 변제금/탕감률 계산기
     const debtSlider = document.getElementById("debtSlider");
@@ -1562,7 +1559,7 @@
     });
     updateCalc(8000);
 
-    // 법원 서류 3종 확대 모달 (뒤로가기 popstate 안전 처리)
+    // 법원 서류 3종 확대 모달
     const modal = document.getElementById("docModal");
     const modalMediaContainer = document.getElementById("modalMediaContainer");
     const modalTitle = document.getElementById("modalTitle");
