@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>이룸 법률사무소 | 남은 원금 보전 상담 · 50에서 다시 시작</title>
-  <meta property="og:title" content="이룸 법률사무소 | 남은 원금 보전 상담 · 50에서 다시 시작" />
-  <meta name="description" content="주식으로 잘해보기 위해 했던 노력이 물거품이 된 지금, 0이 아닌 50에서 다시 시작할 수 있도록 이룸 법률사무소가 함께합니다." />
+  <title>이룸 법률사무소 | 남은 원금 보전 상담 · 50부터 다시 시작</title>
+  <meta property="og:title" content="이룸 법률사무소 | 남은 원금 보전 상담 · 50부터 다시 시작" />
+  <meta name="description" content="주식으로 잘해보기 위해 했던 노력이 물거품이 된 지금, 0이 아닌 50부터 다시 시작할 수 있도록 이룸 법률사무소가 함께합니다." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-center: #FFFFFF;
-      --bg-mid: #FAF7F2;
-      --bg-edge: #EFE7DC;
+      --bg-center: #FFFDF9;
+      --bg-mid: #FBF3E4;
+      --bg-edge: #EFE0C9;
       --bg-card: #FFFFFF;
       --bg-soft: #F3EFE8;
       --ink-main: #232725;
@@ -45,17 +45,11 @@
     }
 
     body {
+      position: relative;
       width: 100%;
       min-height: 100vh;
       overflow-x: hidden;
-      background-color: var(--bg-edge);
-      background-image: radial-gradient(
-        ellipse 92% 68% at 50% 42%,
-        var(--bg-center) 0%,
-        var(--bg-mid) 54%,
-        var(--bg-edge) 100%
-      );
-      background-attachment: fixed;
+      background-color: transparent;
       color: var(--ink-main);
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 400;
@@ -65,6 +59,22 @@
       overflow-wrap: break-word;
       padding-bottom: 76px;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* 스크롤 연동 딩고 무드 그라데이션 전용 고정 배경 레이어 */
+    #mood-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--bg-edge);
+      background-image: radial-gradient(
+        ellipse 115% 88% at 50% 36%,
+        var(--bg-center) 0%,
+        var(--bg-mid) 50%,
+        var(--bg-edge) 100%
+      );
+      transition: background-color 0.12s linear;
     }
 
     .container {
@@ -228,31 +238,15 @@
       font-weight: 400;
       color: var(--ink-sub);
       line-height: 1.72;
-      margin-bottom: 16px;
-    }
-
-    .hero-title {
-      font-family: 'Noto Serif KR', serif;
-      font-size: clamp(26px, 7vw, 36px);
-      font-weight: 700;
-      line-height: 1.38;
-      color: var(--ink-main);
       margin-bottom: 18px;
-      letter-spacing: -0.025em;
-    }
-
-    .hero-title .mark-warm {
-      color: var(--accent-warm);
-      background: linear-gradient(transparent 62%, rgba(147, 83, 56, 0.16) 62%);
-      padding: 0 3px;
     }
 
     .hero-sub {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 400;
       color: var(--ink-sub);
       line-height: 1.78;
-      margin-bottom: 26px;
+      margin-bottom: 20px;
     }
 
     .hero-sub .hero-sub-lead {
@@ -264,6 +258,22 @@
       display: block;
       font-weight: 700;
       color: var(--ink-main);
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(26px, 7vw, 36px);
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink-main);
+      margin-bottom: 26px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-title .mark-warm {
+      color: var(--accent-warm);
+      background: linear-gradient(transparent 62%, rgba(147, 83, 56, 0.16) 62%);
+      padding: 0 3px;
     }
 
     .hero-cta-group {
@@ -452,6 +462,40 @@
 
     .story-highlight-box strong {
       color: var(--accent-warm);
+    }
+
+    /* 회생위원 실제 대화체 인용 박스 */
+    .commissioner-quote-box {
+      background: #FBF9F5;
+      border: 1px solid #DFD6C7;
+      border-radius: 14px;
+      padding: 18px 18px 18px 20px;
+      position: relative;
+    }
+
+    .commissioner-quote-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-warm);
+      background: var(--accent-warm-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .commissioner-quote-text {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 14.8px;
+      font-weight: 600;
+      color: var(--ink-main);
+      line-height: 1.78;
+    }
+
+    .commissioner-quote-text strong {
+      color: var(--accent-warm);
+      background: linear-gradient(transparent 64%, rgba(147, 83, 56, 0.14) 64%);
+      padding: 0 2px;
     }
 
     /* 5. 50에서 다시 시작 & 예상 변제 계산기 (모바일 줄바꿈 완벽 정렬) */
@@ -1013,6 +1057,7 @@
   </style>
 </head>
 <body>
+  <div id="mood-backdrop" aria-hidden="true"></div>
   <header>
     <div class="header-inner">
       <div class="brand-block">
@@ -1031,14 +1076,14 @@
         주식으로 잘해보기 위해 했던 노력이 물거품이 된 지금,<span class="br-desktop"><br /></span>
         마음이 참 많이 지치셨을 겁니다.
       </p>
-      <h1 class="hero-title">
-        0에서 다시 쌓지 마세요.<br />
-        <span class="mark-warm">50에서 다시 시작하세요.</span>
-      </h1>
       <p class="hero-sub">
-        <span class="hero-sub-lead">내일을 조금만 더 지켜보자고 버티는 사이, 지켜야 할 원금은 조금씩 옅어집니다.</span>
+        <span class="hero-sub-lead">하루만 더, 조금만 더 지켜보자고 버티는 사이, 지켜야 할 원금은 조금씩 사라집니다.</span>
         <strong>이왕 다시 일어서야 한다면, 바닥이 아니라 발판 위에서 시작해야 합니다.</strong>
       </p>
+      <h1 class="hero-title">
+        0부터 다시 시작하지 마세요.<br />
+        <span class="mark-warm">50부터 다시 시작하세요.</span>
+      </h1>
       <div class="hero-cta-group">
         <a href="#consult-form" class="btn-primary">남은 원금 보전 상담</a>
         <span class="hero-caption">비밀 보장 · 비공개 1:1 안내</span>
@@ -1086,13 +1131,13 @@
           <li class="timeline-item">
             <span class="timeline-step">1</span>
             <div class="timeline-body">
-              이번 달 카드 대금이 버거워 <strong>최소결제 같은 고이자 방식</strong>에 어쩔 수 없이 손을 댑니다.
+              이번 달 카드 대금이 버거워 <strong>최소결제 같은 비싼 이자에 어쩔 수 없이 손을 댑니다.</strong>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-step">2</span>
             <div class="timeline-body">
-              매달 돌아오는 카드값과 공과금을 막으려 <strong>카드 돌려막기나 3금융·4금융권 대출 돌려막기</strong>를 시작합니다.
+              매달 돌아오는 카드값과 공과금을 막으려 <strong>카드 돌려막기나 3금융·4금융권 대출에 손을 대기 시작합니다.</strong>
             </div>
           </li>
           <li class="timeline-item">
@@ -1153,13 +1198,20 @@
         <p>
           먼 타지역 공장형 사무실의 과대광고만 보고 청약했다가 불상사를 겪는 일을 막았으면 하는 심정으로 호소합니다. <strong>같은 지역 법원의 사건을 가장 많이 수임해 법원의 성격을 가장 잘 알고, 실무 전문가들조차 가르치는 전문가</strong>에게 맡겨 소중한 인생의 시간을 헛되이 보내지 마십시오.
         </p>
+
+        <div class="commissioner-quote-box">
+          <span class="commissioner-quote-badge">부산 회생위원들의 실제 현장 목소리</span>
+          <p class="commissioner-quote-text">
+            “요즘 불성실하게 접수되는 서류가 너무 많아 반려와 보정명령을 내리는 것만으로도 업무가 폭증하고 있습니다. 이젠 <strong>조금이라도 미비한 서류는 가차 없이 기각할 수밖에 없습니다.</strong>”
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- 5. 50에서 다시 시작 & 모의 계산기 -->
+    <!-- 5. 50부터 다시 시작 & 모의 계산기 -->
     <section>
       <div class="pivot-banner">
-        <div class="pivot-quote">“0에서 다시 쌓지 마세요. 50에서 다시 시작하세요.”</div>
+        <div class="pivot-quote">“0에서 시작하지 마세요. 50부터 다시 시작하세요.”</div>
         <p class="pivot-desc">
           이룸 법률사무소는 무너진 자리에서 처음부터 다시 뛰게 두지 않습니다. 남은 원금과 시간을 조금이라도 더 보전할 수 있도록, <strong>빠른 진행</strong>으로 부담을 덜어드립니다.
         </p>
@@ -1495,6 +1547,109 @@
       rootStyle.setProperty("--bg-center", centerCol);
       rootStyle.setProperty("--bg-mid", midCol);
       rootStyle.setProperty("--bg-edge", edgeCol);
+
+      updateBrickWall(scrollTop, docHeight);
+      ticking = false;
+    }
+
+    // 스크롤 진행도에 맞춰 하단 벽돌 벽 한 장씩 적층 (도입부 실시간 도크 + 최종 상담 하단 벽체 연동)
+    const brickFoundation = document.getElementById("brickFoundation");
+    const brickWallStage = document.getElementById("brickWallStage");
+    const brickStatusBadge = document.getElementById("brickStatusBadge");
+    const brickCaption = document.getElementById("brickCaption");
+
+    const floatingBrickDock = document.getElementById("floatingBrickDock");
+    const floatingWallGrid = document.getElementById("floatingWallGrid");
+    const floatingBrickLabel = document.getElementById("floatingBrickLabel");
+    const floatingBrickPct = document.getElementById("floatingBrickPct");
+
+    const finalBricks = [];
+    const floatingBricks = [];
+
+    const rowConfigs = [
+      { type: "even", count: 4, sageIndices: [1, 2] },
+      { type: "odd", count: 5, sageIndices: [2] },
+      { type: "even", count: 4, sageIndices: [0, 3] },
+      { type: "odd", count: 5, sageIndices: [1, 3] },
+      { type: "even", count: 4, sageIndices: [0, 1, 2, 3] }
+    ];
+
+    function buildWallInto(container, storeList) {
+      if (!container) return;
+      container.innerHTML = "";
+      storeList.length = 0;
+
+      rowConfigs.forEach((cfg) => {
+    // 딩고 뮤직 무드 조명처럼 스크롤에 따라 눈이 편안한 여러 파스텔/어스 컬러로 부드럽게 전환되는 배경 효과
+    // 스크롤에 따라 눈이 편안한 여러 파스텔/어스 컬러로 부드럽게 전환되는 배경 효과
+    const rootStyle = document.documentElement.style;
+
+    const moodPalettes = [
+      {
+        // 1. 따뜻한 웜 아이보리 & 골든 크림 (위로와 공감)
+        center: [255, 253, 249],
+        mid: [251, 243, 228],
+        edge: [239, 224, 201]
+      },
+      {
+        // 2. 소프트 피치 & 살구 톤 (현실 직시)
+        center: [255, 251, 248],
+        mid: [250, 234, 223],
+        edge: [238, 210, 195]
+      },
+      {
+        // 3. 은은한 더스티 로즈 & 라벤더 미스트 (위기 경각심)
+        center: [254, 250, 253],
+        mid: [243, 232, 242],
+        edge: [224, 208, 226]
+      },
+      {
+        // 4. 맑은 세이지 그린 & 민트 브리즈 (전문성과 해결책)
+        center: [251, 255, 252],
+        mid: [232, 245, 238],
+        edge: [206, 229, 218]
+      },
+      {
+        // 5. 고요한 스카이 미스트 & 소프트 블루 (50부터 다시 시작)
+        center: [251, 254, 255],
+        mid: [231, 241, 250],
+        edge: [206, 224, 242]
+      },
+      {
+        // 6. 포근한 샴페인 골드 & 웜 샌드 (상담과 새로운 출발)
+        center: [255, 254, 249],
+        mid: [247, 242, 226],
+        edge: [232, 223, 196]
+      }
+    ];
+
+    function lerp(a, b, t) {
+      return Math.round(a + (b - a) * t);
+    }
+
+    function mixRgb(c1, c2, t) {
+      return `rgb(${lerp(c1[0], c2[0], t)}, ${lerp(c1[1], c2[1], t)}, ${lerp(c1[2], c2[2], t)})`;
+    }
+
+    let ticking = false;
+    function updateRadialBackground() {
+      const scrollTop = window.scrollY || window.pageYOffset || 0;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, scrollTop / docHeight));
+
+      const maxIndex = moodPalettes.length - 1;
+      const scaled = progress * maxIndex;
+      const idx = Math.min(maxIndex - 1, Math.floor(scaled));
+      const t = scaled - idx;
+      const smoothT = t * t * (3 - 2 * t);
+
+      const from = moodPalettes[idx];
+      const to = moodPalettes[idx + 1];
+
+      rootStyle.setProperty("--bg-center", mixRgb(from.center, to.center, smoothT));
+      rootStyle.setProperty("--bg-mid", mixRgb(from.mid, to.mid, smoothT));
+      rootStyle.setProperty("--bg-edge", mixRgb(from.edge, to.edge, smoothT));
+
       ticking = false;
     }
 
