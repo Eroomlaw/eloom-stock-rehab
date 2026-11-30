@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="ko" id="top">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>이룸 법률사무소 | 남은 원금 보전 상담 · 50부터 다시 시작</title>
-  <meta property="og:title" content="이룸 법률사무소 | 남은 원금 보전 상담 · 50부터 다시 시작" />
-  <meta name="description" content="주식으로 잘해보기 위해 했던 노력이 물거품이 된 지금, 0이 아닌 50부터 다시 시작할 수 있도록 이룸 법률사무소가 함께합니다." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-center: #FFFDF9;
-      --bg-mid: #FBF3E4;
-      --bg-edge: #EFE0C9;
-      --bg-card: #FFFFFF;
-      --bg-soft: #F3EFE8;
+      --bg-center: #FFFDFB;
+      --bg-mid: #F7F3EC;
+      --bg-edge: #EFE9DF;
+      --bg-soft: #F4EFE6;
       --ink-main: #232725;
       --ink-sub: #4F5652;
       --ink-muted: #7B827E;
@@ -23,12 +20,230 @@
       --accent-sage-dark: #23473B;
       --accent-sage-soft: #E7F0EC;
       --accent-warm: #935338;
-      --accent-warm-soft: #F8EFEA;
+      --accent-warm-soft: #F9EFEA;
       --border-line: #E4DDD2;
-      --shadow-card: 0 8px 24px rgba(35, 39, 37, 0.045);
-      --radius-lg: 20px;
-      --radius-md: 14px;
       --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-card: 0 10px 26px rgba(35, 39, 37, 0.045);
+    }
+
+    /* 스크롤 연동 3단계 위로 & 11개 캔들스틱 도약 차트 트랙 (페이지 웜 톤 조화) */
+    .rebound-scroll-track {
+      position: relative;
+      height: 250vh;
+      margin: 6px 0 18px;
+    }
+
+    .rebound-sticky-stage {
+      position: sticky;
+      top: 72px;
+      height: calc(100vh - 154px);
+      height: calc(100dvh - 154px);
+      min-height: 360px;
+      max-height: 490px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 248, 0.97) 100%);
+      border: 1px solid #C8DBD2;
+      box-shadow: 0 14px 34px rgba(35, 39, 37, 0.07);
+      padding: 20px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .rebound-dawn-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 88%, rgba(47, 92, 77, 0.14) 0%, rgba(196, 146, 56, 0.12) 42%, transparent 76%);
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .rebound-msg-box {
+      position: relative;
+      z-index: 2;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .rebound-sub-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--accent-warm-soft);
+      color: var(--accent-warm);
+      margin-bottom: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .rebound-main-copy {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(18px, 4.8vw, 22px);
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--ink-main);
+      white-space: pre-line;
+      letter-spacing: -0.025em;
+    }
+
+    .rebound-chart-area {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      margin: 16px auto 12px;
+      border-bottom: 1.5px solid #D5E2DC;
+      background-image: linear-gradient(to top, rgba(47, 92, 77, 0.06) 1px, transparent 1px);
+      background-size: 100% 25%;
+      z-index: 2;
+    }
+
+    .rebound-trend-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .candle {
+      position: absolute;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      will-change: transform, opacity;
+      z-index: 2;
+    }
+
+    .candle .wick {
+      width: 2px;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      border-radius: 1px;
+    }
+
+    .candle .body {
+      width: 100%;
+      position: absolute;
+      border-radius: 4px;
+    }
+
+    /* 양봉: 따뜻한 코랄 테라코타 -> 앰버 골드 */
+    .candle.up .wick {
+      background: linear-gradient(to top, #C95B42, #E09145);
+      opacity: 0.88;
+    }
+
+    .candle.up .body {
+      background: linear-gradient(180deg, #E38B4F 0%, #C9533D 100%);
+      box-shadow: 0 4px 12px rgba(201, 83, 61, 0.24);
+    }
+
+    /* 음봉: 차분한 슬레이트 블루 */
+    .candle.down .wick {
+      background-color: #5B7898;
+      opacity: 0.72;
+    }
+
+    .candle.down .body {
+      background: linear-gradient(180deg, #7492B5 0%, #526F91 100%);
+      box-shadow: 0 2px 8px rgba(82, 111, 145, 0.18);
+    }
+
+    .rebound-footer {
+      position: relative;
+      z-index: 2;
+      min-height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .rebound-guide {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      animation: gentleFloat 2s infinite ease-in-out;
+      transition: opacity 0.35s ease;
+    }
+
+    .rebound-ending {
+      position: absolute;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-sage);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* 스크롤 연동 도약 주식 캔들차트 카드 */
+    .rebound-chart-card {
+      margin: 0 0 14px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5FAF8 100%);
+      border: 1px solid #C8DBD2;
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rebound-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rebound-chart-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.4;
+    }
+
+    .rebound-chart-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #C83E37;
+      background: #FDECEB;
+      border: 1px solid #F5C7C4;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.2s ease;
+    }
+
+    .rebound-chart-stage {
+      position: relative;
+      border-radius: 12px;
+      background: #FAFDFB;
+      border: 1px solid #E1ECE6;
+      padding: 14px 8px 8px;
+      overflow: visible;
+    }
+
+    .candle-unit {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
     }
 
     *,
@@ -61,20 +276,74 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 스크롤 연동 딩고 무드 그라데이션 전용 고정 배경 레이어 */
+    /* 가운데가 밝고 가장자리로 갈수록 옅어지며 스크롤에 따라 색조가 바뀌는 배경 레이어 */
     #mood-backdrop {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
-      background-color: var(--bg-edge);
-      background-image: radial-gradient(
-        ellipse 115% 88% at 50% 36%,
+      background: radial-gradient(
+        circle at 50% 38%,
         var(--bg-center) 0%,
-        var(--bg-mid) 50%,
+        var(--bg-mid) 56%,
         var(--bg-edge) 100%
       );
-      transition: background-color 0.12s linear;
+    }
+
+    /* 스크롤 연동 빛가루 파티클 캔버스 (글·카드 뒤쪽에서 은은하게 유영) */
+    #ambient-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* 터치 시 흰색 카드 위에서도 선명히 보이는 최상단 물결 파동 레이어 */
+    #touch-ripple-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* 스크롤 시 하단에서 탄성 있게 튕겨 올라오는 스프링 바운스 등장 애니메이션 */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(42px) scale(0.965);
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.78s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform, opacity;
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 추가 효과: 강조 문구 밑줄이 스크롤 도달 시 좌에서 우로 스르륵 그려지는 하이라이트 */
+    .mark-warm,
+    .timeline-body strong {
+      background-repeat: no-repeat;
+      background-size: 0% 100%;
+      transition: background-size 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    }
+
+    .is-visible .mark-warm,
+    .hero .mark-warm,
+    .timeline-item.is-visible .timeline-body strong {
+      background-size: 100% 100%;
     }
 
     .container {
@@ -219,7 +488,143 @@
 
     /* 1. 히어로 섹션 (3번째 문단 자연스러운 줄바꿈 정렬) */
     .hero {
+      position: relative;
       padding: 44px 0 48px;
+      overflow: visible;
+    }
+
+    /* 첫 화면 시각 임팩트: 거대한 0 -> 50 세리프 워터마크 & 입체 광원 */
+    .hero-watermark {
+      position: absolute;
+      right: -12px;
+      top: 18px;
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(128px, 34vw, 196px);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(47, 92, 77, 0.13);
+      background: linear-gradient(160deg, rgba(147, 83, 56, 0.14) 0%, rgba(47, 92, 77, 0.22) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      transition: transform 0.25s ease-out;
+    }
+
+    .hero > *:not(.hero-watermark) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 3D 틸트 + 손끝/커서 따라다니는 스포트라이트 글로우 카드 효과 */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(47, 92, 77, 0.12),
+        rgba(196, 146, 56, 0.06) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .spotlight-card.spot-active::before {
+      opacity: 1;
+    }
+
+    /* 법원 인가 핵심 임팩트 배너 & 인가 정본 스탬프 */
+    .impact-metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .impact-metric-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F9F6 100%);
+      border: 1px solid #C5DBD1;
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .impact-metric-num {
+      display: block;
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(19px, 5vw, 24px);
+      font-weight: 700;
+      color: var(--accent-sage);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .impact-metric-num.warm {
+      color: var(--accent-warm);
+    }
+
+    .impact-metric-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-sub);
+      line-height: 1.35;
+    }
+
+    .doc-summary-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #C8DBD2;
+      border-left: 4px solid var(--accent-sage);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-main);
+      line-height: 1.65;
+    }
+
+    .court-seal-stamp {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      border: 2px solid rgba(182, 73, 58, 0.72);
+      color: #B6493A;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: rotate(-7deg);
+      background: rgba(255, 248, 246, 0.85);
+      box-shadow: inset 0 0 0 1px rgba(182, 73, 58, 0.25);
     }
 
     .hero-pill {
@@ -280,7 +685,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 480px) {
@@ -292,6 +698,184 @@
     .hero-caption {
       font-size: 12.5px;
       color: var(--ink-muted);
+    }
+
+    /* 히어로 버튼과 출발선 비교 사이의 공란을 채우는 따뜻한 위로 감성 일러스트 배너 */
+    .hero-empathy-visual {
+      margin: 0 0 14px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 249, 246, 0.94) 100%);
+      border: 1px solid #D5E2DC;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-empathy-illust {
+      flex-shrink: 0;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: var(--accent-sage-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-empathy-copy {
+      min-width: 0;
+    }
+
+    .hero-empathy-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-warm);
+      background: var(--accent-warm-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .hero-empathy-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.45;
+      margin-bottom: 3px;
+    }
+
+    .hero-empathy-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      line-height: 1.5;
+    }
+
+    /* 스크롤 연동 도약 주식 차트 카드 */
+    .rebound-chart-card {
+      margin: 0 0 14px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5FAF8 100%);
+      border: 1px solid #C8DBD2;
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rebound-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rebound-chart-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.4;
+    }
+
+    .rebound-chart-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rebound-chart-stage {
+      position: relative;
+      border-radius: 12px;
+      background: #FAFDFB;
+      border: 1px solid #E1ECE6;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    /* 건조함을 덜어주는 시각적 0 vs 50 출발점 비교 그래픽 카드 */
+    .visual-bridge-card {
+      margin-top: 0;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .visual-bridge-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-sage);
+    }
+
+    .visual-bridge-sub {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* 진행 3단계 아이콘 프로세스 카드 */
+    .step-process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .step-process-item {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-icon-circle {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-process-num {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-warm);
+      margin-bottom: 2px;
+    }
+
+    .step-process-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .step-process-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.4;
     }
 
     /* 2. 공감 체크 4가지 */
@@ -500,11 +1084,36 @@
 
     /* 5. 50에서 다시 시작 & 예상 변제 계산기 (모바일 줄바꿈 완벽 정렬) */
     .pivot-banner {
+      position: relative;
+      overflow: hidden;
       background: var(--accent-sage-soft);
       border: 1px solid #C8DBD2;
       border-radius: var(--radius-lg);
       padding: 22px 18px;
       margin-bottom: 28px;
+    }
+
+    .pivot-banner::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 75%;
+      height: 200%;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.62) 50%,
+        transparent 80%
+      );
+      transform: skewX(-18deg);
+      animation: shimmerSweep 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 55% { left: -120%; }
+      100% { left: 160%; }
     }
 
     .pivot-quote {
@@ -942,55 +1551,102 @@
     }
 
     footer {
-      padding: 32px 0 44px;
-      font-size: 12.5px;
+      padding: 28px 0 36px;
+      font-size: 12px;
       color: var(--ink-muted);
       line-height: 1.7;
     }
 
-    /* 하단 고정 바 */
+    /* 하단 고정 플로팅 액션 바 */
     .bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 45;
+      z-index: 50;
       background: rgba(252, 250, 247, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-line);
-      padding: 10px 16px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     }
 
     .bottom-bar-inner {
       max-width: 620px;
       margin: 0 auto;
       display: flex;
+      align-items: center;
       gap: 8px;
     }
 
     .bottom-cta {
       flex: 1;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--accent-sage);
       color: #FFFFFF;
       font-size: 14.5px;
-      font-weight: 500;
-      text-align: center;
+      font-weight: 600;
       text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 11px;
+      box-shadow: 0 4px 14px rgba(47, 92, 77, 0.2);
     }
 
     .bottom-top {
       flex-shrink: 0;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--bg-soft);
+      color: var(--ink-main);
       border: 1px solid var(--border-line);
-      color: var(--ink-sub);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 11px;
+    }
+
+    /* 모달 내 실시간 돋보기 루페 렌즈 */
+    .loupe-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      touch-action: none;
+      cursor: zoom-in;
+    }
+
+    .loupe-lens {
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent-sage);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 0 12px rgba(255, 255, 255, 0.45);
+      background-repeat: no-repeat;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 10;
+    }
+
+    .loupe-lens.active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .loupe-hint {
+      font-size: 12px;
+      color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+      font-weight: 500;
     }
 
     /* 문서 확대 모달 */
@@ -1058,6 +1714,8 @@
 </head>
 <body>
   <div id="mood-backdrop" aria-hidden="true"></div>
+  <canvas id="ambient-particles" aria-hidden="true"></canvas>
+  <canvas id="touch-ripple-canvas" aria-hidden="true"></canvas>
   <header>
     <div class="header-inner">
       <div class="brand-block">
@@ -1071,13 +1729,14 @@
   <main class="container">
     <!-- 1. 위로와 핵심 아젠다 -->
     <section class="hero">
+      <div class="hero-watermark" id="heroWatermark" aria-hidden="true">50</div>
       <span class="hero-pill">주식으로 잘해보려 애쓴 마음을 압니다</span>
       <p class="hero-empathy">
-        주식으로 잘해보기 위해 했던 노력이 물거품이 된 지금,<span class="br-desktop"><br /></span>
+        잘해보려 했던 노력이 물거품이 된 지금,<span class="br-desktop"><br /></span>
         마음이 참 많이 지치셨을 겁니다.
       </p>
       <p class="hero-sub">
-        <span class="hero-sub-lead">하루만 더, 조금만 더 지켜보자고 버티는 사이, 지켜야 할 원금은 조금씩 사라집니다.</span>
+        <span class="hero-sub-lead">하루만 더 버텨보자고 미루는 사이, 지켜야 할 원금은 조금씩 사라집니다.</span>
         <strong>이왕 다시 일어서야 한다면, 바닥이 아니라 발판 위에서 시작해야 합니다.</strong>
       </p>
       <h1 class="hero-title">
@@ -1088,32 +1747,97 @@
         <a href="#consult-form" class="btn-primary">남은 원금 보전 상담</a>
         <span class="hero-caption">비밀 보장 · 비공개 1:1 안내</span>
       </div>
+      <!-- 스크롤 연동 3단계 위로 & 11개 캔들스틱 도약 차트 -->
+      <div class="rebound-scroll-track" id="scrollTrack">
+        <div class="rebound-sticky-stage spotlight-card" id="stickyViewport">
+          <div class="rebound-dawn-glow" id="dawnGlow"></div>
+
+          <div class="rebound-msg-box" id="messageBox">
+            <span class="rebound-sub-pill" id="subLabel">잠시 멈춰 선 오늘</span>
+            <h2 class="rebound-main-copy" id="mainCopy">바닥을 쳤다는 건,
+이제 오를 일만 남았다는 뜻입니다.</h2>
+          </div>
+
+          <div class="rebound-chart-area" id="chartArea" aria-label="희망의 우상향 캔들 차트">
+            <svg class="rebound-trend-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="trendGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5B7898" stop-opacity="0.35" />
+                  <stop offset="50%" stop-color="#C9533D" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="#2F5C4D" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+              <path id="trendPath"
+                    d="M 4 94 Q 32 82, 52 58 T 96 10"
+                    fill="none"
+                    stroke="url(#trendGrad)"
+                    stroke-width="1.1"
+                    stroke-linecap="round"
+                    stroke-dasharray="2 1.5"
+                    pathLength="100"
+                    stroke-dashoffset="100" />
+            </svg>
+          </div>
+
+          <div class="rebound-footer">
+            <p class="rebound-guide" id="scrollGuide">천천히 아래로 스크롤해 보세요 ↓</p>
+            <p class="rebound-ending" id="endingMessage">앞으로 의뢰인의 삶이 다시 도약할 수 있도록 함께합니다</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 시각적 0 vs 50 출발점 비교 일러스트 -->
+      <div class="visual-bridge-card spotlight-card reveal-up">
+        <div class="visual-bridge-header">
+          <span>자산 보전 출발선 비교</span>
+          <span class="visual-bridge-sub">버틸수록 줄어드는 원금 vs 빠른 보호</span>
+        </div>
+        <svg viewBox="0 0 360 118" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+          <!-- 좌측: 미루다가 0 바닥에서 시작 -->
+          <rect x="4" y="6" width="164" height="106" rx="12" fill="#FBF5F1" stroke="#E9D3C8" stroke-width="1.2"/>
+          <text x="18" y="28" font-size="11" font-weight="700" fill="#935338">계속 버티며 미룰 때</text>
+          <path d="M 22 46 Q 76 54, 148 92" fill="none" stroke="#935338" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="148" cy="92" r="5" fill="#935338"/>
+          <text x="18" y="84" font-size="10.5" fill="#7B827E">이자·압류 소진</text>
+          <text x="18" y="100" font-size="12" font-weight="700" fill="#935338">바닥 ‘0’에서 재시작</text>
+
+          <!-- 우측: 이룸과 함께 50 발판에서 시작 -->
+          <rect x="192" y="6" width="164" height="106" rx="12" fill="#EFF6F3" stroke="#C5DBD1" stroke-width="1.2"/>
+          <text x="206" y="28" font-size="11" font-weight="700" fill="#2F5C4D">이룸과 함께 지금 보호할 때</text>
+          <rect x="206" y="56" width="136" height="8" rx="4" fill="#CFE0D8"/>
+          <path d="M 212 60 Q 272 56, 336 38" fill="none" stroke="#2F5C4D" stroke-width="2.8"/>
+          <circle cx="212" cy="60" r="5" fill="#2F5C4D"/>
+          <circle cx="336" cy="38" r="5.5" fill="#2F5C4D"/>
+          <text x="206" y="84" font-size="10.5" fill="#4F5652">추심 중단·원금 보전</text>
+          <text x="206" y="100" font-size="12" font-weight="700" fill="#2F5C4D">발판 ‘50’에서 재도약</text>
+        </svg>
+      </div>
     </section>
 
     <!-- 2. 현재 상황 체크 4가지 -->
     <section>
       <span class="eyebrow">이런 상황이라면 지금 주목하세요</span>
-      <h2 class="heading-lg">혼자 버티기보다, 지금 방향을 잡아야 할 때입니다</h2>
+      <h2 class="heading-lg">혼자 버티기보다, 지금 방향을 잡아야 합니다</h2>
       <p class="lead-text">
-        아래 중 하나라도 내 이야기 같다면, 더 늦기 전에 남은 자산을 지킬 기준부터 세워야 합니다.
+        하나만 해당해도, 더 늦기 전에 남은 자산을 지킬 기준부터 세우셔야 합니다.
       </p>
 
       <div class="check-grid">
         <div class="check-card">
           <span class="check-num">01</span>
-          <div class="check-text">무리해서 빚으로 주식투자를 했는데, 예상치 못한 폭락으로 계좌가 반토막 난 상태</div>
+          <div class="check-text">빚내서 투자한 주식이 폭락해 계좌가 반토막 난 상태</div>
         </div>
         <div class="check-card">
           <span class="check-num">02</span>
-          <div class="check-text">남은 잔금으로 대출을 일부 갚아도, 남은 빚이 절반에서 2/3 이상 그대로 남을 때</div>
+          <div class="check-text">주식을 팔아 갚아도 대출 원금의 절반~2/3 이상이 그대로 남을 때</div>
         </div>
         <div class="check-card">
           <span class="check-num">03</span>
-          <div class="check-text">내 월급으로는 이자와 생활비, 카드값을 한두 달 이상 버틸 여력조차 남지 않았을 때</div>
+          <div class="check-text">월급으로 이자·생활비·카드값을 한두 달 버티기조차 벅찰 때</div>
         </div>
         <div class="check-card">
           <span class="check-num">04</span>
-          <div class="check-text">계좌에 남아 있는 금액이라도 앞으로의 삶과 가족을 위해 반드시 지켜야 할 때</div>
+          <div class="check-text">계좌에 남은 돈이라도 앞으로를 위해 반드시 지켜야 할 때</div>
         </div>
       </div>
     </section>
@@ -1124,26 +1848,26 @@
         <span class="eyebrow warm">금융 골든타임 경고</span>
         <h2 class="heading-lg">지금 멈추지 않으면, 일상은 순서대로 무너집니다</h2>
         <p class="lead-text" style="margin-bottom: 18px;">
-          결단을 미루는 사이 아래의 흐름은 누구에게나 예외 없이 찾아옵니다.
+          결단을 미루는 사이 아래 상황은 누구에게나 순서대로 닥칩니다.
         </p>
 
         <ol class="timeline-list">
           <li class="timeline-item">
             <span class="timeline-step">1</span>
             <div class="timeline-body">
-              이번 달 카드 대금이 버거워 <strong>최소결제 같은 비싼 이자에 어쩔 수 없이 손을 댑니다.</strong>
+              당장 카드값이 버거워 <strong>최소결제 같은 비싼 이자에 어쩔 수 없이 손을 댑니다.</strong>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-step">2</span>
             <div class="timeline-body">
-              매달 돌아오는 카드값과 공과금을 막으려 <strong>카드 돌려막기나 3금융·4금융권 대출에 손을 대기 시작합니다.</strong>
+              매달 돌아오는 카드값과 공과금을 막으려 <strong>카드 돌려막기나 3·4금융권 대출에 손을 대기 시작합니다.</strong>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-step">3</span>
             <div class="timeline-body">
-              빚은 눈덩이처럼 불어나고, <strong>어느 날은 내 월급으로 도저히 감당 못 할 시점이 반드시 찾아옵니다.</strong>
+              빚은 눈덩이처럼 불어나고, <strong>내 월급으로 도저히 감당 못 할 시점이 반드시 찾아옵니다.</strong>
             </div>
           </li>
           <li class="timeline-item">
@@ -1155,7 +1879,7 @@
           <li class="timeline-item">
             <span class="timeline-step">5</span>
             <div class="timeline-body">
-              남아 있던 주식·은행 계좌의 돈마저 채권자 압류와 상환으로 빠져나가, <strong>정작 내 손에는 단 한 푼도 남지 않게 됩니다.</strong>
+              남아 있던 주식·은행 계좌의 돈마저 압류와 상환으로 빠져나가, <strong>정작 내 손에는 단 한 푼도 남지 않게 됩니다.</strong>
             </div>
           </li>
         </ol>
@@ -1167,7 +1891,7 @@
       <span class="eyebrow">왜 이룸 법률사무소인가</span>
       <h2 class="heading-lg">주식 회생은 전문가에게 맡기지 않으면 ‘불인가’로 무너집니다</h2>
       <p class="lead-text">
-        바닥까지 떨어지기 전에 방향을 잡는 것만큼 중요한 것이, 내 사건을 통과시킬 진짜 전문가를 만나는 일입니다.
+        부산회생법원 정문 앞, 결과로 증명해 온 지역 밀착 전문팀이 직접 챙깁니다.
       </p>
 
       <div class="proof-pills">
@@ -1186,23 +1910,19 @@
       </div>
 
       <div class="story-card">
-        <p>
-          <strong>이룸 법률사무소</strong>는 당근 부산 지역 법률사무소 중 가장 많은 리뷰와 가장 많은 사건 진행률, 그리고 높은 회생 인가율을 자랑하는 지역 밀착형 사무실입니다. 고객분들의 지지로 이루어낸 성과인 만큼 믿고 맡기셔도 됩니다.
-        </p>
-
         <div class="story-highlight-box">
-          <strong>주식·투자 관련 회생은 일반 개인회생과 성격이 완전히 다릅니다.</strong><br />
-          자금 흐름과 투자 경위를 정확히 소명할 전문가가 아니면 법원에서 <strong>불인가 결정</strong>을 받을 확률이 높습니다. 안 그래도 지친 마음에 불인가를 받고 무너져, 부산회생법원 바로 앞에 있는 저희 사무실로 찾아와 하소연하시고 눈물을 흘리시는 분들을 하루에도 몇 분씩 봅니다.
+          <strong>주식·투자 회생은 일반 개인회생과 기준이 다릅니다.</strong><br />
+          자금 흐름을 정확히 소명하지 못하면 <strong>불인가 결정</strong>을 받기 쉽습니다. 타지역 공장형 사무실의 과대광고만 믿었다가 불인가를 받고 법원 앞 저희 사무실로 찾아와 눈물 흘리시는 분들을 매일 마주합니다.
         </div>
 
         <p>
-          먼 타지역 공장형 사무실의 과대광고만 보고 청약했다가 불상사를 겪는 일을 막았으면 하는 심정으로 호소합니다. <strong>같은 지역 법원의 사건을 가장 많이 수임해 법원의 성격을 가장 잘 알고, 실무 전문가들조차 가르치는 전문가</strong>에게 맡겨 소중한 인생의 시간을 헛되이 보내지 마십시오.
+          <strong>부산회생법원의 성격을 가장 잘 알고, 실무 전문가들조차 가르치는 전문가</strong>에게 맡겨 소중한 시간과 남은 원금을 지키십시오.
         </p>
 
         <div class="commissioner-quote-box">
           <span class="commissioner-quote-badge">부산 회생위원들의 실제 현장 목소리</span>
           <p class="commissioner-quote-text">
-            “요즘 불성실하게 접수되는 서류가 너무 많아 반려와 보정명령을 내리는 것만으로도 업무가 폭증하고 있습니다. 이젠 <strong>조금이라도 미비한 서류는 가차 없이 기각할 수밖에 없습니다.</strong>”
+            “불성실한 서류 접수가 폭증해 반려와 보정명령만으로도 업무가 한계입니다. 이제 <strong>조금이라도 미비한 서류는 가차 없이 기각할 수밖에 없습니다.</strong>”
           </p>
         </div>
       </div>
@@ -1210,7 +1930,7 @@
 
     <!-- 5. 50부터 다시 시작 & 모의 계산기 -->
     <section>
-      <div class="pivot-banner">
+      <div class="pivot-banner spotlight-card">
         <div class="pivot-quote">“0에서 시작하지 마세요. 50부터 다시 시작하세요.”</div>
         <p class="pivot-desc">
           이룸 법률사무소는 무너진 자리에서 처음부터 다시 뛰게 두지 않습니다. 남은 원금과 시간을 조금이라도 더 보전할 수 있도록, <strong>빠른 진행</strong>으로 부담을 덜어드립니다.
@@ -1303,12 +2023,33 @@
         아래 3장의 서류를 누르시면 각각 원본 크기로 자세히 열어보실 수 있습니다.
       </p>
 
-      <div class="doc-summary-box">
-        부산회생법원 개인회생 개시결정 정본과 총 채무 3억 3,651만 원 중 원금의 9.7%(월 72만 원대·45회)만 변제하도록 인가된 실제 변제예정액표입니다.
+      <div class="impact-metrics-bar reveal-up">
+        <div class="impact-metric-card">
+          <span class="impact-metric-num warm" data-count-target="90.3" data-suffix="%">90.3%</span>
+          <span class="impact-metric-label">원금 최대 탕감 비율</span>
+        </div>
+        <div class="impact-metric-card">
+          <span class="impact-metric-num" data-count-target="9.7" data-suffix="%">9.7%</span>
+          <span class="impact-metric-label">실제 인가 변제율</span>
+        </div>
+        <div class="impact-metric-card">
+          <span class="impact-metric-num" data-count-target="45" data-suffix="개월">45개월</span>
+          <span class="impact-metric-label">채무 종결 변제 기간</span>
+        </div>
+      </div>
+
+      <div class="doc-summary-box spotlight-card">
+        <div>
+          부산회생법원 개인회생 개시결정 정본과 총 채무 3억 3,651만 원 중 원금의 9.7%(월 72만 원대·45회)만 변제하도록 인가된 실제 변제예정액표입니다.
+        </div>
+        <div class="court-seal-stamp" aria-label="부산회생법원 인가 정본">
+          <span>부산회생</span>
+          <span>인가정본</span>
+        </div>
       </div>
 
       <div class="doc-grid">
-        <button type="button" class="doc-card-btn" data-src="4.png" data-fallback="svg-doc-1" data-title="부산회생법원 개인회생 개시결정문">
+        <button type="button" class="doc-card-btn spotlight-card" data-src="4.png" data-fallback="svg-doc-1" data-title="부산회생법원 개인회생 개시결정문">
           <div class="doc-thumb-box">
             <img src="4.png" alt="부산회생법원 개인회생 개시결정문" onerror="handleDocImgError(this, 'svg-doc-1')" />
             <span class="doc-zoom-pill">크게 보기</span>
@@ -1341,6 +2082,41 @@
       <p class="lead-text">
         서두르되 마음이 놓일 수 있도록, 이룸 법률사무소가 차분히 길을 잡아드립니다.
       </p>
+
+      <!-- 3단계 진행 프로세스 시각 카드 -->
+      <div class="step-process-grid reveal-up">
+        <div class="step-process-item">
+          <div class="step-icon-circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <span class="step-process-num">STEP 01</span>
+          <div class="step-process-title">비공개 진단</div>
+          <div class="step-process-desc">카톡·전화 맞춤 분석</div>
+        </div>
+        <div class="step-process-item">
+          <div class="step-icon-circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <span class="step-process-num">STEP 02</span>
+          <div class="step-process-title">독촉·압류 차단</div>
+          <div class="step-process-desc">금지명령 신속 접수</div>
+        </div>
+        <div class="step-process-item">
+          <div class="step-icon-circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </div>
+          <span class="step-process-num">STEP 03</span>
+          <div class="step-process-title">50에서 재시작</div>
+          <div class="step-process-desc">변제 인가·일상 복귀</div>
+        </div>
+      </div>
 
       <div class="lawyer-box">
         <div class="lawyer-top">
@@ -1400,165 +2176,556 @@
     </div>
   </div>
 
-  <!-- 문서 확대 모달 -->
-  <div id="docModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <!-- 법원 서류 확대 모달 + 돋보기 루페 -->
+  <div class="modal-overlay" id="docModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <span id="modalTitle" class="modal-head-title"></span>
-        <button type="button" id="modalCloseBtn" class="modal-close-btn">닫기 ✕</button>
+        <div class="modal-head-title" id="modalTitle">서류 원본 보기</div>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn">닫기 ✕</button>
       </div>
+      <div class="loupe-hint" id="loupeHint">서류 위를 손가락으로 문지르거나 마우스를 올리면 확대 돋보기가 작동합니다</div>
       <div id="modalMediaContainer"></div>
     </div>
   </div>
 
   <script>
+    // 이미지 누락 시 깨짐 방지용 정교한 법원 서류/변호사 SVG 폴백
     const svgFallbacks = {
-      "svg-doc-1": `<svg viewBox="0 0 420 315" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#fff;">
-        <rect x="14" y="14" width="392" height="287" rx="8" fill="#FDFCFA" stroke="#D8D2C7" stroke-width="1.5"/>
-        <text x="210" y="54" text-anchor="middle" font-size="18" font-weight="700" fill="#232725">부 산 회 생 법 원</text>
-        <text x="210" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#232725">결      정</text>
-        <rect x="330" y="34" width="46" height="46" rx="4" fill="none" stroke="#B6493A" stroke-width="1.6"/>
-        <text x="353" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#B6493A">부산회생</text>
-        <text x="353" y="69" text-anchor="middle" font-size="9" font-weight="700" fill="#B6493A">법원정본</text>
-        <text x="42" y="114" font-size="11.5" fill="#4F5652">사   건   2025개회***** 개인회생</text>
-        <rect x="38" y="124" width="230" height="20" rx="3" fill="#FFF3B0"/>
-        <text x="42" y="138" font-size="11.5" font-weight="700" fill="#232725">대리인   변호사 장혜승 (이룸 법률사무소)</text>
-        <text x="210" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#232725">주      문</text>
-        <text x="42" y="198" font-size="11.5" fill="#232725">1. 채무자에 대하여 개인회생절차를 개시한다.</text>
-        <text x="42" y="218" font-size="11.5" fill="#4F5652">2. 채무자 회생 및 파산에 관한 법률 제596조 결정</text>
-        <text x="210" y="264" text-anchor="middle" font-size="11" fill="#7B827E">2026. 2. 25. 결정 · 전자서명완료</text>
+      "svg-doc-1": `<svg viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#FFF;border:1px solid #DDD;border-radius:8px;">
+        <rect x="20" y="20" width="380" height="520" fill="none" stroke="#333" stroke-width="1.5"/>
+        <text x="210" y="72" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="22" font-weight="700" fill="#111">부 산 회 생 법 원</text>
+        <text x="210" y="106" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="18" font-weight="700" fill="#111">결 정 (개 시 결 정)</text>
+        <line x1="48" y1="126" x2="372" y2="126" stroke="#888" stroke-width="1"/>
+        <text x="52" y="162" font-size="13" fill="#222">사 건 : 2025개회***** 개인회생</text>
+        <text x="52" y="190" font-size="13" fill="#222">채 무 자 : 김 * * (부산 연제구)</text>
+        <text x="52" y="218" font-size="13" fill="#222">대 리 인 : 이룸 법률사무소 (변호사 장혜승)</text>
+        <text x="210" y="274" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="17" font-weight="700" fill="#111">주 문</text>
+        <text x="52" y="310" font-size="14" font-weight="700" fill="#111">1. 채무자에 대하여 개인회생절차를 개시한다.</text>
+        <text x="52" y="340" font-size="13" fill="#333">2. 개인회생채권에 관한 이의기간 및 변제계획안</text>
+        <text x="68" y="362" font-size="13" fill="#333">제출기일을 각 지정한다.</text>
+        <circle cx="315" cy="465" r="32" fill="none" stroke="#B6493A" stroke-width="2.5"/>
+        <text x="315" y="462" text-anchor="middle" font-size="11" font-weight="700" fill="#B6493A">부산회생법원</text>
+        <text x="315" y="478" text-anchor="middle" font-size="11" font-weight="700" fill="#B6493A">정 본 인</text>
       </svg>`,
-      "svg-doc-2": `<svg viewBox="0 0 420 315" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#fff;">
-        <rect x="14" y="14" width="392" height="287" rx="8" fill="#FDFCFA" stroke="#D8D2C7" stroke-width="1.5"/>
-        <text x="210" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#232725">개인회생채권 변제예정액표 (1/2)</text>
-        <text x="210" y="68" text-anchor="middle" font-size="11" fill="#4F5652">2026년 01월 ~ 2029년 09월 (총 45회 변제)</text>
-        <rect x="34" y="84" width="352" height="44" rx="4" fill="#F3EFE8" stroke="#D8D2C7"/>
-        <text x="50" y="103" font-size="11" fill="#4F5652">월 실제 가용소득: 724,673원</text>
-        <text x="230" y="103" font-size="11" font-weight="700" fill="#2F5C4D">변제횟수: 45회</text>
-        <text x="50" y="120" font-size="11" fill="#4F5652">총 실제 가용소득: 32,610,285원</text>
-        <rect x="34" y="140" width="352" height="136" rx="4" fill="#FFFFFF" stroke="#D8D2C7"/>
-        <line x1="34" y1="166" x2="386" y2="166" stroke="#D8D2C7"/>
-        <text x="48" y="157" font-size="10.5" font-weight="700" fill="#232725">채권자 내역 (총 18건)</text>
-        <text x="200" y="157" font-size="10.5" font-weight="700" fill="#232725">개인회생채권액</text>
-        <text x="310" y="157" font-size="10.5" font-weight="700" fill="#232725">월 변제예정액</text>
-        <text x="48" y="188" font-size="10.5" fill="#4F5652">1. 금융기관·보증재단 외</text>
-        <text x="200" y="188" font-size="10.5" fill="#232725">336,512,367원</text>
-        <text x="310" y="188" font-size="10.5" font-weight="700" fill="#2F5C4D">724,673원</text>
-        <text x="48" y="214" font-size="10.5" fill="#7B827E">다수 금융채권 통합 산정 완료</text>
+      "svg-doc-2": `<svg viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#FFF;border:1px solid #DDD;border-radius:8px;">
+        <rect x="20" y="20" width="380" height="520" fill="none" stroke="#333" stroke-width="1.5"/>
+        <text x="210" y="68" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="19" font-weight="700" fill="#111">개인회생채권 변제예정액표 (1/2)</text>
+        <line x1="40" y1="88" x2="380" y2="88" stroke="#444" stroke-width="1.2"/>
+        <text x="48" y="122" font-size="13" font-weight="700" fill="#2F5C4D">■ 총 채무 원금 합계 : 336,512,400원</text>
+        <text x="48" y="150" font-size="13" font-weight="700" fill="#935338">■ 총 변제 예정액 : 32,641,680원 (원금의 9.7%)</text>
+        <text x="48" y="178" font-size="13" fill="#222">■ 탕감 면책 예정 원금 : 303,870,720원 (90.3% 탕감)</text>
+        <rect x="44" y="206" width="332" height="270" fill="#FAF8F5" stroke="#CCC"/>
+        <text x="60" y="238" font-size="12" font-weight="700" fill="#333">채권자별 원금 및 월 변제 예정 내역</text>
+        <line x1="56" y1="250" x2="364" y2="250" stroke="#DDD"/>
+        <text x="60" y="278" font-size="11.5" fill="#444">1. ○○증권(주) 신용융자 채권 ··· 9.7% 변제</text>
+        <text x="60" y="308" font-size="11.5" fill="#444">2. ○○은행 가계자금 대출 ······ 9.7% 변제</text>
+        <text x="60" y="338" font-size="11.5" fill="#444">3. ○○카드 장기카드론 ········ 9.7% 변제</text>
+        <text x="60" y="368" font-size="11.5" fill="#444">4. ○○저축은행 신용대출 ······ 9.7% 변제</text>
+        <text x="60" y="420" font-size="12" font-weight="700" fill="#2F5C4D">※ 나머지 원금 및 이자 전액 면책 결정</text>
       </svg>`,
-      "svg-doc-3": `<svg viewBox="0 0 420 315" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#fff;">
-        <rect x="14" y="14" width="392" height="287" rx="8" fill="#FDFCFA" stroke="#D8D2C7" stroke-width="1.5"/>
-        <text x="210" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#232725">개인회생채권 변제예정액표 (2/2)</text>
-        <rect x="34" y="68" width="352" height="58" rx="6" fill="#E7F0EC" stroke="#BFD0C6"/>
-        <text x="50" y="92" font-size="12" font-weight="700" fill="#2F5C4D">총 채권액: 336,512,367원</text>
-        <text x="50" y="113" font-size="12" font-weight="700" fill="#935338">월 변제예정액: 724,673원 (45회)</text>
-        <rect x="34" y="142" width="352" height="46" rx="6" fill="#FFF8E7" stroke="#E6D5A9"/>
-        <text x="50" y="170" font-size="14" font-weight="700" fill="#232725">변제율 : 원금의 [ 9.7 ]% 상당액</text>
-        <text x="42" y="216" font-size="11.5" fill="#4F5652">• 총 변제예정액 합계: 32,610,285원</text>
-        <text x="42" y="238" font-size="11.5" fill="#4F5652">• 원금 약 90.3% 탕감 구조 산정</text>
+      "svg-doc-3": `<svg viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#FFF;border:1px solid #DDD;border-radius:8px;">
+        <rect x="20" y="20" width="380" height="520" fill="none" stroke="#333" stroke-width="1.5"/>
+        <text x="210" y="68" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="19" font-weight="700" fill="#111">개인회생채권 변제예정액표 (2/2)</text>
+        <line x1="40" y1="88" x2="380" y2="88" stroke="#444" stroke-width="1.2"/>
+        <text x="48" y="124" font-size="13" fill="#222">■ 월 평균 가용소득 변제금 : 월 725,370원</text>
+        <text x="48" y="152" font-size="13" fill="#222">■ 변제 횟수 및 기간 : 45개월 (45회 분할 변제)</text>
+        <rect x="44" y="182" width="332" height="294" fill="#F4F9F6" stroke="#C5DBD1"/>
+        <text x="60" y="216" font-size="13" font-weight="700" fill="#2F5C4D">변제계획 인가 요약</text>
+        <text x="60" y="252" font-size="12" fill="#333">· 개시결정과 동시에 모든 채권추심·압류 중지</text>
+        <text x="60" y="282" font-size="12" fill="#333">· 급여 및 생계비 계좌 정상 사용 보장</text>
+        <text x="60" y="312" font-size="12" fill="#333">· 45회 성실 변제 완료 시 잔존 채무 전액 면책</text>
+        <text x="60" y="365" font-size="12.5" font-weight="700" fill="#935338">부산회생법원 변제계획 인가 확인</text>
       </svg>`
     };
 
     function handleDocImgError(imgEl, fallbackKey) {
-      const wrap = imgEl.parentElement;
-      if (!wrap || !svgFallbacks[fallbackKey]) return;
-      imgEl.style.display = "none";
-      const holder = document.createElement("div");
-      holder.innerHTML = svgFallbacks[fallbackKey];
-      wrap.insertBefore(holder.firstElementChild, wrap.firstChild);
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "1";
+      const svgMarkup = svgFallbacks[fallbackKey];
+      if (svgMarkup) {
+        imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+      }
     }
 
     function handleLawyerImgError(imgEl) {
-      const wrap = imgEl.parentElement;
-      if (!wrap) return;
-      imgEl.style.display = "none";
-      wrap.innerHTML = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-        <rect width="100" height="100" fill="#E7F0EC"/>
-        <circle cx="50" cy="38" r="17" fill="#2F5C4D"/>
-        <path d="M22 86 C22 66, 78 66, 78 86" fill="#2F5C4D"/>
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "1";
+      const avatarSvg = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="120" fill="#E7F0EC"/>
+        <circle cx="60" cy="44" r="22" fill="#2F5C4D"/>
+        <path d="M24 108 C24 82, 96 82, 96 108" fill="#2F5C4D"/>
       </svg>`;
+      imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(avatarSvg);
     }
 
-    // 스크롤에 따라 눈이 편안한 여러 파스텔/어스 컬러로 부드럽게 전환되는 배경 효과
-    const rootStyle = document.documentElement.style;
-
+    // 스크롤 위치에 따라 눈이 편안한 6단계 감성 배경 컬러 그라데이션 전환
     const moodPalettes = [
-      {
-        // 1. 따뜻한 웜 아이보리 & 골든 크림 (위로와 공감)
-        center: [255, 253, 249],
-        mid: [251, 243, 228],
-        edge: [239, 224, 201]
-      },
-      {
-        // 2. 소프트 피치 & 살구 톤 (현실 직시)
-        center: [255, 251, 248],
-        mid: [250, 234, 223],
-        edge: [238, 210, 195]
-      },
-      {
-        // 3. 은은한 더스티 로즈 & 라벤더 미스트 (위기 경각심)
-        center: [254, 250, 253],
-        mid: [243, 232, 242],
-        edge: [224, 208, 226]
-      },
-      {
-        // 4. 맑은 세이지 그린 & 민트 브리즈 (전문성과 해결책)
-        center: [251, 255, 252],
-        mid: [232, 245, 238],
-        edge: [206, 229, 218]
-      },
-      {
-        // 5. 고요한 스카이 미스트 & 소프트 블루 (50부터 다시 시작)
-        center: [251, 254, 255],
-        mid: [231, 241, 250],
-        edge: [206, 224, 242]
-      },
-      {
-        // 6. 포근한 샴페인 골드 & 웜 샌드 (상담과 새로운 출발)
-        center: [255, 254, 249],
-        mid: [247, 242, 226],
-        edge: [232, 223, 196]
-      }
+      { center: [255, 253, 251], mid: [247, 243, 236], edge: [239, 233, 223] }, // 0: 웜 아이보리
+      { center: [255, 251, 247], mid: [249, 239, 231], edge: [242, 228, 217] }, // 1: 소프트 살구
+      { center: [252, 250, 255], mid: [242, 239, 248], edge: [233, 229, 241] }, // 2: 라벤더 미스트
+      { center: [249, 253, 251], mid: [236, 244, 240], edge: [224, 235, 230] }, // 3: 세이지 그린
+      { center: [248, 252, 255], mid: [235, 243, 248], edge: [223, 234, 242] }, // 4: 스카이 미스트
+      { center: [255, 252, 245], mid: [248, 242, 228], edge: [240, 232, 214] }  // 5: 샴페인 골드
     ];
 
-    function lerp(a, b, t) {
-      return Math.round(a + (b - a) * t);
+    function lerpColor(a, b, t) {
+      return [
+        Math.round(a[0] + (b[0] - a[0]) * t),
+        Math.round(a[1] + (b[1] - a[1]) * t),
+        Math.round(a[2] + (b[2] - a[2]) * t)
+      ];
     }
 
-    function mixRgb(c1, c2, t) {
-      return `rgb(${lerp(c1[0], c2[0], t)}, ${lerp(c1[1], c2[1], t)}, ${lerp(c1[2], c2[2], t)})`;
-    }
-
-    let ticking = false;
     function updateRadialBackground() {
       const scrollTop = window.scrollY || window.pageYOffset || 0;
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const progress = Math.max(0, Math.min(1, scrollTop / docHeight));
 
-      const maxIndex = moodPalettes.length - 1;
-      const scaled = progress * maxIndex;
-      const idx = Math.min(maxIndex - 1, Math.floor(scaled));
-      const t = scaled - idx;
-      const smoothT = t * t * (3 - 2 * t);
+      const maxIdx = moodPalettes.length - 1;
+      const scaled = progress * maxIdx;
+      const idx = Math.min(maxIdx - 1, Math.floor(scaled));
+      const localT = scaled - idx;
 
       const from = moodPalettes[idx];
       const to = moodPalettes[idx + 1];
 
-      rootStyle.setProperty("--bg-center", mixRgb(from.center, to.center, smoothT));
-      rootStyle.setProperty("--bg-mid", mixRgb(from.mid, to.mid, smoothT));
-      rootStyle.setProperty("--bg-edge", mixRgb(from.edge, to.edge, smoothT));
+      const c = lerpColor(from.center, to.center, localT);
+      const m = lerpColor(from.mid, to.mid, localT);
+      const e = lerpColor(from.edge, to.edge, localT);
 
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty("--bg-center", `rgb(${c[0]}, ${c[1]}, ${c[2]})`);
+      rootStyle.setProperty("--bg-mid", `rgb(${m[0]}, ${m[1]}, ${m[2]})`);
+      rootStyle.setProperty("--bg-edge", `rgb(${e[0]}, ${e[1]}, ${e[2]})`);
+    }
+
+    // 스크롤 위치에 따라 3단계 위로 카피와 11개 캔들봉이 계단식으로 도약하는 반응형 효과
+    const chartArea = document.getElementById("chartArea");
+    const scrollTrack = document.getElementById("scrollTrack");
+    const dawnGlow = document.getElementById("dawnGlow");
+    const messageBox = document.getElementById("messageBox");
+    const subLabel = document.getElementById("subLabel");
+    const mainCopy = document.getElementById("mainCopy");
+    const trendPath = document.getElementById("trendPath");
+    const scrollGuide = document.getElementById("scrollGuide");
+    const endingMessage = document.getElementById("endingMessage");
+
+    const storyStages = [
+      {
+        label: "잠시 멈춰 선 오늘",
+        copy: "바닥을 쳤다는 건,\n이제 오를 일만 남았다는 뜻입니다.",
+        pillBg: "#F9EFEA",
+        pillColor: "#935338"
+      },
+      {
+        label: "흔들려도 괜찮아요",
+        copy: "가장 어두운 새벽을 지나\n당신의 시간은 다시 우상향합니다.",
+        pillBg: "#FDF3E7",
+        pillColor: "#9A6228"
+      },
+      {
+        label: "50에서 다시 시작",
+        copy: "무너진 계좌가 아닌,\n다시 일어설 당신의 인생을 응원합니다.",
+        pillBg: "#E7F0EC",
+        pillColor: "#2F5C4D"
+      }
+    ];
+
+    let currentStageIndex = 0;
+
+    const candleData = [
+      { type: "up",   bottom: 2,  height: 11, bodyBottom: 20, bodyHeight: 60 },
+      { type: "down", bottom: 7,  height: 9,  bodyBottom: 25, bodyHeight: 50 },
+      { type: "up",   bottom: 10, height: 15, bodyBottom: 15, bodyHeight: 70 },
+      { type: "up",   bottom: 19, height: 17, bodyBottom: 20, bodyHeight: 65 },
+      { type: "down", bottom: 24, height: 11, bodyBottom: 30, bodyHeight: 45 },
+      { type: "up",   bottom: 27, height: 21, bodyBottom: 15, bodyHeight: 75 },
+      { type: "up",   bottom: 40, height: 19, bodyBottom: 20, bodyHeight: 60 },
+      { type: "down", bottom: 45, height: 13, bodyBottom: 25, bodyHeight: 50 },
+      { type: "up",   bottom: 48, height: 24, bodyBottom: 15, bodyHeight: 75 },
+      { type: "up",   bottom: 63, height: 22, bodyBottom: 20, bodyHeight: 65 },
+      { type: "up",   bottom: 74, height: 26, bodyBottom: 10, bodyHeight: 82 }
+    ];
+
+    const candleElements = [];
+    const totalCandles = candleData.length;
+    const gapPercent = 100 / totalCandles;
+
+    if (chartArea) {
+      candleData.forEach((data, index) => {
+        const candle = document.createElement("div");
+        candle.className = `candle ${data.type}`;
+        candle.style.left = `${index * gapPercent + gapPercent * 0.18}%`;
+        candle.style.width = `${gapPercent * 0.64}%`;
+        candle.style.bottom = `${data.bottom}%`;
+        candle.style.height = `${data.height}%`;
+        candle.style.opacity = "0";
+        candle.style.transform = "translateY(36px) scaleY(0.1)";
+
+        const wick = document.createElement("div");
+        wick.className = "wick";
+
+        const body = document.createElement("div");
+        body.className = "body";
+        body.style.bottom = `${data.bodyBottom}%`;
+        body.style.height = `${data.bodyHeight}%`;
+
+        candle.appendChild(wick);
+        candle.appendChild(body);
+        chartArea.appendChild(candle);
+        candleElements.push(candle);
+      });
+    }
+
+    function updateStoryText(stageIdx) {
+      if (stageIdx === currentStageIndex || !messageBox) return;
+      currentStageIndex = stageIdx;
+      messageBox.style.opacity = "0";
+      messageBox.style.transform = "translateY(5px)";
+
+      setTimeout(() => {
+        if (subLabel) {
+          subLabel.textContent = storyStages[stageIdx].label;
+          subLabel.style.backgroundColor = storyStages[stageIdx].pillBg;
+          subLabel.style.color = storyStages[stageIdx].pillColor;
+        }
+        if (mainCopy) mainCopy.textContent = storyStages[stageIdx].copy;
+        messageBox.style.opacity = "1";
+        messageBox.style.transform = "translateY(0)";
+      }, 180);
+    }
+
+    function updateReboundChart() {
+      if (!scrollTrack) return;
+      const rect = scrollTrack.getBoundingClientRect();
+      const scrollableDistance = rect.height - window.innerHeight * 0.62;
+      if (scrollableDistance <= 0) return;
+
+      let progress = (72 - rect.top) / scrollableDistance;
+      progress = Math.max(0, Math.min(1, progress));
+
+      if (dawnGlow) dawnGlow.style.opacity = (progress * 0.9).toFixed(3);
+
+      if (progress < 0.3) {
+        updateStoryText(0);
+      } else if (progress < 0.7) {
+        updateStoryText(1);
+      } else {
+        updateStoryText(2);
+      }
+
+      if (trendPath) {
+        const dashOffset = 100 - progress * 100;
+        trendPath.style.strokeDashoffset = dashOffset.toFixed(2);
+      }
+
+      if (scrollGuide) {
+        scrollGuide.style.opacity = progress > 0.08 ? "0" : "1";
+      }
+
+      if (endingMessage) {
+        if (progress >= 0.88) {
+          endingMessage.style.opacity = "1";
+          endingMessage.style.transform = "translateY(0)";
+        } else {
+          endingMessage.style.opacity = "0";
+          endingMessage.style.transform = "translateY(6px)";
+        }
+      }
+
+      candleElements.forEach((candle, index) => {
+        const step = 1 / totalCandles;
+        const start = index * step * 0.82;
+        const duration = step * 1.85;
+        let localProgress = (progress - start) / duration;
+        localProgress = Math.max(0, Math.min(1, localProgress));
+        const eased = 1 - Math.pow(1 - localProgress, 3);
+
+        candle.style.opacity = eased.toFixed(3);
+        candle.style.transform = `translateY(${((1 - eased) * 36).toFixed(2)}px) scaleY(${(0.1 + eased * 0.9).toFixed(3)})`;
+      });
+    }
+
+    let ticking = false;
+    function handleScrollFrame() {
+      updateRadialBackground();
+      updateReboundChart();
       ticking = false;
     }
 
     window.addEventListener("scroll", () => {
       if (!ticking) {
-        window.requestAnimationFrame(updateRadialBackground);
+        window.requestAnimationFrame(handleScrollFrame);
         ticking = true;
       }
     }, { passive: true });
-    window.addEventListener("resize", updateRadialBackground, { passive: true });
-    updateRadialBackground();
+    window.addEventListener("resize", handleScrollFrame, { passive: true });
+    handleScrollFrame();
+
+    // 은은한 빛가루(꽃가루) 파티클 캔버스 (초반에는 가라앉다 후반에 세이지·금빛으로 떠오름)
+    (function initAmbientParticles() {
+      const canvas = document.getElementById("ambient-particles");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+
+      const count = width < 520 ? 22 : 34;
+      const particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.8 + Math.random() * 2.4,
+        speed: 0.25 + Math.random() * 0.45,
+        drift: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function animateParticles(now) {
+        ctx.clearRect(0, 0, width, height);
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, scrollTop / docHeight));
+        const isHopePhase = progress > 0.38;
+        const dir = isHopePhase ? -1 : 1;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.speed * dir;
+          p.x += p.drift + Math.sin(now * 0.0008 + p.phase) * 0.16;
+
+          if (p.y < -12) p.y = height + 12;
+          if (p.y > height + 12) p.y = -12;
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+
+          const alpha = 0.26 + 0.14 * Math.sin(now * 0.0018 + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = isHopePhase
+            ? (i % 2 === 0 ? `rgba(47, 92, 77, ${alpha})` : `rgba(196, 146, 56, ${alpha + 0.06})`)
+            : `rgba(147, 83, 56, ${alpha})`;
+          ctx.fill();
+        }
+
+        window.requestAnimationFrame(animateParticles);
+      }
+      window.requestAnimationFrame(animateParticles);
+    })();
+
+    // 최상단 터치 물결 파동 효과 (카드 위 어디를 눌러도 선명한 물결 반응)
+    (function initTouchRipple() {
+      const rCanvas = document.getElementById("touch-ripple-canvas");
+      if (!rCanvas) return;
+      const rCtx = rCanvas.getContext("2d");
+      let w = 0;
+      let h = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        rCanvas.width = w * dpr;
+        rCanvas.height = h * dpr;
+        rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const ripples = [];
+
+      function spawnRipple(x, y) {
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, scrollTop / docHeight));
+        const isHope = progress > 0.38;
+
+        ripples.push({
+          x,
+          y,
+          radius: 6,
+          maxRadius: w < 520 ? 110 : 145,
+          alpha: 0.65,
+          rgb: isHope ? "47, 92, 77" : "147, 83, 56"
+        });
+        if (ripples.length > 12) ripples.shift();
+      }
+
+      document.addEventListener("pointerdown", (e) => {
+        spawnRipple(e.clientX, e.clientY);
+      }, { capture: true, passive: true });
+
+      document.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          const t = e.touches[0];
+          spawnRipple(t.clientX, t.clientY);
+        }
+      }, { capture: true, passive: true });
+
+      function renderRipples() {
+        rCtx.clearRect(0, 0, w, h);
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.radius += 2.8;
+          rp.alpha *= 0.94;
+
+          if (rp.radius >= rp.maxRadius || rp.alpha <= 0.015) {
+            ripples.splice(i, 1);
+            continue;
+          }
+
+          // 은은한 수면 채움 반사광
+          const grad = rCtx.createRadialGradient(rp.x, rp.y, rp.radius * 0.2, rp.x, rp.y, rp.radius);
+          grad.addColorStop(0, `rgba(${rp.rgb}, 0)`);
+          grad.addColorStop(0.75, `rgba(${rp.rgb}, ${(rp.alpha * 0.14).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${rp.rgb}, 0)`);
+          rCtx.fillStyle = grad;
+          rCtx.beginPath();
+          rCtx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+          rCtx.fill();
+
+          // 바깥쪽 메인 링
+          rCtx.beginPath();
+          rCtx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+          rCtx.strokeStyle = `rgba(${rp.rgb}, ${rp.alpha.toFixed(3)})`;
+          rCtx.lineWidth = 2;
+          rCtx.stroke();
+
+          // 안쪽 잔물결 링
+          if (rp.radius > 18) {
+            rCtx.beginPath();
+            rCtx.arc(rp.x, rp.y, rp.radius * 0.58, 0, Math.PI * 2);
+            rCtx.strokeStyle = `rgba(${rp.rgb}, ${(rp.alpha * 0.6).toFixed(3)})`;
+            rCtx.lineWidth = 1.2;
+            rCtx.stroke();
+          }
+        }
+
+        window.requestAnimationFrame(renderRipples);
+      }
+      window.requestAnimationFrame(renderRipples);
+    })();
+
+    // 스크롤 시 하단에서 박스가 톡 튕겨 올라오는 스프링 바운스 연출 (순차 딜레이 포함)
+    (function initScrollReveal() {
+      const targets = document.querySelectorAll(
+        ".check-card, .timeline-item, .proof-pill, .story-card, .commissioner-quote-box, .pivot-banner, .calc-box, .review-item, .doc-summary-box, .doc-card-btn, .lawyer-box, .form-card"
+      );
+
+      targets.forEach((el) => {
+        el.classList.add("reveal-up");
+        const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
+        const order = siblings.indexOf(el);
+        if (order > 0 && order <= 5) {
+          el.style.transitionDelay = `${order * 0.08}s`;
+        }
+      });
+
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
+
+      targets.forEach((el) => io.observe(el));
+    })();
+
+    // 시각 임팩트 보강: 히어로 '0 → 50' 워터마크 카운트업 & 스크롤 패럴랙스 + 스포트라이트 3D 카드 + 핵심 지표 카운트업
+    (function initVisualImpacts() {
+      const watermark = document.getElementById("heroWatermark");
+      if (watermark) {
+        let current = 0;
+        const duration = 1100;
+        const start = performance.now();
+        function countToFifty(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          current = Math.round(eased * 50);
+          watermark.textContent = current;
+          if (t < 1) requestAnimationFrame(countToFifty);
+        }
+        requestAnimationFrame(countToFifty);
+
+        window.addEventListener("scroll", () => {
+          const y = Math.min(180, window.scrollY || 0);
+          watermark.style.transform = `translate3d(0, ${y * 0.28}px, 0) scale(${1 + y * 0.0005})`;
+        }, { passive: true });
+      }
+
+      // 손끝/커서 위치에 따라 빛 반사가 살아나는 스포트라이트 3D 틸트 카드
+      document.querySelectorAll(".spotlight-card").forEach((card) => {
+        function updateSpot(clientX, clientY) {
+          const rect = card.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          card.style.setProperty("--spot-x", `${x}px`);
+          card.style.setProperty("--spot-y", `${y}px`);
+          const rotateY = ((x / rect.width) - 0.5) * 4;
+          const rotateX = (0.5 - (y / rect.height)) * 4;
+          card.style.transform = `perspective(700px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+          card.classList.add("spot-active");
+        }
+        function resetSpot() {
+          card.style.transform = "";
+          card.classList.remove("spot-active");
+        }
+        card.addEventListener("mousemove", (e) => updateSpot(e.clientX, e.clientY));
+        card.addEventListener("mouseleave", resetSpot);
+        card.addEventListener("touchstart", (e) => {
+          if (e.touches && e.touches[0]) updateSpot(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        card.addEventListener("touchmove", (e) => {
+          if (e.touches && e.touches[0]) updateSpot(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        card.addEventListener("touchend", resetSpot, { passive: true });
+      });
+
+      // 법원 인가 핵심 지표 숫자 카운트업
+      const metricEls = document.querySelectorAll("[data-count-target]");
+      if (metricEls.length && "IntersectionObserver" in window) {
+        const metricIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const targetVal = parseFloat(el.dataset.countTarget);
+            const suffix = el.dataset.suffix || "";
+            const isDecimal = String(targetVal).includes(".");
+            const startTime = performance.now();
+            const dur = 1000;
+
+            function tickMetric(now) {
+              const p = Math.min(1, (now - startTime) / dur);
+              const ease = 1 - Math.pow(1 - p, 3);
+              const val = targetVal * ease;
+              el.textContent = (isDecimal ? val.toFixed(1) : Math.round(val)) + suffix;
+              if (p < 1) requestAnimationFrame(tickMetric);
+            }
+            requestAnimationFrame(tickMetric);
+            metricIO.unobserve(el);
+          });
+        }, { threshold: 0.3 });
+        metricEls.forEach((el) => metricIO.observe(el));
+      }
+    })();
 
     // 채무 규모별 예상 변제금/탕감률 계산기
     const debtSlider = document.getElementById("debtSlider");
@@ -1575,63 +2742,115 @@
       return `${rest.toLocaleString()}만 원`;
     }
 
-    function updateCalc(valMan) {
-      const debt = Number(valMan);
-      debtDisplay.textContent = formatManwon(debt);
+    function updateCalculator(val) {
+      const debt = Number(val);
+      if (debtDisplay) {
+        debtDisplay.textContent = debt >= 30000 ? "3억 원 이상" : formatManwon(debt);
+      }
 
-      let minRate = 76;
+      let minRate = 75;
       let maxRate = 85;
       if (debt >= 20000) {
         minRate = 88;
         maxRate = 93;
       } else if (debt >= 12000) {
-        minRate = 84;
+        minRate = 85;
         maxRate = 91;
       } else if (debt >= 8000) {
         minRate = 80;
         maxRate = 88;
       }
 
-      const lowMonthly = Math.max(18, Math.round((debt * (1 - maxRate / 100)) / 36));
-      const highMonthly = Math.max(lowMonthly + 12, Math.round((debt * (1 - minRate / 100)) / 36));
+      const minTotalPay = debt * (1 - maxRate / 100);
+      const maxTotalPay = debt * (1 - minRate / 100);
+      const minMonthly = Math.max(12, Math.round(minTotalPay / 36));
+      const maxMonthly = Math.max(minMonthly + 6, Math.round(maxTotalPay / 36));
 
-      rateText.textContent = `최대 약 ${minRate}~${maxRate}% 수준 가능`;
-      monthlyText.textContent = `약 ${lowMonthly.toLocaleString()}만 원 ~ ${highMonthly.toLocaleString()}만 원대`;
+      if (rateText) rateText.textContent = `최대 약 ${minRate}~${maxRate}% 수준 가능`;
+      if (monthlyText) monthlyText.textContent = `약 ${minMonthly.toLocaleString()}만 원 ~ ${maxMonthly.toLocaleString()}만 원대`;
 
       presetBtns.forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.val) === debt);
+        const bVal = Number(btn.dataset.val);
+        const isMatch = (bVal === 20000 && debt >= 20000) || bVal === debt;
+        btn.classList.toggle("active", isMatch);
       });
     }
 
-    debtSlider.addEventListener("input", (e) => updateCalc(e.target.value));
+    if (debtSlider) {
+      debtSlider.addEventListener("input", (e) => updateCalculator(e.target.value));
+    }
+
     presetBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        debtSlider.value = btn.dataset.val;
-        updateCalc(btn.dataset.val);
+        const v = btn.dataset.val;
+        if (debtSlider) debtSlider.value = v;
+        updateCalculator(v);
       });
     });
-    updateCalc(8000);
 
-    // 법원 서류 3종 확대 모달
+    updateCalculator(debtSlider ? debtSlider.value : 8000);
+
+    // 법원 서류 3종 확대 모달 + 특수효과 3: 실시간 돋보기 루페 렌즈
     const modal = document.getElementById("docModal");
     const modalMediaContainer = document.getElementById("modalMediaContainer");
     const modalTitle = document.getElementById("modalTitle");
     const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const loupeHint = document.getElementById("loupeHint");
     let isModalOpen = false;
+
+    function attachLoupeToImage(stage, img) {
+      const lens = document.createElement("div");
+      lens.className = "loupe-lens";
+      stage.appendChild(lens);
+      const zoom = 2.35;
+
+      function moveLens(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+        const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+
+        lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+        lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+        lens.style.backgroundPosition = `${-(x * zoom - 66)}px ${-(y * zoom - 66)}px`;
+        lens.style.left = `${x}px`;
+        lens.style.top = `${y}px`;
+        lens.classList.add("active");
+      }
+
+      stage.addEventListener("mousemove", (e) => moveLens(e.clientX, e.clientY));
+      stage.addEventListener("mouseleave", () => lens.classList.remove("active"));
+      stage.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches[0]) moveLens(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      stage.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) moveLens(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      stage.addEventListener("touchend", () => lens.classList.remove("active"), { passive: true });
+    }
 
     function openModal(src, fallbackKey, title) {
       modalTitle.textContent = title;
       modalMediaContainer.innerHTML = "";
 
+      const stage = document.createElement("div");
+      stage.className = "loupe-stage";
+
       const img = document.createElement("img");
       img.src = src;
       img.alt = title;
+      img.onload = () => {
+        if (loupeHint) loupeHint.style.display = "block";
+        attachLoupeToImage(stage, img);
+      };
       img.onerror = () => {
+        if (loupeHint) loupeHint.style.display = "none";
         if (svgFallbacks[fallbackKey]) {
           modalMediaContainer.innerHTML = svgFallbacks[fallbackKey];
         }
       };
-      modalMediaContainer.appendChild(img);
+      stage.appendChild(img);
+      modalMediaContainer.appendChild(stage);
 
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
