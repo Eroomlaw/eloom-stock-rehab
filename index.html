@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Meta Pixel (메타 광고 관리자에서 발급받은 숫자 ID를 META_PIXEL_ID 자리에 입력하세요) -->
+  <!-- Meta Pixel (이룸법률사무소 실제 운영 픽셀 ID 적용) -->
   <script>
-    const META_PIXEL_ID = "META_PIXEL_ID";
+    const META_PIXEL_ID = "1881460773209539";
 
     !(function (f, b, e, v, n, t, s) {
       if (f.fbq) return;
@@ -29,17 +29,16 @@
       s.parentNode.insertBefore(t, s);
     })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
 
-    if (META_PIXEL_ID && META_PIXEL_ID !== "META_PIXEL_ID") {
-      fbq("init", META_PIXEL_ID);
-      fbq("track", "PageView");
-    }
+    fbq("init", META_PIXEL_ID);
+    fbq("track", "PageView");
 
     function trackMetaEvent(eventName, params) {
-      if (typeof window.fbq === "function" && META_PIXEL_ID && META_PIXEL_ID !== "META_PIXEL_ID") {
+      if (typeof window.fbq === "function") {
         window.fbq("track", eventName, params || {});
       }
     }
   </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1881460773209539&ev=PageView&noscript=1" /></noscript>
 
   <style>
     :root {
@@ -345,38 +344,32 @@
       z-index: 1;
     }
 
-    /* 스크롤 고정(Sticky) 3단계 위로 & 11개 캔들스틱 도약 차트 트랙 */
+    /* 스크롤 연동 Sticky 3단계 위로 & 11개 캔들스틱 도약 차트 */
     .rebound-scroll-track {
       position: relative;
-      height: 145vh;
-      margin: 10px 0 14px;
-      overflow: visible;
+      height: 148vh;
+      margin: 14px 0 18px;
     }
 
     .rebound-sticky-stage {
-      position: -webkit-sticky;
       position: sticky;
-      top: 68px;
-      height: calc(100vh - 146px);
-      height: calc(100dvh - 146px);
-      min-height: 360px;
-      max-height: 490px;
+      top: 66px;
+      height: 368px;
       border-radius: var(--radius-lg);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 250, 247, 0.99) 100%);
       border: 1.5px solid #C5DBD1;
-      box-shadow: 0 16px 36px rgba(35, 39, 37, 0.08);
-      padding: 20px 18px 16px;
+      box-shadow: 0 14px 32px rgba(35, 39, 37, 0.07);
+      padding: 18px 16px 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      z-index: 12;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
     .rebound-sticky-stage.is-pinned {
       border-color: var(--accent-sage);
-      box-shadow: 0 20px 44px rgba(47, 92, 77, 0.14);
+      box-shadow: 0 18px 40px rgba(47, 92, 77, 0.13);
     }
 
     .rebound-dawn-glow {
@@ -535,6 +528,42 @@
       opacity: 0;
       transform: translateY(6px);
       transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    /* 본문 중간 전환 유도 CTA 바 */
+    .mid-cta-wrap {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .btn-mid-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      background: var(--accent-sage);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(47, 92, 77, 0.16);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-mid-cta:hover {
+      background: var(--accent-sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .mid-cta-note {
+      display: block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
     }
 
     /* 3D 틸트 + 손끝/커서 따라다니는 스포트라이트 글로우 카드 효과 */
@@ -1492,6 +1521,36 @@
       background: #FFFFFF;
     }
 
+    /* 유효 DB 필터링용 1줄 선택 칩 */
+    .filter-chip-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+
+    .filter-chip-btn {
+      padding: 10px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-line);
+      background: #FAF8F5;
+      color: var(--ink-sub);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .filter-chip-btn.active {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(47, 92, 77, 0.18);
+    }
+
     .kakao-panel {
       background: var(--accent-warm-soft);
       border: 1px solid rgba(147, 83, 56, 0.22);
@@ -1786,7 +1845,7 @@
           </div>
 
           <div class="rebound-footer">
-            <p class="rebound-guide" id="scrollGuide">화면이 고정된 채 차트가 끝까지 올라갑니다 ↓</p>
+            <p class="rebound-guide" id="scrollGuide">천천히 아래로 스크롤해 보세요 ↓</p>
             <p class="rebound-ending" id="endingMessage">도약 차트 완성 · 앞으로 의뢰인의 삶이 다시 솟아오릅니다</p>
           </div>
         </div>
@@ -1844,6 +1903,11 @@
           <div class="check-text">계좌에 남은 돈이라도 앞으로를 위해 반드시 지켜야 할 때</div>
         </div>
       </div>
+
+      <div class="mid-cta-wrap">
+        <a href="#consult-form" class="btn-mid-cta">내 원금 보전 가능 여부 확인 →</a>
+        <span class="mid-cta-note">30초 비공개 진단 · 통화 없이 카톡 안내 가능</span>
+      </div>
     </section>
 
     <!-- 3. 골든타임 경고 5단계 -->
@@ -1852,38 +1916,38 @@
         <span class="eyebrow warm">금융 골든타임 경고</span>
         <h2 class="heading-lg">지금 멈추지 않으면, 일상은 순서대로 무너집니다</h2>
         <p class="lead-text" style="margin-bottom: 16px;">
-          결단을 미루는 사이 아래 상황은 누구에게나 순서대로 닥칩니다.
+          결단을 미루는 사이 아래 위기는 순서대로 찾아옵니다.
         </p>
 
         <ol class="timeline-list">
           <li class="timeline-item">
             <span class="timeline-step">1</span>
             <div class="timeline-body">
-              당장 카드값이 버거워 <strong>최소결제 같은 비싼 이자에 어쩔 수 없이 손을 댑니다.</strong>
+              당장 카드값이 버거워 <strong>최소결제 같은 고금리 이자에 손을 댑니다.</strong>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-step">2</span>
             <div class="timeline-body">
-              매달 돌아오는 카드값과 공과금을 막으려 <strong>카드 돌려막기나 3·4금융권 대출에 손을 대기 시작합니다.</strong>
+              생활비와 카드값을 막으려 <strong>돌려막기와 3·4금융권 대출까지 시작합니다.</strong>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-step">3</span>
             <div class="timeline-body">
-              빚은 눈덩이처럼 불어나고, <strong>내 월급으로 도저히 감당 못 할 시점이 반드시 찾아옵니다.</strong>
+              빚은 불어나고, <strong>월급으로 도저히 감당 못 할 시점이 반드시 옵니다.</strong>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-step">4</span>
             <div class="timeline-body">
-              어느 한 곳이라도 연체가 터지는 순간, <strong>통장과 카드 등 모든 금융거래가 한 번에 중지됩니다.</strong>
+              한 곳이라도 연체되는 순간, <strong>통장과 카드 등 모든 금융거래가 중지됩니다.</strong>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-step">5</span>
             <div class="timeline-body">
-              남아 있던 주식·은행 계좌의 돈마저 압류와 상환으로 빠져나가, <strong>정작 내 손에는 단 한 푼도 남지 않게 됩니다.</strong>
+              남아 있던 주식·예금마저 압류로 빠져나가, <strong>내 손에는 단 한 푼도 남지 않습니다.</strong>
             </div>
           </li>
         </ol>
@@ -1895,7 +1959,7 @@
       <span class="eyebrow">왜 이룸 법률사무소인가</span>
       <h2 class="heading-lg">주식 회생은 전문가에게 맡기지 않으면 ‘불인가’로 무너집니다</h2>
       <p class="lead-text">
-        부산회생법원 정문 앞, 결과로 증명해 온 지역 밀착 전문팀이 직접 챙깁니다.
+        부산회생법원 정문 앞, 지역 밀착 전문팀이 처음부터 끝까지 직접 챙깁니다.
       </p>
 
       <div class="proof-pills">
@@ -1916,7 +1980,7 @@
       <div class="story-card">
         <div class="story-highlight-box">
           <strong>주식·투자 회생은 일반 개인회생과 심사 기준이 다릅니다.</strong><br />
-          투자 손실 경위와 최근 대출 사용처, 남은 주식·예금의 청산가치 반영 기준을 정확히 소명하지 못하면 <strong>보정 폭증 및 불인가 결정</strong>으로 이어지기 쉽습니다. 타지역 공장형 사무실의 과대광고만 믿었다가 불인가를 받고 법원 앞 저희 사무실로 찾아와 눈물 흘리시는 분들을 매일 마주합니다.
+          투자 손실 경위와 최근 대출 사용처, 남은 주식·예금의 청산가치를 정확히 소명하지 못하면 <strong>보정 폭증 및 불인가 결정</strong>으로 이어집니다. 타지역 공장형 대행의 과대광고만 믿었다가 불인가를 받고 법원 앞 저희 사무실로 찾아오시는 분들을 매일 만납니다.
         </div>
 
         <div class="knowhow-grid">
@@ -1926,7 +1990,7 @@
               <span>최근 대출·투자금 자금 흐름 정밀 소명</span>
             </div>
             <p class="knowhow-desc">
-              단순 손실 내역만 제출하지 않고, 계좌·증권 거래 내역을 시계열로 재구성해 <strong>고의적 재산 은닉이 아닌 불가피한 투자·생계 순환 과정임을 법원 양식에 맞춰 입증</strong>합니다.
+              계좌·증권 거래 내역을 시계열로 재구성해 <strong>재산 은닉이 아닌 불가피한 투자·생계 순환 과정임을 법원 양식에 맞춰 입증</strong>합니다.
             </p>
           </div>
 
@@ -1936,7 +2000,7 @@
               <span>청산가치 산정 방어로 변제금 상향 차단</span>
             </div>
             <p class="knowhow-desc">
-              보유 잔고·해지환급금·반환채권 평가 시 불필요하게 청산가치가 부풀려지지 않도록 <strong>관할 회생위원의 보정 성향에 맞춘 선제적 소명서</strong>를 접수 단계부터 함께 제출합니다.
+              보유 잔고와 환급금 평가 시 청산가치가 과도하게 잡히지 않도록 <strong>관할 회생위원 성향에 맞춘 선제 소명서</strong>를 함께 접수합니다.
             </p>
           </div>
         </div>
@@ -2012,6 +2076,11 @@
             <strong>이자 소모 차단 및 남은 자산 보전 유리</strong>
           </div>
         </div>
+      </div>
+
+      <div class="mid-cta-wrap">
+        <a href="#consult-form" class="btn-mid-cta">이 금액으로 1:1 정밀 진단받기 →</a>
+        <span class="mid-cta-note">법원 기준에 맞춘 실제 예상 변제금 무료 안내</span>
       </div>
     </section>
 
@@ -2188,6 +2257,22 @@
         <input type="hidden" id="fbclidField" name="fbclid" value="" />
         <input type="hidden" id="landingReferrer" name="referrer" value="" />
         <input type="hidden" id="selectedDebtVal" name="estimated_debt_manwon" value="8000" />
+        <input type="hidden" id="incomeTypeVal" name="incomeType" value="직장인" />
+        <input type="hidden" id="debtRangeVal" name="debtRange" value="3천만~1억" />
+
+        <label class="input-label">현재 소득 형태 <span style="font-size:12px;color:var(--ink-muted);font-weight:400;">(정확한 자격 진단용)</span></label>
+        <div class="filter-chip-row" data-target="incomeTypeVal">
+          <button type="button" class="filter-chip-btn active" data-val="직장인">직장인</button>
+          <button type="button" class="filter-chip-btn" data-val="자영업·프리랜서">자영업·프리랜서</button>
+          <button type="button" class="filter-chip-btn" data-val="구직·무직">구직·무직</button>
+        </div>
+
+        <label class="input-label">대략적인 총 채무 구간</label>
+        <div class="filter-chip-row" data-target="debtRangeVal">
+          <button type="button" class="filter-chip-btn" data-val="3천만 미만">3천만 미만</button>
+          <button type="button" class="filter-chip-btn active" data-val="3천만~1억">3천만~1억</button>
+          <button type="button" class="filter-chip-btn" data-val="1억 이상">1억 이상</button>
+        </div>
 
         <label for="clientName" class="input-label">성함</label>
         <input type="text" id="clientName" name="name" class="input-field" placeholder="성함을 입력해 주세요 (가명·이니셜 가능)" required />
@@ -2364,7 +2449,13 @@
     }
 
     function handleLawyerImgError(imgEl) {
-      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      if (!imgEl) return;
+      if (!imgEl.dataset.triedJpg) {
+        imgEl.dataset.triedJpg = "1";
+        imgEl.src = "변호사이미지.jpg";
+        return;
+      }
+      if (imgEl.dataset.fallbackApplied) return;
       imgEl.dataset.fallbackApplied = "1";
       const avatarSvg = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
         <rect width="120" height="120" fill="#E7F0EC"/>
@@ -2513,28 +2604,28 @@
       }, 170);
     }
 
-    function updateReboundChart() {
+    // 스크롤 위치에 따라 차트 카드가 고정(Sticky)된 동안 0 -> 100% 캔들이 차오르는 스크롤 연동 로직
+    function updateReboundOnScroll() {
       if (!scrollTrack || !stickyViewport) return;
-      const trackRect = scrollTrack.getBoundingClientRect();
-      const stickyHeight = stickyViewport.offsetHeight || 420;
-      const stickyTopOffset = 68;
+      const rect = scrollTrack.getBoundingClientRect();
+      const stickyTop = 66;
+      const scrollableDistance = rect.height - stickyViewport.offsetHeight;
 
-      const pinScrollableDistance = Math.max(1, trackRect.height - stickyHeight);
-      const scrolledInsidePin = stickyTopOffset - trackRect.top;
-      const rawProgress = Math.max(0, Math.min(1, scrolledInsidePin / pinScrollableDistance));
+      if (scrollableDistance <= 0) return;
 
-      const isPinnedNow = scrolledInsidePin > 0 && scrolledInsidePin < pinScrollableDistance;
-      stickyViewport.classList.toggle("is-pinned", isPinnedNow);
+      const scrolled = stickyTop - rect.top;
+      const progress = Math.max(0, Math.min(1, scrolled / scrollableDistance));
+      const isPinned = rect.top <= stickyTop + 4 && rect.bottom >= stickyTop + stickyViewport.offsetHeight - 4;
 
-      const progress = Math.min(1, rawProgress / 0.9);
+      stickyViewport.classList.toggle("is-pinned", isPinned || progress >= 0.98);
 
       if (reboundPercent) {
-        reboundPercent.textContent = progress >= 1 ? "도약 완성 ✓" : `도약 ${Math.round(progress * 100)}%`;
+        reboundPercent.textContent = progress >= 0.99 ? "도약 완성 ✓" : `도약 ${Math.round(progress * 100)}%`;
       }
 
       if (dawnGlow) dawnGlow.style.opacity = (progress * 0.92).toFixed(3);
 
-      if (progress < 0.32) {
+      if (progress < 0.34) {
         updateStoryText(0);
       } else if (progress < 0.72) {
         updateStoryText(1);
@@ -2548,7 +2639,7 @@
       }
 
       if (scrollGuide) {
-        scrollGuide.style.opacity = progress > 0.08 ? "0" : "1";
+        scrollGuide.style.opacity = progress > 0.12 ? "0" : "1";
       }
 
       if (endingMessage) {
@@ -2563,8 +2654,8 @@
 
       candleElements.forEach((candle, index) => {
         const step = 1 / totalCandles;
-        const start = index * step * 0.8;
-        const duration = step * 1.9;
+        const start = index * step * 0.78;
+        const duration = step * 1.95;
         let localProgress = (progress - start) / duration;
         localProgress = Math.max(0, Math.min(1, localProgress));
         const eased = 1 - Math.pow(1 - localProgress, 3);
@@ -2577,7 +2668,7 @@
     let ticking = false;
     function handleScrollFrame() {
       updateRadialBackground();
-      updateReboundChart();
+      updateReboundOnScroll();
       ticking = false;
     }
 
@@ -3038,6 +3129,19 @@
       if (e.key === "Escape" && isModalOpen) closeModalByAction();
     });
 
+    // 유효 DB 필터링 1줄 선택 칩 동작
+    document.querySelectorAll(".filter-chip-row").forEach((row) => {
+      const targetInput = document.getElementById(row.dataset.target);
+      const btns = row.querySelectorAll(".filter-chip-btn");
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (targetInput) targetInput.value = btn.dataset.val;
+        });
+      });
+    });
+
     // 연락처 자동 하이픈
     const phoneInput = document.getElementById("clientPhone");
     phoneInput.addEventListener("input", (e) => {
@@ -3089,6 +3193,16 @@
           leadForm.reset();
           kakaoPrefer.checked = true;
           if (privacyAgree) privacyAgree.checked = true;
+          document.querySelectorAll(".filter-chip-row").forEach((row) => {
+            const btns = row.querySelectorAll(".filter-chip-btn");
+            const defaultBtn = btns[row.dataset.target === "debtRangeVal" ? 1 : 0];
+            btns.forEach((b) => b.classList.remove("active"));
+            if (defaultBtn) {
+              defaultBtn.classList.add("active");
+              const hiddenEl = document.getElementById(row.dataset.target);
+              if (hiddenEl) hiddenEl.value = defaultBtn.dataset.val;
+            }
+          });
         } else {
           formStatus.style.color = "var(--accent-warm)";
           formStatus.textContent = "전송 중 잠시 문제가 생겼습니다. 다시 눌러주시거나 1533-0560으로 연락해 주세요.";
