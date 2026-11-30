@@ -7,6 +7,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel (메타 광고 관리자에서 발급받은 숫자 ID를 META_PIXEL_ID 자리에 입력하세요) -->
+  <script>
+    const META_PIXEL_ID = "META_PIXEL_ID";
+
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = !0;
+      n.version = "2.0";
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = !0;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+    if (META_PIXEL_ID && META_PIXEL_ID !== "META_PIXEL_ID") {
+      fbq("init", META_PIXEL_ID);
+      fbq("track", "PageView");
+    }
+
+    function trackMetaEvent(eventName, params) {
+      if (typeof window.fbq === "function" && META_PIXEL_ID && META_PIXEL_ID !== "META_PIXEL_ID") {
+        window.fbq("track", eventName, params || {});
+      }
+    }
+  </script>
+
   <style>
     :root {
       --bg-center: #FFFDFB;
@@ -28,224 +62,6 @@
       --shadow-card: 0 10px 26px rgba(35, 39, 37, 0.045);
     }
 
-    /* 스크롤 연동 3단계 위로 & 11개 캔들스틱 도약 차트 트랙 (페이지 웜 톤 조화) */
-    .rebound-scroll-track {
-      position: relative;
-      height: 250vh;
-      margin: 6px 0 18px;
-    }
-
-    .rebound-sticky-stage {
-      position: sticky;
-      top: 72px;
-      height: calc(100vh - 154px);
-      height: calc(100dvh - 154px);
-      min-height: 360px;
-      max-height: 490px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 248, 0.97) 100%);
-      border: 1px solid #C8DBD2;
-      box-shadow: 0 14px 34px rgba(35, 39, 37, 0.07);
-      padding: 20px 18px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      transition: border-color 0.3s ease, background 0.3s ease;
-    }
-
-    .rebound-dawn-glow {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 88%, rgba(47, 92, 77, 0.14) 0%, rgba(196, 146, 56, 0.12) 42%, transparent 76%);
-      opacity: 0;
-      will-change: opacity;
-    }
-
-    .rebound-msg-box {
-      position: relative;
-      z-index: 2;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .rebound-sub-pill {
-      display: inline-block;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--accent-warm-soft);
-      color: var(--accent-warm);
-      margin-bottom: 8px;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    .rebound-main-copy {
-      font-family: 'Noto Serif KR', serif;
-      font-size: clamp(18px, 4.8vw, 22px);
-      font-weight: 700;
-      line-height: 1.42;
-      color: var(--ink-main);
-      white-space: pre-line;
-      letter-spacing: -0.025em;
-    }
-
-    .rebound-chart-area {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      margin: 16px auto 12px;
-      border-bottom: 1.5px solid #D5E2DC;
-      background-image: linear-gradient(to top, rgba(47, 92, 77, 0.06) 1px, transparent 1px);
-      background-size: 100% 25%;
-      z-index: 2;
-    }
-
-    .rebound-trend-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .candle {
-      position: absolute;
-      bottom: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform-origin: bottom center;
-      will-change: transform, opacity;
-      z-index: 2;
-    }
-
-    .candle .wick {
-      width: 2px;
-      height: 100%;
-      position: absolute;
-      top: 0;
-      border-radius: 1px;
-    }
-
-    .candle .body {
-      width: 100%;
-      position: absolute;
-      border-radius: 4px;
-    }
-
-    /* 양봉: 따뜻한 코랄 테라코타 -> 앰버 골드 */
-    .candle.up .wick {
-      background: linear-gradient(to top, #C95B42, #E09145);
-      opacity: 0.88;
-    }
-
-    .candle.up .body {
-      background: linear-gradient(180deg, #E38B4F 0%, #C9533D 100%);
-      box-shadow: 0 4px 12px rgba(201, 83, 61, 0.24);
-    }
-
-    /* 음봉: 차분한 슬레이트 블루 */
-    .candle.down .wick {
-      background-color: #5B7898;
-      opacity: 0.72;
-    }
-
-    .candle.down .body {
-      background: linear-gradient(180deg, #7492B5 0%, #526F91 100%);
-      box-shadow: 0 2px 8px rgba(82, 111, 145, 0.18);
-    }
-
-    .rebound-footer {
-      position: relative;
-      z-index: 2;
-      min-height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .rebound-guide {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-muted);
-      animation: gentleFloat 2s infinite ease-in-out;
-      transition: opacity 0.35s ease;
-    }
-
-    .rebound-ending {
-      position: absolute;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--accent-sage);
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    /* 스크롤 연동 도약 주식 캔들차트 카드 */
-    .rebound-chart-card {
-      margin: 0 0 14px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F5FAF8 100%);
-      border: 1px solid #C8DBD2;
-      border-radius: var(--radius-lg);
-      padding: 16px 16px 14px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .rebound-chart-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .rebound-chart-title {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink-main);
-      line-height: 1.4;
-    }
-
-    .rebound-chart-badge {
-      flex-shrink: 0;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #C83E37;
-      background: #FDECEB;
-      border: 1px solid #F5C7C4;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-      transition: transform 0.2s ease;
-    }
-
-    .rebound-chart-stage {
-      position: relative;
-      border-radius: 12px;
-      background: #FAFDFB;
-      border: 1px solid #E1ECE6;
-      padding: 14px 8px 8px;
-      overflow: visible;
-    }
-
-    .candle-unit {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
-    }
-
     *,
     *::before,
     *::after {
@@ -254,16 +70,17 @@
       padding: 0;
     }
 
+    /* 주의: overflow-x: hidden 을 html/body 에 주면 하위 position: sticky 가 풀리므로 clip 사용 */
     html {
       scroll-behavior: smooth;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
       position: relative;
       width: 100%;
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       background-color: transparent;
       color: var(--ink-main);
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -332,7 +149,7 @@
       transform: translateY(0) scale(1);
     }
 
-    /* 추가 효과: 강조 문구 밑줄이 스크롤 도달 시 좌에서 우로 스르륵 그려지는 하이라이트 */
+    /* 강조 문구 밑줄이 스크롤 도달 시 좌에서 우로 스르륵 그려지는 하이라이트 */
     .mark-warm,
     .timeline-body strong {
       background-repeat: no-repeat;
@@ -363,13 +180,13 @@
       }
     }
 
-    /* 상단 심플 고정 헤더 (게이지 제거) */
+    /* 상단 심플 고정 헤더 */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       width: 100%;
-      background: rgba(252, 250, 247, 0.92);
+      background: rgba(252, 250, 247, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-line);
@@ -407,6 +224,15 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    @media (max-width: 390px) {
+      .brand-sub {
+        display: none;
+      }
+      .header-inner {
+        padding: 11px 16px;
+      }
     }
 
     .btn-header {
@@ -452,7 +278,7 @@
     }
 
     section {
-      padding: 48px 0;
+      padding: 42px 0;
       border-bottom: 1px solid rgba(228, 221, 210, 0.85);
     }
 
@@ -482,22 +308,22 @@
       font-size: 14.8px;
       font-weight: 400;
       color: var(--ink-sub);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       line-height: 1.75;
     }
 
-    /* 1. 히어로 섹션 (3번째 문단 자연스러운 줄바꿈 정렬) */
+    /* 1. 히어로 섹션 */
     .hero {
       position: relative;
-      padding: 44px 0 48px;
+      padding: 36px 0 32px;
       overflow: visible;
     }
 
-    /* 첫 화면 시각 임팩트: 거대한 0 -> 50 세리프 워터마크 & 입체 광원 */
+    /* 첫 화면 시각 임팩트: 거대한 0 -> 50 세리프 워터마크 */
     .hero-watermark {
       position: absolute;
-      right: -12px;
-      top: 18px;
+      right: -8px;
+      top: 16px;
       font-family: 'Noto Serif KR', serif;
       font-size: clamp(128px, 34vw, 196px);
       font-weight: 700;
@@ -517,6 +343,198 @@
     .hero > *:not(.hero-watermark) {
       position: relative;
       z-index: 1;
+    }
+
+    /* 스크롤 고정(Sticky) 3단계 위로 & 11개 캔들스틱 도약 차트 트랙 */
+    .rebound-scroll-track {
+      position: relative;
+      height: 145vh;
+      margin: 10px 0 14px;
+      overflow: visible;
+    }
+
+    .rebound-sticky-stage {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 146px);
+      height: calc(100dvh - 146px);
+      min-height: 360px;
+      max-height: 490px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 250, 247, 0.99) 100%);
+      border: 1.5px solid #C5DBD1;
+      box-shadow: 0 16px 36px rgba(35, 39, 37, 0.08);
+      padding: 20px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      z-index: 12;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .rebound-sticky-stage.is-pinned {
+      border-color: var(--accent-sage);
+      box-shadow: 0 20px 44px rgba(47, 92, 77, 0.14);
+    }
+
+    .rebound-dawn-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 88%, rgba(47, 92, 77, 0.16) 0%, rgba(196, 146, 56, 0.13) 44%, transparent 78%);
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .rebound-header-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rebound-msg-box {
+      flex: 1;
+      min-width: 0;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .rebound-sub-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--accent-warm-soft);
+      color: var(--accent-warm);
+      margin-bottom: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .rebound-progress-pill {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rebound-main-copy {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(18px, 4.8vw, 22px);
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--ink-main);
+      white-space: pre-line;
+      letter-spacing: -0.025em;
+    }
+
+    .rebound-chart-area {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      margin: 16px auto 12px;
+      border-bottom: 1.5px solid #D5E2DC;
+      background-image: linear-gradient(to top, rgba(47, 92, 77, 0.065) 1px, transparent 1px);
+      background-size: 100% 25%;
+      z-index: 2;
+    }
+
+    .rebound-trend-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .candle {
+      position: absolute;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      will-change: transform, opacity;
+      z-index: 2;
+    }
+
+    .candle .wick {
+      width: 2px;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      border-radius: 1px;
+    }
+
+    .candle .body {
+      width: 100%;
+      position: absolute;
+      border-radius: 4px;
+    }
+
+    /* 양봉: 따뜻한 코랄 테라코타 -> 앰버 골드 */
+    .candle.up .wick {
+      background: linear-gradient(to top, #C95B42, #E09145);
+      opacity: 0.88;
+    }
+
+    .candle.up .body {
+      background: linear-gradient(180deg, #E38B4F 0%, #C9533D 100%);
+      box-shadow: 0 4px 12px rgba(201, 83, 61, 0.24);
+    }
+
+    /* 음봉: 차분한 슬레이트 블루 */
+    .candle.down .wick {
+      background-color: #5B7898;
+      opacity: 0.72;
+    }
+
+    .candle.down .body {
+      background: linear-gradient(180deg, #7492B5 0%, #526F91 100%);
+      box-shadow: 0 2px 8px rgba(82, 111, 145, 0.18);
+    }
+
+    .rebound-footer {
+      position: relative;
+      z-index: 2;
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .rebound-guide {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      animation: gentleFloat 2s infinite ease-in-out;
+      transition: opacity 0.35s ease;
+    }
+
+    .rebound-ending {
+      position: absolute;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-sage);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     /* 3D 틸트 + 손끝/커서 따라다니는 스포트라이트 글로우 카드 효과 */
@@ -553,14 +571,14 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .impact-metric-card {
       background: linear-gradient(180deg, #FFFFFF 0%, #F4F9F6 100%);
       border: 1px solid #C5DBD1;
       border-radius: 14px;
-      padding: 14px 8px;
+      padding: 13px 8px;
       text-align: center;
       box-shadow: var(--shadow-card);
     }
@@ -598,7 +616,7 @@
       border-left: 4px solid var(--accent-sage);
       border-radius: var(--radius-md);
       padding: 15px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-card);
       font-size: 14px;
       font-weight: 500;
@@ -635,7 +653,7 @@
       font-weight: 500;
       padding: 6px 13px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-empathy {
@@ -643,7 +661,7 @@
       font-weight: 400;
       color: var(--ink-sub);
       line-height: 1.72;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-sub {
@@ -651,7 +669,7 @@
       font-weight: 400;
       color: var(--ink-sub);
       line-height: 1.78;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-sub .hero-sub-lead {
@@ -671,7 +689,7 @@
       font-weight: 700;
       line-height: 1.38;
       color: var(--ink-main);
-      margin-bottom: 26px;
+      margin-bottom: 22px;
       letter-spacing: -0.025em;
     }
 
@@ -686,7 +704,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     @media (max-width: 480px) {
@@ -700,114 +718,13 @@
       color: var(--ink-muted);
     }
 
-    /* 히어로 버튼과 출발선 비교 사이의 공란을 채우는 따뜻한 위로 감성 일러스트 배너 */
-    .hero-empathy-visual {
-      margin: 0 0 14px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 249, 246, 0.94) 100%);
-      border: 1px solid #D5E2DC;
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .hero-empathy-illust {
-      flex-shrink: 0;
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      background: var(--accent-sage-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .hero-empathy-copy {
-      min-width: 0;
-    }
-
-    .hero-empathy-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-warm);
-      background: var(--accent-warm-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-    }
-
-    .hero-empathy-title {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink-main);
-      line-height: 1.45;
-      margin-bottom: 3px;
-    }
-
-    .hero-empathy-desc {
-      font-size: 12.5px;
-      color: var(--ink-sub);
-      line-height: 1.5;
-    }
-
-    /* 스크롤 연동 도약 주식 차트 카드 */
-    .rebound-chart-card {
-      margin: 0 0 14px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F5FAF8 100%);
-      border: 1px solid #C8DBD2;
-      border-radius: var(--radius-lg);
-      padding: 16px 16px 14px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .rebound-chart-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .rebound-chart-title {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink-main);
-      line-height: 1.4;
-    }
-
-    .rebound-chart-badge {
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-sage);
-      background: var(--accent-sage-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .rebound-chart-stage {
-      position: relative;
-      border-radius: 12px;
-      background: #FAFDFB;
-      border: 1px solid #E1ECE6;
-      padding: 8px;
-      overflow: hidden;
-    }
-
-    /* 건조함을 덜어주는 시각적 0 vs 50 출발점 비교 그래픽 카드 */
+    /* 시각적 0 vs 50 출발점 비교 그래픽 카드 */
     .visual-bridge-card {
-      margin-top: 0;
-      background: rgba(255, 255, 255, 0.94);
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 18px 16px 14px;
+      padding: 16px 15px 12px;
       box-shadow: var(--shadow-card);
     }
 
@@ -831,23 +748,23 @@
     .step-process-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 7px;
+      margin-bottom: 14px;
     }
 
     .step-process-item {
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-md);
-      padding: 14px 10px;
+      padding: 13px 6px;
       text-align: center;
       box-shadow: var(--shadow-card);
     }
 
     .step-icon-circle {
-      width: 38px;
-      height: 38px;
-      margin: 0 auto 8px;
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 7px;
       border-radius: 50%;
       background: var(--accent-sage-soft);
       color: var(--accent-sage);
@@ -858,24 +775,26 @@
 
     .step-process-num {
       display: block;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--accent-warm);
       margin-bottom: 2px;
     }
 
     .step-process-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-main);
       line-height: 1.35;
       margin-bottom: 3px;
+      white-space: nowrap;
     }
 
     .step-process-desc {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-muted);
       line-height: 1.4;
+      white-space: nowrap;
     }
 
     /* 2. 공감 체크 4가지 */
@@ -923,7 +842,7 @@
       background: rgba(255, 253, 250, 0.94);
       border: 1px solid rgba(147, 83, 56, 0.25);
       border-radius: var(--radius-lg);
-      padding: 24px 18px;
+      padding: 22px 18px;
       box-shadow: 0 10px 28px rgba(147, 83, 56, 0.055);
     }
 
@@ -978,7 +897,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 480px) {
@@ -988,42 +907,38 @@
     }
 
     .proof-pill {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid #CFE0D8;
       border-radius: var(--radius-sm);
       padding: 13px 15px;
-      text-align: center;
-    }
-
-    @media (max-width: 480px) {
-      .proof-pill {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        text-align: left;
-      }
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .proof-pill strong {
       display: block;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--accent-sage);
+      line-height: 1.35;
     }
 
     .proof-pill span {
-      font-size: 12px;
+      display: block;
+      font-size: 12.5px;
       color: var(--ink-sub);
+      line-height: 1.45;
     }
 
     .story-card {
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 22px 18px;
+      padding: 20px 18px;
       box-shadow: var(--shadow-card);
       display: grid;
-      gap: 15px;
+      gap: 14px;
       font-size: 14.8px;
       color: var(--ink-sub);
       line-height: 1.78;
@@ -1048,12 +963,94 @@
       color: var(--accent-warm);
     }
 
+    /* 이룸만의 주식·최근 대출 통과 노하우 & 비교우위 카드 */
+    .knowhow-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .knowhow-item {
+      background: #F6FAF8;
+      border: 1px solid #CFE0D8;
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+
+    .knowhow-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-sage);
+    }
+
+    .knowhow-tag {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--accent-sage);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .knowhow-desc {
+      font-size: 13.8px;
+      color: var(--ink-sub);
+      line-height: 1.66;
+    }
+
+    .compare-table-box {
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      border-bottom: 1px solid #EFEAE1;
+      font-size: 12.8px;
+      line-height: 1.5;
+    }
+
+    .compare-row:last-child {
+      border-bottom: none;
+    }
+
+    .compare-row.head {
+      background: var(--bg-soft);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .compare-col-other {
+      padding: 11px 12px;
+      color: var(--ink-muted);
+      border-right: 1px solid #EFEAE1;
+    }
+
+    .compare-col-eroom {
+      padding: 11px 12px;
+      color: var(--ink-main);
+      font-weight: 600;
+      background: rgba(231, 240, 236, 0.35);
+    }
+
+    .compare-row.head .compare-col-eroom {
+      color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+    }
+
     /* 회생위원 실제 대화체 인용 박스 */
     .commissioner-quote-box {
       background: #FBF9F5;
       border: 1px solid #DFD6C7;
       border-radius: 14px;
-      padding: 18px 18px 18px 20px;
+      padding: 16px 18px;
       position: relative;
     }
 
@@ -1065,7 +1062,7 @@
       background: var(--accent-warm-soft);
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .commissioner-quote-text {
@@ -1082,15 +1079,15 @@
       padding: 0 2px;
     }
 
-    /* 5. 50에서 다시 시작 & 예상 변제 계산기 (모바일 줄바꿈 완벽 정렬) */
+    /* 5. 50에서 다시 시작 & 예상 변제 계산기 */
     .pivot-banner {
       position: relative;
       overflow: hidden;
       background: var(--accent-sage-soft);
       border: 1px solid #C8DBD2;
       border-radius: var(--radius-lg);
-      padding: 22px 18px;
-      margin-bottom: 28px;
+      padding: 20px 18px;
+      margin-bottom: 24px;
     }
 
     .pivot-banner::after {
@@ -1122,7 +1119,7 @@
       font-weight: 700;
       color: var(--accent-sage);
       line-height: 1.44;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .pivot-desc {
@@ -1139,7 +1136,7 @@
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 22px 18px;
+      padding: 20px 18px;
       box-shadow: var(--shadow-card);
     }
 
@@ -1203,7 +1200,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 480px) {
@@ -1230,7 +1227,6 @@
       color: #FFFFFF;
     }
 
-    /* 모의 계산기 결과 영역: 모바일에서 절대 어색하게 끊기지 않는 스택형 카드 */
     .calc-summary {
       background: #FAF8F5;
       border: 1px solid var(--border-line);
@@ -1276,17 +1272,17 @@
       font-size: 17px;
     }
 
-    /* 6. 실제 의뢰인 감성 후기 3건 (실명 마스킹 리얼리티) */
+    /* 6. 실제 의뢰인 감성 후기 3건 */
     .review-stack {
       display: grid;
-      gap: 12px;
+      gap: 11px;
     }
 
     .review-item {
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-md);
-      padding: 20px 18px;
+      padding: 18px;
       box-shadow: var(--shadow-card);
     }
 
@@ -1325,21 +1321,7 @@
       border-radius: 999px;
     }
 
-    /* 7. 실제 법원 서류 3종 (간결한 핵심 문장 + 3열 썸네일) */
-    .doc-summary-box {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #C8DBD2;
-      border-left: 4px solid var(--accent-sage);
-      border-radius: var(--radius-md);
-      padding: 15px 17px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--ink-main);
-      line-height: 1.68;
-    }
-
+    /* 7. 실제 법원 서류 3종 */
     .doc-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1407,13 +1389,13 @@
       line-height: 1.35;
     }
 
-    /* 8. 변호사 소개 카드 (좌측 빈 공백 없이 균형 잡힌 레이아웃) */
+    /* 8. 변호사 소개 카드 */
     .lawyer-box {
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      margin-bottom: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-card);
     }
 
@@ -1479,7 +1461,7 @@
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
-      padding: 22px 18px;
+      padding: 20px 18px;
       box-shadow: var(--shadow-card);
     }
 
@@ -1500,7 +1482,7 @@
       background: #FAF8F5;
       border: 1px solid var(--border-line);
       border-radius: var(--radius-sm);
-      margin-bottom: 16px;
+      margin-bottom: 15px;
       transition: border-color 0.18s ease, background-color 0.18s ease;
     }
 
@@ -1515,7 +1497,7 @@
       border: 1px solid rgba(147, 83, 56, 0.22);
       border-radius: var(--radius-sm);
       padding: 13px 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .kakao-label {
@@ -1551,7 +1533,7 @@
     }
 
     footer {
-      padding: 28px 0 36px;
+      padding: 26px 0 34px;
       font-size: 12px;
       color: var(--ink-muted);
       line-height: 1.7;
@@ -1568,7 +1550,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-line);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     }
 
     .bottom-bar-inner {
@@ -1576,21 +1558,39 @@
       margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+    }
+
+    .bottom-call {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: var(--accent-sage);
+      border: 1.5px solid var(--accent-sage);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 11px 11px;
+      border-radius: 11px;
+      white-space: nowrap;
     }
 
     .bottom-cta {
       flex: 1;
+      min-width: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: var(--accent-sage);
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
-      padding: 12px 16px;
+      padding: 12px 10px;
       border-radius: 11px;
+      white-space: nowrap;
       box-shadow: 0 4px 14px rgba(47, 92, 77, 0.2);
     }
 
@@ -1602,11 +1602,12 @@
       background: var(--bg-soft);
       color: var(--ink-main);
       border: 1px solid var(--border-line);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       text-decoration: none;
-      padding: 12px 14px;
+      padding: 12px 10px;
       border-radius: 11px;
+      white-space: nowrap;
     }
 
     /* 모달 내 실시간 돋보기 루페 렌즈 */
@@ -1712,10 +1713,11 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
   <div id="mood-backdrop" aria-hidden="true"></div>
   <canvas id="ambient-particles" aria-hidden="true"></canvas>
   <canvas id="touch-ripple-canvas" aria-hidden="true"></canvas>
+
   <header>
     <div class="header-inner">
       <div class="brand-block">
@@ -1747,15 +1749,19 @@
         <a href="#consult-form" class="btn-primary">남은 원금 보전 상담</a>
         <span class="hero-caption">비밀 보장 · 비공개 1:1 안내</span>
       </div>
-      <!-- 스크롤 연동 3단계 위로 & 11개 캔들스틱 도약 차트 -->
+
+      <!-- 화면 한자리에 고정(Sticky)된 상태에서 스크롤에 맞춰 11개 캔들이 끝까지 차오르는 차트 구간 -->
       <div class="rebound-scroll-track" id="scrollTrack">
-        <div class="rebound-sticky-stage spotlight-card" id="stickyViewport">
+        <div class="rebound-sticky-stage" id="stickyViewport">
           <div class="rebound-dawn-glow" id="dawnGlow"></div>
 
-          <div class="rebound-msg-box" id="messageBox">
-            <span class="rebound-sub-pill" id="subLabel">잠시 멈춰 선 오늘</span>
-            <h2 class="rebound-main-copy" id="mainCopy">바닥을 쳤다는 건,
+          <div class="rebound-header-row">
+            <div class="rebound-msg-box" id="messageBox">
+              <span class="rebound-sub-pill" id="subLabel">잠시 멈춰 선 오늘</span>
+              <h2 class="rebound-main-copy" id="mainCopy">바닥을 쳤다는 건,
 이제 오를 일만 남았다는 뜻입니다.</h2>
+            </div>
+            <span class="rebound-progress-pill" id="reboundPercent">도약 0%</span>
           </div>
 
           <div class="rebound-chart-area" id="chartArea" aria-label="희망의 우상향 캔들 차트">
@@ -1771,7 +1777,7 @@
                     d="M 4 94 Q 32 82, 52 58 T 96 10"
                     fill="none"
                     stroke="url(#trendGrad)"
-                    stroke-width="1.1"
+                    stroke-width="1.15"
                     stroke-linecap="round"
                     stroke-dasharray="2 1.5"
                     pathLength="100"
@@ -1780,20 +1786,19 @@
           </div>
 
           <div class="rebound-footer">
-            <p class="rebound-guide" id="scrollGuide">천천히 아래로 스크롤해 보세요 ↓</p>
-            <p class="rebound-ending" id="endingMessage">앞으로 의뢰인의 삶이 다시 도약할 수 있도록 함께합니다</p>
+            <p class="rebound-guide" id="scrollGuide">화면이 고정된 채 차트가 끝까지 올라갑니다 ↓</p>
+            <p class="rebound-ending" id="endingMessage">도약 차트 완성 · 앞으로 의뢰인의 삶이 다시 솟아오릅니다</p>
           </div>
         </div>
       </div>
 
       <!-- 시각적 0 vs 50 출발점 비교 일러스트 -->
-      <div class="visual-bridge-card spotlight-card reveal-up">
+      <div class="visual-bridge-card spotlight-card">
         <div class="visual-bridge-header">
           <span>자산 보전 출발선 비교</span>
           <span class="visual-bridge-sub">버틸수록 줄어드는 원금 vs 빠른 보호</span>
         </div>
         <svg viewBox="0 0 360 118" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
-          <!-- 좌측: 미루다가 0 바닥에서 시작 -->
           <rect x="4" y="6" width="164" height="106" rx="12" fill="#FBF5F1" stroke="#E9D3C8" stroke-width="1.2"/>
           <text x="18" y="28" font-size="11" font-weight="700" fill="#935338">계속 버티며 미룰 때</text>
           <path d="M 22 46 Q 76 54, 148 92" fill="none" stroke="#935338" stroke-width="2.5" stroke-dasharray="4 3"/>
@@ -1801,7 +1806,6 @@
           <text x="18" y="84" font-size="10.5" fill="#7B827E">이자·압류 소진</text>
           <text x="18" y="100" font-size="12" font-weight="700" fill="#935338">바닥 ‘0’에서 재시작</text>
 
-          <!-- 우측: 이룸과 함께 50 발판에서 시작 -->
           <rect x="192" y="6" width="164" height="106" rx="12" fill="#EFF6F3" stroke="#C5DBD1" stroke-width="1.2"/>
           <text x="206" y="28" font-size="11" font-weight="700" fill="#2F5C4D">이룸과 함께 지금 보호할 때</text>
           <rect x="206" y="56" width="136" height="8" rx="4" fill="#CFE0D8"/>
@@ -1829,7 +1833,7 @@
         </div>
         <div class="check-card">
           <span class="check-num">02</span>
-          <div class="check-text">주식을 팔아 갚아도 대출 원금의 절반~2/3 이상이 그대로 남을 때</div>
+          <div class="check-text">주식을 팔아 갚아도 대출 원금의 절반 이상이 그대로 남을 때</div>
         </div>
         <div class="check-card">
           <span class="check-num">03</span>
@@ -1847,7 +1851,7 @@
       <div class="crisis-panel">
         <span class="eyebrow warm">금융 골든타임 경고</span>
         <h2 class="heading-lg">지금 멈추지 않으면, 일상은 순서대로 무너집니다</h2>
-        <p class="lead-text" style="margin-bottom: 18px;">
+        <p class="lead-text" style="margin-bottom: 16px;">
           결단을 미루는 사이 아래 상황은 누구에게나 순서대로 닥칩니다.
         </p>
 
@@ -1896,28 +1900,65 @@
 
       <div class="proof-pills">
         <div class="proof-pill">
-          <strong>당근 부산 최다 리뷰</strong>
-          <span>지역 법률사무소 최다 후기</span>
+          <strong>다수의 지역 의뢰인 후기</strong>
+          <span>부산 도산·회생 집중 상담</span>
         </div>
         <div class="proof-pill">
-          <strong>압도적 사건 진행률</strong>
-          <span>부산회생법원 정문 앞 대응</span>
+          <strong>부산회생법원 정문 앞</strong>
+          <span>관할 법원 실무 기준 맞춤 대응</span>
         </div>
         <div class="proof-pill">
-          <strong>검증된 회생 인가율</strong>
-          <span>고객 지지로 증명한 결과</span>
+          <strong>투자·최근 대출 집중 소명</strong>
+          <span>청산가치·자금 사용처 정밀 검토</span>
         </div>
       </div>
 
       <div class="story-card">
         <div class="story-highlight-box">
-          <strong>주식·투자 회생은 일반 개인회생과 기준이 다릅니다.</strong><br />
-          자금 흐름을 정확히 소명하지 못하면 <strong>불인가 결정</strong>을 받기 쉽습니다. 타지역 공장형 사무실의 과대광고만 믿었다가 불인가를 받고 법원 앞 저희 사무실로 찾아와 눈물 흘리시는 분들을 매일 마주합니다.
+          <strong>주식·투자 회생은 일반 개인회생과 심사 기준이 다릅니다.</strong><br />
+          투자 손실 경위와 최근 대출 사용처, 남은 주식·예금의 청산가치 반영 기준을 정확히 소명하지 못하면 <strong>보정 폭증 및 불인가 결정</strong>으로 이어지기 쉽습니다. 타지역 공장형 사무실의 과대광고만 믿었다가 불인가를 받고 법원 앞 저희 사무실로 찾아와 눈물 흘리시는 분들을 매일 마주합니다.
         </div>
 
-        <p>
-          <strong>부산회생법원의 성격을 가장 잘 알고, 실무 전문가들조차 가르치는 전문가</strong>에게 맡겨 소중한 시간과 남은 원금을 지키십시오.
-        </p>
+        <div class="knowhow-grid">
+          <div class="knowhow-item">
+            <div class="knowhow-head">
+              <span class="knowhow-tag">핵심 노하우 01</span>
+              <span>최근 대출·투자금 자금 흐름 정밀 소명</span>
+            </div>
+            <p class="knowhow-desc">
+              단순 손실 내역만 제출하지 않고, 계좌·증권 거래 내역을 시계열로 재구성해 <strong>고의적 재산 은닉이 아닌 불가피한 투자·생계 순환 과정임을 법원 양식에 맞춰 입증</strong>합니다.
+            </p>
+          </div>
+
+          <div class="knowhow-item">
+            <div class="knowhow-head">
+              <span class="knowhow-tag">핵심 노하우 02</span>
+              <span>청산가치 산정 방어로 변제금 상향 차단</span>
+            </div>
+            <p class="knowhow-desc">
+              보유 잔고·해지환급금·반환채권 평가 시 불필요하게 청산가치가 부풀려지지 않도록 <strong>관할 회생위원의 보정 성향에 맞춘 선제적 소명서</strong>를 접수 단계부터 함께 제출합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="compare-table-box" aria-label="일반 공장형 사무실과 이룸 법률사무소 비교">
+          <div class="compare-row head">
+            <div class="compare-col-other">타지역 공장형 대행</div>
+            <div class="compare-col-eroom">부산 이룸 법률사무소</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-col-other">비대면 기계적 서류 접수</div>
+            <div class="compare-col-eroom">대표변호사·20년 실무팀 직접 검토</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-col-other">보정명령 폭증 시 대응 지연</div>
+            <div class="compare-col-eroom">부산회생법원 정문 앞 즉각 보정 대응</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-col-other">불인가 시 재접수 비용 발생</div>
+            <div class="compare-col-eroom">개시결정·변제인가 끝까지 책임 수행</div>
+          </div>
+        </div>
 
         <div class="commissioner-quote-box">
           <span class="commissioner-quote-badge">부산 회생위원들의 실제 현장 목소리</span>
@@ -1959,8 +2000,8 @@
 
         <div class="calc-summary">
           <div class="calc-line">
-            <span>참고 탕감률 범위</span>
-            <strong id="rateText" class="sage">최대 약 80~88% 수준 가능</strong>
+            <span>제도상 원금 감면 예시 범위</span>
+            <strong id="rateText" class="sage">최대 약 80~88% 수준 예시</strong>
           </div>
           <div class="calc-line">
             <span>참고 월 예상 변제금 (36개월 기준)</span>
@@ -1974,7 +2015,7 @@
       </div>
     </section>
 
-    <!-- 6. 실제 의뢰인 감성 후기 3건 (실명 마스킹 리얼리티) -->
+    <!-- 6. 실제 의뢰인 감성 후기 3건 -->
     <section>
       <span class="eyebrow">먼저 용기를 낸 분들의 이야기</span>
       <h2 class="heading-lg">어두운 터널 끝에서 다시 일어선 마음들</h2>
@@ -2015,7 +2056,7 @@
       </div>
     </section>
 
-    <!-- 7. 실제 법원 서류 3종 (핵심 요약 2줄 + 개별 확대 모달) -->
+    <!-- 7. 실제 법원 서류 3종 -->
     <section>
       <span class="eyebrow">실제 사건 기록</span>
       <h2 class="heading-lg">부산회생법원 개시결정문 및 변제예정액표</h2>
@@ -2023,7 +2064,7 @@
         아래 3장의 서류를 누르시면 각각 원본 크기로 자세히 열어보실 수 있습니다.
       </p>
 
-      <div class="impact-metrics-bar reveal-up">
+      <div class="impact-metrics-bar">
         <div class="impact-metric-card">
           <span class="impact-metric-num warm" data-count-target="90.3" data-suffix="%">90.3%</span>
           <span class="impact-metric-label">원금 최대 탕감 비율</span>
@@ -2075,7 +2116,7 @@
       </div>
     </section>
 
-    <!-- 8. 대표변호사 소개 & 비공개 상담 폼 (공백 없는 균형 레이아웃) -->
+    <!-- 8. 대표변호사 소개 & 비공개 상담 폼 -->
     <section id="consult-form" style="border-bottom: none;">
       <span class="eyebrow">이룸과 함께 다시 서기</span>
       <h2 class="heading-lg">남은 원금을 지키는 첫걸음, 지금 조용히 시작하세요</h2>
@@ -2083,38 +2124,37 @@
         서두르되 마음이 놓일 수 있도록, 이룸 법률사무소가 차분히 길을 잡아드립니다.
       </p>
 
-      <!-- 3단계 진행 프로세스 시각 카드 -->
-      <div class="step-process-grid reveal-up">
+      <div class="step-process-grid">
         <div class="step-process-item">
           <div class="step-icon-circle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
             </svg>
           </div>
           <span class="step-process-num">STEP 01</span>
           <div class="step-process-title">비공개 진단</div>
-          <div class="step-process-desc">카톡·전화 맞춤 분석</div>
+          <div class="step-process-desc">카톡·전화 분석</div>
         </div>
         <div class="step-process-item">
           <div class="step-icon-circle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
           </div>
           <span class="step-process-num">STEP 02</span>
-          <div class="step-process-title">독촉·압류 차단</div>
-          <div class="step-process-desc">금지명령 신속 접수</div>
+          <div class="step-process-title">독촉·압류 중지</div>
+          <div class="step-process-desc">금지명령 접수</div>
         </div>
         <div class="step-process-item">
           <div class="step-icon-circle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
               <polyline points="16 7 22 7 22 13"/>
             </svg>
           </div>
           <span class="step-process-num">STEP 03</span>
           <div class="step-process-title">50에서 재시작</div>
-          <div class="step-process-desc">변제 인가·일상 복귀</div>
+          <div class="step-process-desc">인가·일상 복귀</div>
         </div>
       </div>
 
@@ -2131,15 +2171,29 @@
         <div class="lawyer-details">
           <p>부산광역시 연제구 법원남로15번길 9, 3층 (거제동, 덕원빌딩)</p>
           <p>도산·개인회생 전담 · 20년 이상 베테랑 실무팀 직접 협업</p>
+          <p style="margin-top: 4px; font-weight: 700; color: var(--accent-sage);">
+            대표 직통 상담전화 : <a href="tel:1533-0560" class="phone-track-link" style="color: var(--accent-sage); text-decoration: underline;">1533-0560</a>
+          </p>
         </div>
       </div>
 
-      <form id="leadForm" class="form-card" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form id="leadForm" class="form-card" action="https://formspree.io/f/xdeerkvn" method="POST">
+        <input type="hidden" name="_subject" value="[이룸 법률사무소] 남은 원금 보전 비공개 상담 신청" />
+        <!-- 메타 광고 성과 및 유입 경로 역추적용 히든 필드 -->
+        <input type="hidden" id="utmSource" name="utm_source" value="" />
+        <input type="hidden" id="utmMedium" name="utm_medium" value="" />
+        <input type="hidden" id="utmCampaign" name="utm_campaign" value="" />
+        <input type="hidden" id="utmContent" name="utm_content" value="" />
+        <input type="hidden" id="utmTerm" name="utm_term" value="" />
+        <input type="hidden" id="fbclidField" name="fbclid" value="" />
+        <input type="hidden" id="landingReferrer" name="referrer" value="" />
+        <input type="hidden" id="selectedDebtVal" name="estimated_debt_manwon" value="8000" />
+
         <label for="clientName" class="input-label">성함</label>
         <input type="text" id="clientName" name="name" class="input-field" placeholder="성함을 입력해 주세요 (가명·이니셜 가능)" required />
 
         <label for="clientPhone" class="input-label">연락받으실 번호</label>
-        <input type="tel" id="clientPhone" name="phone" class="input-field" placeholder="010-0000-0000" required />
+        <input type="tel" id="clientPhone" name="phone" inputmode="numeric" autocomplete="tel" class="input-field" placeholder="010-0000-0000" required />
 
         <label for="preferTime" class="input-label">편하신 연락 시간대</label>
         <select id="preferTime" name="preferTime" class="input-field">
@@ -2148,7 +2202,7 @@
           <option value="저녁 (18:00 이후)">저녁 (18:00 이후)</option>
         </select>
 
-        <div class="kakao-panel">
+        <div class="kakao-panel" style="margin-bottom: 12px;">
           <label class="kakao-label">
             <input type="checkbox" id="kakaoPrefer" name="kakaoPrefer" value="희망" checked />
             <span>카카오톡 안내를 편하게 먼저 받고 싶습니다</span>
@@ -2156,7 +2210,14 @@
           <div class="kakao-sub">통화가 부담스러우시면 카카오톡 메시지로 먼저 조용히 안내해 드립니다.</div>
         </div>
 
-        <button type="submit" class="btn-primary" style="width: 100%;">남은 원금 보전 상담</button>
+        <div style="margin-bottom: 18px; padding: 0 2px;">
+          <label class="kakao-label" style="font-size: 13px; color: var(--ink-sub);">
+            <input type="checkbox" id="privacyAgree" name="privacyAgree" value="동의" checked required />
+            <span>[필수] 상담 안내를 위한 개인정보 수집 및 이용에 동의합니다</span>
+          </label>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary" style="width: 100%;">남은 원금 보전 상담</button>
         <div id="formStatus" class="status-text" role="status"></div>
       </form>
     </section>
@@ -2164,13 +2225,15 @@
 
   <footer>
     <div class="container">
-      <p>이룸 법률사무소 | 부산광역시 연제구 법원남로15번길 9, 3층</p>
-      <p>본 페이지의 계산 예시는 참고용이며, 구체적 변제 조건은 개별 사정에 따라 달라질 수 있습니다.</p>
+      <p>이룸 법률사무소 | 대표변호사 장혜승 | 대표전화 : <a href="tel:1533-0560" class="phone-track-link" style="color: inherit; font-weight: 700;">1533-0560</a></p>
+      <p>부산광역시 연제구 법원남로15번길 9, 3층 (거제동, 덕원빌딩)</p>
+      <p>본 페이지의 계산 예시는 이해를 돕기 위한 참고용이며, 실제 변제율과 월 변제금은 소득·재산·부양가족 등 개별 사정에 따라 달라질 수 있습니다.</p>
     </div>
   </footer>
 
   <div class="bottom-bar">
     <div class="bottom-bar-inner">
+      <a href="tel:1533-0560" class="bottom-call phone-track-link" aria-label="1533-0560 전화 상담">1533-0560</a>
       <a href="#consult-form" class="bottom-cta">남은 원금 보전 상담</a>
       <a href="#top" class="bottom-top">맨 위로</a>
     </div>
@@ -2189,6 +2252,59 @@
   </div>
 
   <script>
+    // URL 쿼리(UTM 파라미터 및 fbclid)와 유입 경로 자동 수집 -> 세션 유지 및 폼 히든 필드에 주입
+    (function captureTrackingParams() {
+      const params = new URLSearchParams(window.location.search);
+      const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
+      keys.forEach((k) => {
+        const val = params.get(k);
+        if (val) {
+          try {
+            sessionStorage.setItem("eroom_" + k, val);
+          } catch (e) {}
+        }
+      });
+
+      function getSavedParam(k) {
+        const direct = params.get(k);
+        if (direct) return direct;
+        try {
+          return sessionStorage.getItem("eroom_" + k) || "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      const map = {
+        utmSource: "utm_source",
+        utmMedium: "utm_medium",
+        utmCampaign: "utm_campaign",
+        utmContent: "utm_content",
+        utmTerm: "utm_term",
+        fbclidField: "fbclid"
+      };
+
+      Object.keys(map).forEach((elId) => {
+        const el = document.getElementById(elId);
+        if (el) el.value = getSavedParam(map[elId]);
+      });
+
+      const refEl = document.getElementById("landingReferrer");
+      if (refEl) {
+        refEl.value = document.referrer || "(직접 유입 / 인앱 브라우저)";
+      }
+
+      // 전화 버튼 클릭 시 Meta Contact 이벤트 발화
+      document.querySelectorAll(".phone-track-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          trackMetaEvent("Contact", {
+            content_name: "대표전화_1533_0560_클릭",
+            content_category: "전화상담"
+          });
+        });
+      });
+    })();
+
     // 이미지 누락 시 깨짐 방지용 정교한 법원 서류/변호사 SVG 폴백
     const svgFallbacks = {
       "svg-doc-1": `<svg viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#FFF;border:1px solid #DDD;border-radius:8px;">
@@ -2260,12 +2376,12 @@
 
     // 스크롤 위치에 따라 눈이 편안한 6단계 감성 배경 컬러 그라데이션 전환
     const moodPalettes = [
-      { center: [255, 253, 251], mid: [247, 243, 236], edge: [239, 233, 223] }, // 0: 웜 아이보리
-      { center: [255, 251, 247], mid: [249, 239, 231], edge: [242, 228, 217] }, // 1: 소프트 살구
-      { center: [252, 250, 255], mid: [242, 239, 248], edge: [233, 229, 241] }, // 2: 라벤더 미스트
-      { center: [249, 253, 251], mid: [236, 244, 240], edge: [224, 235, 230] }, // 3: 세이지 그린
-      { center: [248, 252, 255], mid: [235, 243, 248], edge: [223, 234, 242] }, // 4: 스카이 미스트
-      { center: [255, 252, 245], mid: [248, 242, 228], edge: [240, 232, 214] }  // 5: 샴페인 골드
+      { center: [255, 253, 251], mid: [247, 243, 236], edge: [239, 233, 223] },
+      { center: [255, 251, 247], mid: [249, 239, 231], edge: [242, 228, 217] },
+      { center: [252, 250, 255], mid: [242, 239, 248], edge: [233, 229, 241] },
+      { center: [249, 253, 251], mid: [236, 244, 240], edge: [224, 235, 230] },
+      { center: [248, 252, 255], mid: [235, 243, 248], edge: [223, 234, 242] },
+      { center: [255, 252, 245], mid: [248, 242, 228], edge: [240, 232, 214] }
     ];
 
     function lerpColor(a, b, t) {
@@ -2299,13 +2415,15 @@
       rootStyle.setProperty("--bg-edge", `rgb(${e[0]}, ${e[1]}, ${e[2]})`);
     }
 
-    // 스크롤 위치에 따라 3단계 위로 카피와 11개 캔들봉이 계단식으로 도약하는 반응형 효과
+    // 차트 카드 고정(Sticky) 구간 동안 3단계 위로 카피와 11개 캔들봉이 끝까지 차오르는 효과
     const chartArea = document.getElementById("chartArea");
     const scrollTrack = document.getElementById("scrollTrack");
+    const stickyViewport = document.getElementById("stickyViewport");
     const dawnGlow = document.getElementById("dawnGlow");
     const messageBox = document.getElementById("messageBox");
     const subLabel = document.getElementById("subLabel");
     const mainCopy = document.getElementById("mainCopy");
+    const reboundPercent = document.getElementById("reboundPercent");
     const trendPath = document.getElementById("trendPath");
     const scrollGuide = document.getElementById("scrollGuide");
     const endingMessage = document.getElementById("endingMessage");
@@ -2392,23 +2510,33 @@
         if (mainCopy) mainCopy.textContent = storyStages[stageIdx].copy;
         messageBox.style.opacity = "1";
         messageBox.style.transform = "translateY(0)";
-      }, 180);
+      }, 170);
     }
 
     function updateReboundChart() {
-      if (!scrollTrack) return;
-      const rect = scrollTrack.getBoundingClientRect();
-      const scrollableDistance = rect.height - window.innerHeight * 0.62;
-      if (scrollableDistance <= 0) return;
+      if (!scrollTrack || !stickyViewport) return;
+      const trackRect = scrollTrack.getBoundingClientRect();
+      const stickyHeight = stickyViewport.offsetHeight || 420;
+      const stickyTopOffset = 68;
 
-      let progress = (72 - rect.top) / scrollableDistance;
-      progress = Math.max(0, Math.min(1, progress));
+      const pinScrollableDistance = Math.max(1, trackRect.height - stickyHeight);
+      const scrolledInsidePin = stickyTopOffset - trackRect.top;
+      const rawProgress = Math.max(0, Math.min(1, scrolledInsidePin / pinScrollableDistance));
 
-      if (dawnGlow) dawnGlow.style.opacity = (progress * 0.9).toFixed(3);
+      const isPinnedNow = scrolledInsidePin > 0 && scrolledInsidePin < pinScrollableDistance;
+      stickyViewport.classList.toggle("is-pinned", isPinnedNow);
 
-      if (progress < 0.3) {
+      const progress = Math.min(1, rawProgress / 0.9);
+
+      if (reboundPercent) {
+        reboundPercent.textContent = progress >= 1 ? "도약 완성 ✓" : `도약 ${Math.round(progress * 100)}%`;
+      }
+
+      if (dawnGlow) dawnGlow.style.opacity = (progress * 0.92).toFixed(3);
+
+      if (progress < 0.32) {
         updateStoryText(0);
-      } else if (progress < 0.7) {
+      } else if (progress < 0.72) {
         updateStoryText(1);
       } else {
         updateStoryText(2);
@@ -2424,7 +2552,7 @@
       }
 
       if (endingMessage) {
-        if (progress >= 0.88) {
+        if (progress >= 0.9) {
           endingMessage.style.opacity = "1";
           endingMessage.style.transform = "translateY(0)";
         } else {
@@ -2435,8 +2563,8 @@
 
       candleElements.forEach((candle, index) => {
         const step = 1 / totalCandles;
-        const start = index * step * 0.82;
-        const duration = step * 1.85;
+        const start = index * step * 0.8;
+        const duration = step * 1.9;
         let localProgress = (progress - start) / duration;
         localProgress = Math.max(0, Math.min(1, localProgress));
         const eased = 1 - Math.pow(1 - localProgress, 3);
@@ -2462,7 +2590,7 @@
     window.addEventListener("resize", handleScrollFrame, { passive: true });
     handleScrollFrame();
 
-    // 은은한 빛가루(꽃가루) 파티클 캔버스 (초반에는 가라앉다 후반에 세이지·금빛으로 떠오름)
+    // 은은한 빛가루(꽃가루) 파티클 캔버스
     (function initAmbientParticles() {
       const canvas = document.getElementById("ambient-particles");
       if (!canvas) return;
@@ -2496,7 +2624,7 @@
         const scrollTop = window.scrollY || window.pageYOffset || 0;
         const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const progress = Math.max(0, Math.min(1, scrollTop / docHeight));
-        const isHopePhase = progress > 0.38;
+        const isHopePhase = progress > 0.32;
         const dir = isHopePhase ? -1 : 1;
 
         for (let i = 0; i < particles.length; i++) {
@@ -2523,7 +2651,7 @@
       window.requestAnimationFrame(animateParticles);
     })();
 
-    // 최상단 터치 물결 파동 효과 (카드 위 어디를 눌러도 선명한 물결 반응)
+    // 최상단 터치 물결 파동 효과
     (function initTouchRipple() {
       const rCanvas = document.getElementById("touch-ripple-canvas");
       if (!rCanvas) return;
@@ -2548,7 +2676,7 @@
         const scrollTop = window.scrollY || window.pageYOffset || 0;
         const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const progress = Math.max(0, Math.min(1, scrollTop / docHeight));
-        const isHope = progress > 0.38;
+        const isHope = progress > 0.32;
 
         ripples.push({
           x,
@@ -2585,7 +2713,6 @@
             continue;
           }
 
-          // 은은한 수면 채움 반사광
           const grad = rCtx.createRadialGradient(rp.x, rp.y, rp.radius * 0.2, rp.x, rp.y, rp.radius);
           grad.addColorStop(0, `rgba(${rp.rgb}, 0)`);
           grad.addColorStop(0.75, `rgba(${rp.rgb}, ${(rp.alpha * 0.14).toFixed(3)})`);
@@ -2595,14 +2722,12 @@
           rCtx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
           rCtx.fill();
 
-          // 바깥쪽 메인 링
           rCtx.beginPath();
           rCtx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
           rCtx.strokeStyle = `rgba(${rp.rgb}, ${rp.alpha.toFixed(3)})`;
           rCtx.lineWidth = 2;
           rCtx.stroke();
 
-          // 안쪽 잔물결 링
           if (rp.radius > 18) {
             rCtx.beginPath();
             rCtx.arc(rp.x, rp.y, rp.radius * 0.58, 0, Math.PI * 2);
@@ -2617,7 +2742,7 @@
       window.requestAnimationFrame(renderRipples);
     })();
 
-    // 스크롤 시 하단에서 박스가 톡 튕겨 올라오는 스프링 바운스 연출 (순차 딜레이 포함)
+    // 스크롤 시 하단에서 박스가 톡 튕겨 올라오는 스프링 바운스 연출
     (function initScrollReveal() {
       const targets = document.querySelectorAll(
         ".check-card, .timeline-item, .proof-pill, .story-card, .commissioner-quote-box, .pivot-banner, .calc-box, .review-item, .doc-summary-box, .doc-card-btn, .lawyer-box, .form-card"
@@ -2649,7 +2774,7 @@
       targets.forEach((el) => io.observe(el));
     })();
 
-    // 시각 임팩트 보강: 히어로 '0 → 50' 워터마크 카운트업 & 스크롤 패럴랙스 + 스포트라이트 3D 카드 + 핵심 지표 카운트업
+    // 히어로 '0 → 50' 워터마크 카운트업 & 스포트라이트 3D 카드 + 핵심 지표 카운트업
     (function initVisualImpacts() {
       const watermark = document.getElementById("heroWatermark");
       if (watermark) {
@@ -2671,7 +2796,6 @@
         }, { passive: true });
       }
 
-      // 손끝/커서 위치에 따라 빛 반사가 살아나는 스포트라이트 3D 틸트 카드
       document.querySelectorAll(".spotlight-card").forEach((card) => {
         function updateSpot(clientX, clientY) {
           const rect = card.getBoundingClientRect();
@@ -2699,7 +2823,6 @@
         card.addEventListener("touchend", resetSpot, { passive: true });
       });
 
-      // 법원 인가 핵심 지표 숫자 카운트업
       const metricEls = document.querySelectorAll("[data-count-target]");
       if (metricEls.length && "IntersectionObserver" in window) {
         const metricIO = new IntersectionObserver((entries) => {
@@ -2727,12 +2850,14 @@
       }
     })();
 
-    // 채무 규모별 예상 변제금/탕감률 계산기
+    // 채무 규모별 예상 변제금/탕감률 계산기 + Meta ViewContent 트래킹
     const debtSlider = document.getElementById("debtSlider");
     const debtDisplay = document.getElementById("debtDisplay");
     const rateText = document.getElementById("rateText");
     const monthlyText = document.getElementById("monthlyText");
     const presetBtns = document.querySelectorAll(".preset-btn");
+    const selectedDebtInput = document.getElementById("selectedDebtVal");
+    let hasTrackedCalcEvent = false;
 
     function formatManwon(man) {
       const eok = Math.floor(man / 10000);
@@ -2742,10 +2867,20 @@
       return `${rest.toLocaleString()}만 원`;
     }
 
-    function updateCalculator(val) {
+    function updateCalculator(val, isUserAction) {
       const debt = Number(val);
+      if (selectedDebtInput) selectedDebtInput.value = String(debt);
       if (debtDisplay) {
         debtDisplay.textContent = debt >= 30000 ? "3억 원 이상" : formatManwon(debt);
+      }
+
+      if (isUserAction && !hasTrackedCalcEvent) {
+        hasTrackedCalcEvent = true;
+        trackMetaEvent("ViewContent", {
+          content_name: "예상_변제금_모의계산기_조작",
+          content_category: "관심행동",
+          value: debt
+        });
       }
 
       let minRate = 75;
@@ -2766,7 +2901,7 @@
       const minMonthly = Math.max(12, Math.round(minTotalPay / 36));
       const maxMonthly = Math.max(minMonthly + 6, Math.round(maxTotalPay / 36));
 
-      if (rateText) rateText.textContent = `최대 약 ${minRate}~${maxRate}% 수준 가능`;
+      if (rateText) rateText.textContent = `최대 약 ${minRate}~${maxRate}% 수준 예시`;
       if (monthlyText) monthlyText.textContent = `약 ${minMonthly.toLocaleString()}만 원 ~ ${maxMonthly.toLocaleString()}만 원대`;
 
       presetBtns.forEach((btn) => {
@@ -2777,20 +2912,20 @@
     }
 
     if (debtSlider) {
-      debtSlider.addEventListener("input", (e) => updateCalculator(e.target.value));
+      debtSlider.addEventListener("input", (e) => updateCalculator(e.target.value, true));
     }
 
     presetBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const v = btn.dataset.val;
         if (debtSlider) debtSlider.value = v;
-        updateCalculator(v);
+        updateCalculator(v, true);
       });
     });
 
-    updateCalculator(debtSlider ? debtSlider.value : 8000);
+    updateCalculator(debtSlider ? debtSlider.value : 8000, false);
 
-    // 법원 서류 3종 확대 모달 + 특수효과 3: 실시간 돋보기 루페 렌즈
+    // 법원 서류 3종 확대 모달 + 실시간 돋보기 루페 렌즈 + Meta ViewContent 트래킹
     const modal = document.getElementById("docModal");
     const modalMediaContainer = document.getElementById("modalMediaContainer");
     const modalTitle = document.getElementById("modalTitle");
@@ -2821,15 +2956,20 @@
       stage.addEventListener("mousemove", (e) => moveLens(e.clientX, e.clientY));
       stage.addEventListener("mouseleave", () => lens.classList.remove("active"));
       stage.addEventListener("touchstart", (e) => {
-        if (e.touches && e.touches[0]) moveLens(e.touches[0].clientX, e.touches[0].clientY);
+        if (e.touches && e.touches.length > 0) moveLens(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
       stage.addEventListener("touchmove", (e) => {
-        if (e.touches && e.touches[0]) moveLens(e.touches[0].clientX, e.touches[0].clientY);
+        if (e.touches && e.touches.length > 0) moveLens(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
       stage.addEventListener("touchend", () => lens.classList.remove("active"), { passive: true });
     }
 
     function openModal(src, fallbackKey, title) {
+      trackMetaEvent("ViewContent", {
+        content_name: title,
+        content_category: "법원서류열람"
+      });
+
       modalTitle.textContent = title;
       modalMediaContainer.innerHTML = "";
 
@@ -2910,11 +3050,13 @@
       e.target.value = digits;
     });
 
-    // 상담 신청 폼 제출
+    // 상담 신청 폼 제출 + Meta Lead 이벤트 발화
     const leadForm = document.getElementById("leadForm");
     const formStatus = document.getElementById("formStatus");
     const kakaoPrefer = document.getElementById("kakaoPrefer");
+    const privacyAgree = document.getElementById("privacyAgree");
     const preferTime = document.getElementById("preferTime");
+    const submitBtn = document.getElementById("submitBtn");
 
     leadForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -2924,12 +3066,11 @@
         ? "카카오톡 메시지로 먼저 조용히 안내드리겠습니다."
         : "선택하신 시간대에 차분히 연락드리겠습니다.";
 
-      if (!actionUrl || actionUrl.includes("YOUR_FORM_ID")) {
-        formStatus.textContent = `남은 원금 보전 상담 요청이 접수되었습니다. ${timeVal} 기준으로 ${channelMsg}`;
-        leadForm.reset();
-        kakaoPrefer.checked = true;
-        return;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "상담 요청 전송 중...";
       }
+      formStatus.textContent = "";
 
       try {
         const res = await fetch(actionUrl, {
@@ -2938,14 +3079,28 @@
           headers: { Accept: "application/json" }
         });
         if (res.ok) {
-          formStatus.textContent = `남은 원금 보전 상담 요청이 접수되었습니다. ${timeVal} 기준으로 ${channelMsg}`;
+          trackMetaEvent("Lead", {
+            content_name: "남은_원금_보전_비공개_상담신청",
+            content_category: "개인회생_DB전환"
+          });
+
+          formStatus.style.color = "var(--accent-sage)";
+          formStatus.textContent = `남은 원금 보전 상담 요청이 정상 접수되었습니다. ${timeVal} 기준으로 ${channelMsg}`;
           leadForm.reset();
           kakaoPrefer.checked = true;
+          if (privacyAgree) privacyAgree.checked = true;
         } else {
-          formStatus.textContent = "전송 중 잠시 문제가 생겼습니다. 다시 한 번 눌러주세요.";
+          formStatus.style.color = "var(--accent-warm)";
+          formStatus.textContent = "전송 중 잠시 문제가 생겼습니다. 다시 눌러주시거나 1533-0560으로 연락해 주세요.";
         }
       } catch {
-        formStatus.textContent = "네트워크 연결을 확인한 뒤 다시 시도해 주세요.";
+        formStatus.style.color = "var(--accent-warm)";
+        formStatus.textContent = "네트워크 연결을 확인한 뒤 다시 시도하거나 1533-0560으로 문의해 주세요.";
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "남은 원금 보전 상담";
+        }
       }
     });
   </script>
