@@ -534,11 +534,12 @@
     }
 
     .court-seal-stamp {
+      position: relative;
       flex-shrink: 0;
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 10px;
-      border: 2px solid rgba(182, 73, 58, 0.72);
+      border: 2.2px solid rgba(182, 73, 58, 0.82);
       color: #B6493A;
       font-family: 'Noto Serif KR', serif;
       font-size: 10.5px;
@@ -549,8 +550,65 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      transform: rotate(-7deg);
-      background: rgba(255, 248, 246, 0.9);
+      background: rgba(255, 248, 246, 0.94);
+      box-shadow: inset 0 0 0 1px rgba(182, 73, 58, 0.22);
+      opacity: 0.22;
+      transform: rotate(-7deg) scale(1.35);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .court-seal-stamp.is-stamped {
+      animation: sealStampSlam 0.52s cubic-bezier(0.22, 1.28, 0.45, 1) forwards;
+    }
+
+    .court-seal-stamp.is-stamped::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 14px;
+      border: 2px solid rgba(182, 73, 58, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      animation: sealShockwave 0.65s ease-out 0.14s forwards;
+    }
+
+    @keyframes sealStampSlam {
+      0% {
+        opacity: 0;
+        transform: rotate(-16deg) scale(2.25);
+      }
+      58% {
+        opacity: 1;
+        transform: rotate(-5deg) scale(0.92);
+      }
+      80% {
+        opacity: 1;
+        transform: rotate(-8deg) scale(1.04);
+      }
+      100% {
+        opacity: 1;
+        transform: rotate(-7deg) scale(1);
+        box-shadow: inset 0 0 0 1px rgba(182, 73, 58, 0.25), 0 4px 12px rgba(182, 73, 58, 0.18);
+      }
+    }
+
+    @keyframes sealShockwave {
+      0% {
+        opacity: 0.75;
+        transform: scale(0.92);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.26);
+      }
+    }
+
+    .metric-disclaimer-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-align: right;
+      margin: -4px 2px 12px;
+      line-height: 1.4;
     }
 
     .hero-pill {
@@ -904,14 +962,46 @@
 
     /* 5. 50에서 다시 시작 & 예상 변제 계산기 */
     .pivot-banner {
-      background: var(--accent-sage-soft);
-      border: 1px solid #C8DBD2;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #E7F0EC 0%, #DFECE6 52%, #E9F2EE 100%);
+      border: 1.5px solid #B7D1C5;
       border-radius: var(--radius-lg);
-      padding: 20px 18px;
+      padding: 21px 18px;
       margin-bottom: 24px;
+      box-shadow: 0 10px 26px rgba(47, 92, 77, 0.1);
+    }
+
+    .pivot-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.58) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-18deg);
+      pointer-events: none;
+      animation: pivotShimmerSweep 4.2s ease-in-out infinite;
+    }
+
+    @keyframes pivotShimmerSweep {
+      0%, 28% {
+        left: -120%;
+      }
+      68%, 100% {
+        left: 155%;
+      }
     }
 
     .pivot-quote {
+      position: relative;
+      z-index: 1;
       font-family: 'Noto Serif KR', serif;
       font-size: clamp(19.5px, 5vw, 24px);
       font-weight: 700;
@@ -921,6 +1011,8 @@
     }
 
     .pivot-desc {
+      position: relative;
+      z-index: 1;
       font-size: 14.6px;
       color: var(--ink-main);
       line-height: 1.72;
@@ -1839,7 +1931,7 @@
 
         <div class="review-item">
           <p class="review-quote">
-            “법원 바로 앞에서 늘 곁을 지켜준다는 느낌이 큰 힘이 되었습니다. 어두운 터널 끝에서 다시 시작할 수 있다는 희망을 찾았습니다.”
+            “도산 전담 실무팀장님이 처음 뵀을 땐 조금 무뚝뚝해 보였는데, 막상 진행해 보니 까다롭고 힘든 부분까지 뒤에서 묵직하게 밀어붙여 해결해 주셨습니다. 내 편일 때 정말 든든한 분이라는 걸 느꼈고, 무엇보다 결과로 증명해 주셔서 큰 금액을 탕감받고 이제는 숨통이 트입니다.”
           </p>
           <div class="review-author-row">
             <span class="review-author-name">이*수 님 · 부산 해운대구</span>
@@ -1857,26 +1949,27 @@
         아래 3장의 서류를 누르시면 각각 원본 크기로 자세히 열어보실 수 있습니다.
       </p>
 
-      <div class="impact-metrics-bar">
+      <div class="impact-metrics-bar" id="courtMetricsBar">
         <div class="impact-metric-card">
-          <span class="impact-metric-num warm" data-count-target="90.3" data-suffix="%">90.3%</span>
+          <span class="impact-metric-num warm" data-count-target="90.3" data-suffix="%">0.0%</span>
           <span class="impact-metric-label">원금 최대 탕감 비율</span>
         </div>
         <div class="impact-metric-card">
-          <span class="impact-metric-num" data-count-target="9.7" data-suffix="%">9.7%</span>
+          <span class="impact-metric-num" data-count-target="9.7" data-suffix="%">0.0%</span>
           <span class="impact-metric-label">실제 인가 변제율</span>
         </div>
         <div class="impact-metric-card">
-          <span class="impact-metric-num" data-count-target="45" data-suffix="개월">45개월</span>
+          <span class="impact-metric-num" data-count-target="45" data-suffix="개월">0개월</span>
           <span class="impact-metric-label">채무 종결 변제 기간</span>
         </div>
       </div>
+      <div class="metric-disclaimer-note">※ 실제 부산회생법원 인가 사례 기준이며, 개인의 소득·재산에 따라 변제율은 달라질 수 있습니다.</div>
 
       <div class="doc-summary-box">
         <div>
           부산회생법원 개인회생 개시결정 정본과 총 채무 3억 3,651만 원 중 원금의 9.7%(월 72만 원대·45회)만 변제하도록 인가된 실제 변제예정액표입니다.
         </div>
-        <div class="court-seal-stamp" aria-label="부산회생법원 인가 정본">
+        <div class="court-seal-stamp" id="courtSealStamp" aria-label="부산회생법원 인가 정본">
           <span>부산회생</span>
           <span>인가정본</span>
         </div>
@@ -1971,7 +2064,7 @@
       </div>
 
       <form id="leadForm" class="form-card" action="https://formspree.io/f/xdeerkvn" method="POST">
-        <input type="hidden" name="_subject" value="[이룸 법률사무소] 남은 원금 보전 비공개 상담 신청" />
+        <input type="hidden" id="formSubjectField" name="_subject" value="[이룸 법률사무소] 남은 원금 보전 비공개 상담 신청" />
         <input type="hidden" id="utmSource" name="utm_source" value="" />
         <input type="hidden" id="utmMedium" name="utm_medium" value="" />
         <input type="hidden" id="utmCampaign" name="utm_campaign" value="" />
@@ -2465,46 +2558,22 @@
           rCtx.lineWidth = 2;
           rCtx.stroke();
 
-          if (rp.radius > 18) {
+          if (rp.radius > 16) {
             rCtx.beginPath();
-            rCtx.arc(rp.x, rp.y, rp.radius * 0.58, 0, Math.PI * 2);
+            rCtx.arc(rp.x, rp.y, rp.radius * 0.62, 0, Math.PI * 2);
             rCtx.strokeStyle = `rgba(${rp.rgb}, ${(rp.alpha * 0.55).toFixed(3)})`;
-            rCtx.lineWidth = 1.2;
+            rCtx.lineWidth = 1.3;
             rCtx.stroke();
           }
         }
 
         window.requestAnimationFrame(renderRipples);
       }
+
       window.requestAnimationFrame(renderRipples);
     })();
 
-    // 잔상·겹침 없는 깔끔한 카드 등장 효과 (한 번 나타나면 고정 유지)
-    (function initScrollReveal() {
-      const targets = document.querySelectorAll(
-        ".check-card, .timeline-item, .why-card, .compare-table-box, .pivot-banner, .calc-box, .review-item, .doc-summary-box, .doc-card-btn, .lawyer-box, .form-card"
-      );
-
-      targets.forEach((el) => el.classList.add("reveal-up"));
-
-      if (!("IntersectionObserver" in window)) {
-        targets.forEach((el) => el.classList.add("is-visible"));
-        return;
-      }
-
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: "0px 0px -16px 0px" });
-
-      targets.forEach((el) => io.observe(el));
-    })();
-
-    // 히어로 '0 → 50' 카운트업 & 법원 지표 카운트업
+    // 히어로 '0 → 50' 카운트업 & 법원 지표 1초 지연 카운트업 + 완료 시 인가정본 도장 쾅 낙인 효과
     (function initCounters() {
       const watermark = document.getElementById("heroWatermark");
       if (watermark) {
@@ -2519,34 +2588,62 @@
         requestAnimationFrame(countToFifty);
       }
 
+      const metricsBar = document.getElementById("courtMetricsBar");
       const metricEls = document.querySelectorAll("[data-count-target]");
-      if (metricEls.length && "IntersectionObserver" in window) {
-        const metricIO = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            const targetVal = parseFloat(el.dataset.countTarget);
-            const suffix = el.dataset.suffix || "";
-            const isDecimal = String(targetVal).includes(".");
-            const startTime = performance.now();
-            const dur = 950;
+      const sealStamp = document.getElementById("courtSealStamp");
+      let hasStartedMetrics = false;
 
-            function tickMetric(now) {
-              const p = Math.min(1, (now - startTime) / dur);
-              const ease = 1 - Math.pow(1 - p, 3);
+      function runMetricsAndSeal() {
+        if (hasStartedMetrics) return;
+        hasStartedMetrics = true;
+
+        // 스크롤 도달 후 1초(1000ms) 여유를 두고 카운트업 시작
+        setTimeout(() => {
+          const dur = 1150;
+          const startTime = performance.now();
+
+          function tickAllMetrics(now) {
+            const p = Math.min(1, (now - startTime) / dur);
+            const ease = 1 - Math.pow(1 - p, 3);
+
+            metricEls.forEach((el) => {
+              const targetVal = parseFloat(el.dataset.countTarget);
+              const suffix = el.dataset.suffix || "";
+              const isDecimal = String(targetVal).includes(".");
               const val = targetVal * ease;
               el.textContent = (isDecimal ? val.toFixed(1) : Math.round(val)) + suffix;
-              if (p < 1) requestAnimationFrame(tickMetric);
+            });
+
+            if (p < 1) {
+              requestAnimationFrame(tickAllMetrics);
+            } else if (sealStamp) {
+              // 카운터 완료 즉시 인가정본 도장 쾅! 낙인 액션 실행
+              sealStamp.classList.add("is-stamped");
             }
-            requestAnimationFrame(tickMetric);
-            metricIO.unobserve(el);
-          });
-        }, { threshold: 0.3 });
-        metricEls.forEach((el) => metricIO.observe(el));
+          }
+
+          requestAnimationFrame(tickAllMetrics);
+        }, 1000);
+      }
+
+      if (metricsBar && metricEls.length) {
+        if ("IntersectionObserver" in window) {
+          const metricIO = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                runMetricsAndSeal();
+                metricIO.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.25 });
+          metricIO.observe(metricsBar);
+        } else {
+          runMetricsAndSeal();
+        }
       }
     })();
 
-    // 채무 규모별 예상 변제금/탕감률 계산기 + Meta ViewContent 트래킹
+    // 채무 규모별 예상 변제금/탕감률 계산기 + 상담 폼 총 채무 구간 자동 연동
     const debtSlider = document.getElementById("debtSlider");
     const debtDisplay = document.getElementById("debtDisplay");
     const rateText = document.getElementById("rateText");
@@ -2554,6 +2651,18 @@
     const presetBtns = document.querySelectorAll(".preset-btn");
     const selectedDebtInput = document.getElementById("selectedDebtVal");
     let hasTrackedCalcEvent = false;
+
+    function syncFormDebtChip(debtManwon) {
+      const rangeVal = debtManwon >= 10000 ? "1억 이상" : (debtManwon >= 3000 ? "3천만~1억" : "3천만 미만");
+      const debtChipRow = document.querySelector('.filter-chip-row[data-target="debtRangeVal"]');
+      const hiddenEl = document.getElementById("debtRangeVal");
+      if (hiddenEl) hiddenEl.value = rangeVal;
+      if (debtChipRow) {
+        debtChipRow.querySelectorAll(".filter-chip-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.val === rangeVal);
+        });
+      }
+    }
 
     function formatManwon(man) {
       const eok = Math.floor(man / 10000);
@@ -2570,13 +2679,16 @@
         debtDisplay.textContent = debt >= 30000 ? "3억 원 이상" : formatManwon(debt);
       }
 
-      if (isUserAction && !hasTrackedCalcEvent) {
-        hasTrackedCalcEvent = true;
-        trackMetaEvent("ViewContent", {
-          content_name: "예상_변제금_모의계산기_조작",
-          content_category: "관심행동",
-          value: debt
-        });
+      if (isUserAction) {
+        syncFormDebtChip(debt);
+        if (!hasTrackedCalcEvent) {
+          hasTrackedCalcEvent = true;
+          trackMetaEvent("ViewContent", {
+            content_name: "예상_변제금_모의계산기_조작",
+            content_category: "관심행동",
+            value: debt
+          });
+        }
       }
 
       let minRate = 75;
@@ -2735,11 +2847,8 @@
       if (isModalOpen) hideModalUI();
     });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isModalOpen) closeModalByAction();
-    });
-
-    // 유효 DB 필터링 1줄 선택 칩 동작
+    // 유효 DB 필터링 1줄 선택 칩 동작 + 무직 DB 메일 제목 우선순위 태그 연동
+    const formSubjectField = document.getElementById("formSubjectField");
     document.querySelectorAll(".filter-chip-row").forEach((row) => {
       const targetInput = document.getElementById(row.dataset.target);
       const btns = row.querySelectorAll(".filter-chip-btn");
@@ -2748,6 +2857,11 @@
           btns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           if (targetInput) targetInput.value = btn.dataset.val;
+          if (row.dataset.target === "incomeTypeVal" && formSubjectField) {
+            formSubjectField.value = btn.dataset.val === "구직·무직"
+              ? "[확인필요/구직·무직] 이룸 법률사무소 상담 신청"
+              : "[이룸 법률사무소] 남은 원금 보전 비공개 상담 신청";
+          }
         });
       });
     });
