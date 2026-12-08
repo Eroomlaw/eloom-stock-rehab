@@ -39,7 +39,9 @@
 
     function trackMetaEvent(eventName, params, isCustom) {
       if (typeof window.fbq === "function") {
-        window.fbq(isCustom ? "trackCustom" : "track", eventName, params || {});
+        window.fbq(isCustom ? "trackCustom" : "track", eventName, params |
+
+| {});
       }
     }
   </script>
@@ -1234,7 +1236,7 @@
             <button type="button" class="faq-trigger" aria-expanded="false" data-faq-id="Q4_빚투기각우려">
               <div class="faq-q-wrap">
                 <span class="faq-q-badge">Q4</span>
-                <span class="faq-q-text">주식 투자로 생긴 빚은 '투기'라서 아예 개인회생이 기각되거나 탕감이 안 되지 않나요?</span>
+                <span class="faq-q-text">주식 투자로 생긴 빚은 '투기'라서 아예 개인회생이 기각되거나 탕감이 안 되나요?</span>
               </div>
               <span class="faq-chevron">▼</span>
             </button>
@@ -1442,11 +1444,11 @@
             <div class="lawyer-avatar">
               <!-- =========================================================
                    [이미지 삽입 영역 3] 대표변호사 장혜승 프로필 사진 (수정본)
-                   - 권장 파일명: lawyer-profile.png (또는 .jpg)
+                   - 권장 파일명: lawyer-profile.png (기존 변호사이미지.png 교체)
                    - 수정 요청: 검정 배경 제거 후 밝은 뉴트럴 배경(#F4EFE6 등),
                                하단 '개인회생·파산 전문 / 수천건 이상' 오버레이 배너 삭제
                    ========================================================= -->
-              <img src="lawyer-profile.png" alt="이룸 법률사무소 대표변호사 장혜승" onerror="handleLawyerImgError(this)" />
+              <img src="변호사이미지.png" alt="이룸 법률사무소 대표변호사 장혜승" onerror="handleLawyerImgError(this)" />
             </div>
             <div>
               <span class="lawyer-meta-badge">부산회생법원 정문 앞</span>
@@ -1590,7 +1592,9 @@
       function getParam(k) {
         const direct = params.get(k);
         if (direct) return direct;
-        try { return sessionStorage.getItem("eroom_" + k) || ""; } catch (e) { return ""; }
+        try { return sessionStorage.getItem("eroom_" + k) |
+
+| ""; } catch (e) { return ""; }
       }
 
       const idMap = {
@@ -1607,7 +1611,9 @@
       });
 
       const ref = document.getElementById("referrerField");
-      if (ref) ref.value = document.referrer || "(직접 유입 / 인앱 브라우저)";
+      if (ref) ref.value = document.referrer |
+
+| "(직접 유입 / 인앱 브라우저)";
 
       document.querySelectorAll(".phone-track-link").forEach((link) => {
         link.addEventListener("click", () => {
@@ -1625,7 +1631,9 @@
         btn.setAttribute("aria-expanded", String(!isOpen));
 
         if (!isOpen) {
-          trackMetaEvent("FAQ_Open", { question_id: btn.dataset.faqId || "faq" }, true);
+          trackMetaEvent("FAQ_Open", { question_id: btn.dataset.faqId |
+
+| "faq" }, true);
         }
       });
     });
@@ -1674,7 +1682,9 @@
     };
 
     function handleDocImgError(imgEl, fallbackKey) {
-      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      if (!imgEl |
+
+| imgEl.dataset.fallbackApplied) return;
       imgEl.dataset.fallbackApplied = "1";
       const markup = svgFallbacks[fallbackKey];
       if (markup) {
@@ -1686,7 +1696,7 @@
       if (!imgEl) return;
       if (!imgEl.dataset.triedJpg) {
         imgEl.dataset.triedJpg = "1";
-        imgEl.src = "lawyer-profile.jpg";
+        imgEl.src = "lawyer-profile.png";
         return;
       }
       if (imgEl.dataset.fallbackApplied) return;
