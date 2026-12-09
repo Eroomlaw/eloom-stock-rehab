@@ -1348,7 +1348,7 @@
     </div>
 
     <div class="chk-result" id="chkResultBox">
-      <div class="chk-result-msg" id="chkResultMsg">해당되는 항목을 체크해 보세요 (<span class="num-nowrap">1개</span> 이상 시 맞춤 점검 권장)</div>
+      <div class="chk-result-msg" id="chkResultMsg">해당되는 항목을 체크해 보세요</div>
       <a href="#leadForm" class="chk-go-btn">체크한 내용으로 무료 비공개 상담 신청</a>
     </div>
   </section>
@@ -1571,7 +1571,7 @@
       resultMsg.innerHTML = '현재 <strong class="num-nowrap">' + count + '개</strong> 항목에 해당합니다.<br>이룸에서 내 상황 기준으로 먼저 점검해 보세요.';
     } else {
       resultBox.classList.remove("alert");
-      resultMsg.innerHTML = '해당되는 항목을 체크해 보세요 (<span class="num-nowrap">1개</span> 이상 시 맞춤 점검 권장)';
+      resultMsg.textContent = '해당되는 항목을 체크해 보세요';
     }
   }
 
