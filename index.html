@@ -453,11 +453,45 @@
     color: #93c5fd;
   }
 
-  /* 5. 실제 이웃 후기 (가로 100% 꽉 차게, 세로는 이미지 원본 비율 유지) */
+  /* 5. 실제 이웃 후기 (페이지 전체 네이비·골드·슬레이트 톤 조화 캐러셀) */
+  .carrot-showcase-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 16px 14px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  }
+
+  .carrot-showcase-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .carrot-showcase-title {
+    font-size: clamp(18.5px, 5.2vw, 21px);
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.55px;
+  }
+
+  .carrot-swipe-badge {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #1e3a8a;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 4px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
   .review-box-shell {
     width: 100%;
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
+    background: #18191b;
     border-radius: 14px;
     overflow: hidden;
     position: relative;
@@ -465,7 +499,7 @@
 
   .review-box-track {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -485,8 +519,8 @@
     scroll-snap-align: center;
     scroll-snap-stop: always;
     border: none;
-    background: #f8fafc;
-    padding: 6px;
+    background: #18191b;
+    padding: 0;
     cursor: pointer;
     display: block;
   }
@@ -495,66 +529,54 @@
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 10px;
-    background: #ffffff;
+    background: #18191b;
   }
 
-  .carrot-controls {
+  .carrot-nav-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 12px;
   }
 
-  .carrot-arrows {
-    display: flex;
-    gap: 6px;
-  }
-
-  .carrot-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    border: 1.5px solid #0f172a;
+  .carrot-nav-btn {
     background: #ffffff;
-    color: #0f172a;
-    font-size: 16px;
-    font-weight: 900;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-radius: 99px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
     cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+
+  .carrot-nav-btn:active {
+    background: #f8fafc;
   }
 
   .carrot-dots {
     display: flex;
+    align-items: center;
     gap: 6px;
   }
 
   .carrot-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 99px;
     border: none;
     background: #cbd5e1;
     cursor: pointer;
+    padding: 0;
   }
 
   .carrot-dot.active {
-    width: 20px;
+    width: 22px;
     background: #1e3a8a;
-  }
-
-  .carrot-count {
-    font-size: 13px;
-    font-weight: 900;
-    color: #334155;
-  }
-
-  .review-guide-note {
-    margin-top: 8px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #64748b;
-    text-align: center;
   }
 
   /* 6. 실제 법원 결정 기록 */
@@ -1138,10 +1160,13 @@
     </section>
   </div>
 
-  <!-- 5. 실제 이웃 후기 (가로 100% 꽉 차게, 세로는 이미지 원본 비율 유지) -->
+  <!-- 5. 실제 이웃 후기 (16593.jpg 레퍼런스 스타일 박스 캐러셀) -->
   <div class="sec-pad">
-    <section class="card">
-      <h2 class="card-title">직접 상담하고 진행한 실제 후기</h2>
+    <section class="carrot-showcase-box">
+      <div class="carrot-showcase-head">
+        <h2 class="carrot-showcase-title">실제 당근 고객들의 후기 맛보기</h2>
+        <span class="carrot-swipe-badge">좌우로 넘겨보세요</span>
+      </div>
 
       <div class="review-box-shell">
         <div class="review-box-track" id="reviewBoxTrack">
@@ -1163,11 +1188,8 @@
         </div>
       </div>
 
-      <div class="carrot-controls">
-        <div class="carrot-arrows">
-          <button type="button" class="carrot-btn" id="carrotPrev" aria-label="이전">‹</button>
-          <button type="button" class="carrot-btn" id="carrotNext" aria-label="다음">›</button>
-        </div>
+      <div class="carrot-nav-bar">
+        <button type="button" class="carrot-nav-btn" id="carrotPrev" aria-label="이전 후기">‹ 이전</button>
         <div class="carrot-dots" id="carrotDots">
           <button type="button" class="carrot-dot active" data-idx="0" aria-label="1"></button>
           <button type="button" class="carrot-dot" data-idx="1" aria-label="2"></button>
@@ -1175,9 +1197,8 @@
           <button type="button" class="carrot-dot" data-idx="3" aria-label="4"></button>
           <button type="button" class="carrot-dot" data-idx="4" aria-label="5"></button>
         </div>
-        <span class="carrot-count" id="carrotCount">1 / 5</span>
+        <button type="button" class="carrot-nav-btn" id="carrotNext" aria-label="다음 후기">다음 ›</button>
       </div>
-      <p class="review-guide-note">좌우로 넘겨보세요</p>
     </section>
   </div>
 
@@ -1466,12 +1487,11 @@
   });
   updateCalculator(8000, false);
 
-  // 당근 후기 캐러셀 (박스 안에서 손가락 좌우 스와이프 + 버튼/점 동기화)
+  // 당근 후기 캐러셀 (레퍼런스 스타일 <이전 · 점 5개 · 다음>)
   (function initCarrotCarousel() {
     const track = document.getElementById("reviewBoxTrack");
     const slides = track ? Array.from(track.querySelectorAll(".review-box-slide")) : [];
     const dots = Array.from(document.querySelectorAll(".carrot-dot"));
-    const countEl = document.getElementById("carrotCount");
     const prevBtn = document.getElementById("carrotPrev");
     const nextBtn = document.getElementById("carrotNext");
     if (!track || !slides.length) return;
@@ -1482,7 +1502,6 @@
     function syncUI(idx) {
       cur = Math.max(0, Math.min(total - 1, idx));
       dots.forEach((d, i) => d.classList.toggle("active", i === cur));
-      if (countEl) countEl.textContent = (cur + 1) + " / " + total;
     }
 
     function moveTo(idx) {
