@@ -453,95 +453,50 @@
     color: #93c5fd;
   }
 
-  /* 5. 실제 이웃 후기 (손가락 좌우 스크롤 + 버튼 + 인디케이터) */
-  .carrot-track {
+  /* 5. 실제 이웃 후기 (가로 100% 꽉 차게, 세로는 이미지 원본 비율 유지) */
+  .review-box-shell {
+    width: 100%;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .review-box-track {
     display: flex;
-    gap: 12px;
+    align-items: flex-start;
+    width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding-bottom: 4px;
   }
 
-  .carrot-track::-webkit-scrollbar {
+  .review-box-track::-webkit-scrollbar {
     display: none;
   }
 
-    .carrot-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .review-box-slide {
+    flex: 0 0 100%;
     width: 100%;
-    max-height: 360px;
-    overflow: hidden;
+    min-width: 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border: none;
     background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 14px;
     padding: 6px;
     cursor: pointer;
+    display: block;
   }
 
-    .carrot-card img {
+  .review-box-slide img {
     width: 100%;
-    height: 344px;
-    max-height: 344px;
-    object-fit: contain;
+    height: auto;
     display: block;
     border-radius: 10px;
     background: #ffffff;
-    pointer-events: none;
-  }
-
-  .carrot-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .carrot-arrows {
-    display: flex;
-    gap: 6px;
-  }
-
-  .carrot-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    border: 1.5px solid #0f172a;
-    background: #ffffff;
-    color: #0f172a;
-    font-size: 16px;
-    font-weight: 900;
-    cursor: pointer;
-  }
-
-  .carrot-dots {
-    display: flex;
-    gap: 6px;
-  }
-
-  .carrot-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 99px;
-    border: none;
-    background: #cbd5e1;
-    cursor: pointer;
-  }
-
-  .carrot-dot.active {
-    width: 20px;
-    background: #1e3a8a;
-  }
-
-  .carrot-count {
-    font-size: 13px;
-    font-weight: 900;
-    color: #334155;
   }
 
   /* 6. 실제 법원 결정 기록 */
@@ -706,24 +661,6 @@
     border-radius: 20px;
     padding: 20px 16px;
     scroll-margin-top: 64px;
-  }
-
-  .trust-triggers {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-
-  .trigger-pill {
-    font-size: 12px;
-    font-weight: 900;
-    color: #1e3a8a;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    padding: 4px 10px;
-    border-radius: 99px;
-    white-space: nowrap;
   }
 
   .lawyer-box {
@@ -1143,27 +1080,29 @@
     </section>
   </div>
 
-  <!-- 5. 실제 이웃 후기 (가로 스크롤 스와이프 + 버튼) -->
+  <!-- 5. 실제 이웃 후기 (페이지 박스에 맞춘 가로 캐러셀) -->
   <div class="sec-pad">
     <section class="card">
       <h2 class="card-title">직접 상담하고 진행한 실제 후기</h2>
 
-      <div class="carrot-scroll-track" id="carrotScrollTrack">
-        <button type="button" class="carrot-scroll-card modal-trigger" data-src="당근후기1.jpg" data-alt-src="당근후기1.png" data-fallback="svg-carrot-1" data-title="실제 후기">
-          <img src="당근후기1.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기1.png', 'svg-carrot-1')" />
-        </button>
-        <button type="button" class="carrot-scroll-card modal-trigger" data-src="당근후기2.jpg" data-alt-src="당근후기2.png" data-fallback="svg-carrot-2" data-title="실제 후기">
-          <img src="당근후기2.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기2.png', 'svg-carrot-2')" />
-        </button>
-        <button type="button" class="carrot-scroll-card modal-trigger" data-src="당근후기3.jpg" data-alt-src="당근후기3.png" data-fallback="svg-carrot-3" data-title="실제 후기">
-          <img src="당근후기3.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기3.png', 'svg-carrot-3')" />
-        </button>
-        <button type="button" class="carrot-scroll-card modal-trigger" data-src="당근후기4.jpg" data-alt-src="당근후기4.png" data-fallback="svg-carrot-4" data-title="실제 후기">
-          <img src="당근후기4.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기4.png', 'svg-carrot-4')" />
-        </button>
-        <button type="button" class="carrot-scroll-card modal-trigger" data-src="당근후기5.jpg" data-alt-src="당근후기5.png" data-fallback="svg-carrot-5" data-title="실제 후기">
-          <img src="당근후기5.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기5.png', 'svg-carrot-5')" />
-        </button>
+      <div class="review-box-shell">
+        <div class="review-box-track" id="reviewBoxTrack">
+          <button type="button" class="review-box-slide modal-trigger" data-src="당근후기1.jpg" data-alt-src="당근후기1.png" data-fallback="svg-carrot-1" data-title="실제 후기">
+            <img src="당근후기1.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기1.png', 'svg-carrot-1')" />
+          </button>
+          <button type="button" class="review-box-slide modal-trigger" data-src="당근후기2.jpg" data-alt-src="당근후기2.png" data-fallback="svg-carrot-2" data-title="실제 후기">
+            <img src="당근후기2.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기2.png', 'svg-carrot-2')" />
+          </button>
+          <button type="button" class="review-box-slide modal-trigger" data-src="당근후기3.jpg" data-alt-src="당근후기3.png" data-fallback="svg-carrot-3" data-title="실제 후기">
+            <img src="당근후기3.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기3.png', 'svg-carrot-3')" />
+          </button>
+          <button type="button" class="review-box-slide modal-trigger" data-src="당근후기4.jpg" data-alt-src="당근후기4.png" data-fallback="svg-carrot-4" data-title="실제 후기">
+            <img src="당근후기4.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기4.png', 'svg-carrot-4')" />
+          </button>
+          <button type="button" class="review-box-slide modal-trigger" data-src="당근후기5.jpg" data-alt-src="당근후기5.png" data-fallback="svg-carrot-5" data-title="실제 후기">
+            <img src="당근후기5.jpg" alt="이룸 법률사무소 실제 후기" onerror="handleCarrotImgError(this, '당근후기5.png', 'svg-carrot-5')" />
+          </button>
+        </div>
       </div>
 
       <div class="carrot-controls">
@@ -1253,12 +1192,6 @@
   <div class="sec-pad">
     <section id="leadForm" class="form-card">
       <h2 class="card-title">내 상황 기준으로 먼저 물어보세요</h2>
-
-      <div class="trust-triggers">
-        <span class="trigger-pill">✓ 가명·이니셜 가능</span>
-        <span class="trigger-pill">✓ 통화 없이 카톡 우선</span>
-        <span class="trigger-pill">✓ 비밀 철저 보장</span>
-      </div>
 
       <div class="lawyer-box">
         <div class="lawyer-photo">
@@ -1474,20 +1407,20 @@
   });
   updateCalculator(8000, false);
 
-  // 당근 후기 캐러셀 (네이티브 가로 스크롤 스와이프 + 버튼 + 점 동기화)
+  // 당근 후기 캐러셀 (박스 안에서 손가락 좌우 스와이프 + 버튼/점 동기화)
   (function initCarrotCarousel() {
-    const track = document.getElementById("carrotScrollTrack");
-    const cards = track ? Array.from(track.querySelectorAll(".carrot-scroll-card")) : [];
+    const track = document.getElementById("reviewBoxTrack");
+    const slides = track ? Array.from(track.querySelectorAll(".review-box-slide")) : [];
     const dots = Array.from(document.querySelectorAll(".carrot-dot"));
     const countEl = document.getElementById("carrotCount");
     const prevBtn = document.getElementById("carrotPrev");
     const nextBtn = document.getElementById("carrotNext");
-    if (!track || !cards.length) return;
+    if (!track || !slides.length) return;
 
-    const total = cards.length;
+    const total = slides.length;
     let cur = 0;
 
-    function syncIndicator(idx) {
+    function syncUI(idx) {
       cur = Math.max(0, Math.min(total - 1, idx));
       dots.forEach((d, i) => d.classList.toggle("active", i === cur));
       if (countEl) countEl.textContent = (cur + 1) + " / " + total;
@@ -1495,32 +1428,23 @@
 
     function moveTo(idx) {
       const targetIdx = ((idx % total) + total) % total;
-      const targetCard = cards[targetIdx];
-      if (!targetCard) return;
+      const target = slides[targetIdx];
+      if (!target) return;
       track.scrollTo({
-        left: targetCard.offsetLeft - track.offsetLeft,
+        left: target.offsetLeft - track.offsetLeft,
         behavior: "smooth"
       });
-      syncIndicator(targetIdx);
+      syncUI(targetIdx);
     }
 
-    let scrollTimer = null;
+    let timer = null;
     track.addEventListener("scroll", () => {
-      if (scrollTimer) clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const currentScroll = track.scrollLeft;
-        let bestIdx = 0;
-        let minDiff = Infinity;
-        cards.forEach((card, i) => {
-          const cardLeft = card.offsetLeft - track.offsetLeft;
-          const diff = Math.abs(currentScroll - cardLeft);
-          if (diff < minDiff) {
-            minDiff = diff;
-            bestIdx = i;
-          }
-        });
-        syncIndicator(bestIdx);
-      }, 60);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        const w = track.clientWidth || 1;
+        const idx = Math.round(track.scrollLeft / w);
+        syncUI(idx);
+      }, 50);
     }, { passive: true });
 
     if (prevBtn) prevBtn.addEventListener("click", () => moveTo(cur - 1));
