@@ -499,6 +499,64 @@
     background: #ffffff;
   }
 
+  .carrot-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .carrot-arrows {
+    display: flex;
+    gap: 6px;
+  }
+
+  .carrot-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid #0f172a;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .carrot-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .carrot-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    border: none;
+    background: #cbd5e1;
+    cursor: pointer;
+  }
+
+  .carrot-dot.active {
+    width: 20px;
+    background: #1e3a8a;
+  }
+
+  .carrot-count {
+    font-size: 13px;
+    font-weight: 900;
+    color: #334155;
+  }
+
+  .review-guide-note {
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #64748b;
+    text-align: center;
+  }
+
   /* 6. 실제 법원 결정 기록 */
   .metrics-row {
     display: grid;
@@ -1080,7 +1138,7 @@
     </section>
   </div>
 
-  <!-- 5. 실제 이웃 후기 (페이지 박스에 맞춘 가로 캐러셀) -->
+  <!-- 5. 실제 이웃 후기 (가로 100% 꽉 차게, 세로는 이미지 원본 비율 유지) -->
   <div class="sec-pad">
     <section class="card">
       <h2 class="card-title">직접 상담하고 진행한 실제 후기</h2>
@@ -1107,8 +1165,8 @@
 
       <div class="carrot-controls">
         <div class="carrot-arrows">
-          <button type="button" class="carrot-btn" id="carrotPrev" aria-label="이전 후기">‹</button>
-          <button type="button" class="carrot-btn" id="carrotNext" aria-label="다음 후기">›</button>
+          <button type="button" class="carrot-btn" id="carrotPrev" aria-label="이전">‹</button>
+          <button type="button" class="carrot-btn" id="carrotNext" aria-label="다음">›</button>
         </div>
         <div class="carrot-dots" id="carrotDots">
           <button type="button" class="carrot-dot active" data-idx="0" aria-label="1"></button>
@@ -1119,6 +1177,7 @@
         </div>
         <span class="carrot-count" id="carrotCount">1 / 5</span>
       </div>
+      <p class="review-guide-note">좌우로 넘겨보세요</p>
     </section>
   </div>
 
