@@ -469,11 +469,13 @@
     display: none;
   }
 
-  .carrot-card {
-    flex: 0 0 100%;
+    .carrot-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
+    max-height: 360px;
+    overflow: hidden;
     background: #f8fafc;
     border: 1.5px solid #cbd5e1;
     border-radius: 14px;
@@ -481,11 +483,14 @@
     cursor: pointer;
   }
 
-  .carrot-card img {
+    .carrot-card img {
     width: 100%;
-    height: auto;
+    height: 344px;
+    max-height: 344px;
+    object-fit: contain;
     display: block;
     border-radius: 10px;
+    background: #ffffff;
     pointer-events: none;
   }
 
